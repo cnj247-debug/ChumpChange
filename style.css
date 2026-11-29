@@ -386,7 +386,7 @@ a.broke{text-decoration:none}
 .bm-stat b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(30px,5vw,42px);color:var(--lime);text-shadow:0 0 16px #b6ff2e77;font-variant-numeric:tabular-nums}
 .bm-stat small{color:var(--mut);font-weight:600;font-size:13px}
 .bm-art{position:relative;display:grid;place-items:center;padding:20px}
-.bm-art img{position:relative;z-index:2;border-radius:24px;border:3px solid var(--gold);box-shadow:0 0 50px #ffc93a66;max-width:560px;width:100%}
+.bm-art img{position:relative;z-index:2;border-radius:24px;border:3px solid var(--gold);box-shadow:0 0 50px #ffc93a66;max-width:560px;width:100%;height:auto}
 .ring{position:absolute;border-radius:50%;border:2px dashed #ff3bdc88;z-index:1}
 .r1{width:110%;aspect-ratio:1;animation:rot 30s linear infinite}
 .r2{width:80%;aspect-ratio:1;border-color:#6fe6ff88;animation:rot 20s linear infinite reverse}
@@ -791,3 +791,22 @@ body{padding-bottom:0}
 @keyframes stamp{from{scale:3.2;opacity:0}}
 @media(max-width:560px){.stamp{position:static;display:inline-block;margin-bottom:6px}}
 @media (prefers-reduced-motion:reduce){.ln-band-track,.ln-title .lt,.coin,.vs{animation:none!important}}
+
+/* ===== chimp header (every page) ===== */
+.chimp-bar{position:fixed;top:0;left:0;right:0;z-index:110;display:flex;align-items:center;justify-content:space-between;gap:12px;height:58px;padding:0 max(14px,env(safe-area-inset-left));background:#12053fee;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:2px solid #ff3bdc88;box-shadow:0 6px 24px #0008}
+.cb-home{display:flex;align-items:center;gap:10px;text-decoration:none;height:100%}
+.cb-chimp{position:relative;flex:none;width:74px;height:74px;margin-bottom:-26px;border-radius:50%;overflow:hidden;border:3px solid var(--lime);background:var(--bg2);box-shadow:0 0 0 3px #12053f,0 0 22px #b6ff2e88,0 8px 18px #000a;animation:chimpBob 3s ease-in-out infinite;transition:transform .3s var(--spring)}
+.cb-chimp img{width:100%;height:100%;object-fit:cover}
+.cb-home:hover .cb-chimp{transform:rotate(-10deg) scale(1.08)}
+@keyframes chimpBob{0%,100%{translate:0 0}50%{translate:0 -4px}}
+.cb-word{font-family:var(--display);font-size:clamp(18px,4.6vw,26px);line-height:1;display:flex;gap:.25em}
+.cb-word .w1{color:var(--sky);text-shadow:0 0 14px #6fe6ffaa}
+.cb-word .w2{color:var(--lime);text-shadow:0 0 14px #b6ff2eaa}
+.cb-say{font-weight:800;font-size:14px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb-say b{color:var(--gold)}
+.page-broke .cb-chimp{border-color:var(--pink);box-shadow:0 0 0 3px #12053f,0 0 22px #ff3bdc88,0 8px 18px #000a;animation:chimpSulk 4s ease-in-out infinite}
+@keyframes chimpSulk{0%,100%{rotate:0deg}50%{rotate:-6deg;translate:0 2px}}
+@media(max-width:420px){.cb-say{display:none}}
+.ticker{z-index:3}
+.ln-scroll{top:58px}
+body{padding-top:58px}

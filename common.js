@@ -92,6 +92,13 @@
     document.body.insertAdjacentHTML('afterbegin', `
       <canvas id="rain" aria-hidden="true"></canvas>
       <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div>
+      <header class="chimp-bar">
+        <a class="cb-home" href="index.html" aria-label="Chump Change home">
+          <span class="cb-chimp"><img src="assets/${page === 'broke' ? 'chimp-head-broke.jpg' : 'chimp-head.jpg'}" alt="" width="240" height="240"></span>
+          <span class="cb-word"><span class="w1">CHUMP</span><span class="w2">CHANGE</span></span>
+        </a>
+        <span class="cb-say" aria-hidden="true">${page === 'broke' ? 'Pockets empty. Hustle full. 😢' : 'Yo, <b data-username="homie">homie</b> 🐵'}</span>
+      </header>
       <div class="ticker" aria-label="Featured bonuses"><div class="ticker-track" id="ticker"></div></div>`);
     const tick = casinos.slice(0, 8).map(c => `<span>🔥 ${c.n} <b>${fmt(c.sc)} SC FREE</b></span>`).join('');
     $('#ticker').innerHTML = tick + tick;
@@ -104,7 +111,7 @@
           <div class="fp-top">
             <div class="fp-brand"><span class="w1">CHUMP</span><span class="w2">CHANGE</span><p>Turn chump change into dollar bills.</p></div>
             <nav class="fp-links" aria-label="Footer">
-              <a href="index.html">Home</a><a href="casinos.html">All casinos</a><a href="learn.html">Rookie School</a><a href="profile.html">Profile</a><a href="broke.html">Broke Mode</a><a href="index.html#join">Create account</a>
+              <a href="index.html">Home</a><a href="casinos.html">All casinos</a><a href="learn.html">Rookie School</a><a href="profile.html">Profile</a>${page === 'home' ? '' : '<a href="broke.html">Broke Mode</a>'}<a href="index.html#join">Create account</a>
             </nav>
             <div class="fp-badges"><span>18+ / 21+</span><span>No purchase necessary</span><span>Play responsibly</span></div>
           </div>
