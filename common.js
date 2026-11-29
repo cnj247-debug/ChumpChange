@@ -96,7 +96,7 @@
     const tick = casinos.slice(0, 8).map(c => `<span>🔥 ${c.n} <b>${fmt(c.sc)} SC FREE</b></span>`).join('');
     $('#ticker').innerHTML = tick + tick;
 
-    const tabs = [['home', 'index.html', '🏠', 'Home'], ['casinos', 'casinos.html', '🎰', 'Casinos'], ['profile', 'profile.html', '👤', 'Profile'], ['broke', 'broke.html', '💥', 'Broke']];
+    const tabs = [['home', 'index.html', '🏠', 'Home'], ['casinos', 'casinos.html', '🎰', 'Casinos'], ['learn', 'learn.html', '🎓', 'Rookie'], ['profile', 'profile.html', '👤', 'Profile'], ['broke', 'broke.html', '💥', 'Broke']];
     const idx = Math.max(0, tabs.findIndex(t => t[0] === page));
     document.body.insertAdjacentHTML('beforeend', `
       <footer class="fine-print">
@@ -104,7 +104,7 @@
           <div class="fp-top">
             <div class="fp-brand"><span class="w1">CHUMP</span><span class="w2">CHANGE</span><p>Turn chump change into dollar bills.</p></div>
             <nav class="fp-links" aria-label="Footer">
-              <a href="index.html">Home</a><a href="casinos.html">All casinos</a><a href="profile.html">Profile</a><a href="broke.html">Broke Mode</a><a href="index.html#join">Create account</a>
+              <a href="index.html">Home</a><a href="casinos.html">All casinos</a><a href="learn.html">Rookie School</a><a href="profile.html">Profile</a><a href="broke.html">Broke Mode</a><a href="index.html#join">Create account</a>
             </nav>
             <div class="fp-badges"><span>18+ / 21+</span><span>No purchase necessary</span><span>Play responsibly</span></div>
           </div>
