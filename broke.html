@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Broke Mode · Chump Change</title>
+<meta name="description" content="Broke Mode: the $0 game plan for stacking free Sweeps Coins. Signup bonuses, daily drops and a tracker so you never miss free coins.">
+<meta name="theme-color" content="#14063f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="broke" class="page-broke">
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="bm-hero">
+    <div class="bm-copy">
+      <a class="back" href="index.html">← Chump Change</a>
+      <h1 class="bm-title" aria-label="Broke Mode">
+        <span class="glitch" data-text="BROKE">BROKE</span>
+        <span class="glitch pink" data-text="MODE">MODE</span>
+      </h1>
+      <p class="bm-lead">Nobody will float ya a few bucks? That's fine. <b>We got ya.</b> Here's how to stack free Sweeps Coins with exactly <span class="hl">$0.00</span> in your pocket.</p>
+      <div class="bm-stats">
+        <div class="bm-stat"><b data-count="47">0</b><small>SC starter stack from the top 4</small></div>
+        <div class="bm-stat"><b data-count="total">0</b><small>SC if you claim all 16</small></div>
+      </div>
+      <a class="cta cta-main" href="#tracker">Start my tracker <span>↓</span></a>
+    </div>
+    <div class="bm-art">
+      <div class="ring r1" aria-hidden="true"></div>
+      <div class="ring r2" aria-hidden="true"></div>
+      <img class="float" src="assets/mascot2.jpg" alt="Chump Change mascot pointing at free bonus buttons" width="640" height="426">
+      <div class="lint" aria-hidden="true">pocket lint detected</div>
+    </div>
+  </section>
+
+  <!-- BROKE METER -->
+  <section class="block">
+    <div class="meter rv">
+      <div class="meter-head">
+        <span class="kicker">The Broke-O-Meter</span>
+        <h2>How broke are we talking?</h2>
+      </div>
+      <div class="meter-face" id="meterFace" aria-hidden="true">😐</div>
+      <input type="range" min="0" max="3" step="1" value="1" id="meter" aria-label="How broke are you">
+      <div class="meter-labels"><span>Payday soon</span><span>Ramen</span><span>Couch cushions</span><span>Pocket lint</span></div>
+      <div class="meter-out" id="meterOut" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- GAME PLAN -->
+  <section class="block">
+    <div class="block-head rv"><span class="kicker">The $0 game plan</span><h2>Five moves to <span>stack coins.</span></h2></div>
+    <div class="plan">
+      <article class="move rv" style="--d:0ms"><span class="m-n">01</span><h3>Claim every signup bonus</h3><p>Hit all 16 casinos once. That's 76+ free Sweeps Coins before you do anything else. Start with Tier S.</p></article>
+      <article class="move rv" style="--d:80ms"><span class="m-n">02</span><h3>Log in every day</h3><p>Most sites drop free coins daily just for logging in. Use the tracker below so you never miss one.</p></article>
+      <article class="move rv" style="--d:160ms"><span class="m-n">03</span><h3>Use free mail-in entries</h3><p>Sweepstakes casinos offer a free way to get Sweeps Coins, often by mailing a request. Check each site's sweepstakes rules.</p></article>
+      <article class="move rv" style="--d:240ms"><span class="m-n">04</span><h3>Follow for giveaways</h3><p>Casinos run social giveaways and bonus codes. Follow the ones you like and check in when you claim.</p></article>
+      <article class="move rv" style="--d:320ms"><span class="m-n">05</span><h3>Keep it free</h3><p>Broke Mode means $0. Never buy coins to chase a loss. Set limits and walk away when it stops being fun.</p></article>
+    </div>
+  </section>
+
+  <!-- TRACKER -->
+  <section class="block" id="tracker">
+    <div class="tracker rv">
+      <div class="tr-top">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 120 120" class="pring" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" class="pr-bg"/>
+            <circle cx="60" cy="60" r="52" class="pr-fg" id="ringFg"/>
+          </svg>
+          <div class="ring-num"><b id="doneCount">0</b><small>/ 16</small></div>
+        </div>
+        <div class="tr-copy">
+          <span class="kicker">Daily drop tracker</span>
+          <h2>Today's free coin run</h2>
+          <p>Tap a casino to claim, then check it off. Resets every day. Streak: <b id="streak">0</b> 🔥</p>
+          <button class="link" id="resetBtn">Reset today</button>
+        </div>
+      </div>
+      <ul class="tr-list" id="trList"></ul>
+    </div>
+  </section>
+
+  <!-- TOP DROPS -->
+  <section class="block">
+    <div class="sec-head"><h3>Top free SC drops</h3><a class="link" href="casinos.html">All casinos →</a></div>
+    <div class="grid" id="brokeList"></div>
+  </section>
+
+  <section class="block final rv">
+    <h2>Broke today. <span>Stacked tomorrow.</span></h2>
+    <a class="cta cta-main" href="casinos.html">Browse all 16 casinos <span>→</span></a>
+  </section>
+</div>
+
+<script src="persist.js"></script>
+<script src="common.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const { $, $$, casinos, card, reveal, store, burst, party, toast, fmt, STAKE } = CC;
+  $('#brokeList').innerHTML = casinos.slice(0, 4).map((c, i) => card(c, i, { note: true })).join('');
+  reveal();
+
+  /* meter */
+  const faces = ['😎', '😐', '😬', '🫠'];
+  const outs = [
+    'Payday\'s close. Grab the top 3 signup bonuses now so you\'ve got coins ready when you want them.',
+    'Ramen budget. Claim the top 4 for a 47 SC starter stack and log in daily.',
+    'Couch cushion money. Run the full tracker below every day: all 16 sites, 76+ SC, $0 spent.',
+    'Pocket lint. Full Broke Mode: every signup bonus, every daily login and the free mail-in entries. Zero dollars, all hustle.',
+  ];
+  const m = $('#meter');
+  const setM = () => {
+    const v = +m.value, face = $('#meterFace');
+    face.textContent = faces[v];
+    face.style.transform = `scale(${1 + v * 0.12}) rotate(${(v - 1.5) * 6}deg)`;
+    m.style.setProperty('--p', (v / 3) * 100 + '%');
+    $('#meterOut').textContent = outs[v];
+  };
+  m.addEventListener('input', () => { setM(); const r = $('#meterFace').getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 10); });
+  setM();
+
+  /* tracker */
+  const today = new Date().toDateString();
+  let st = store.get('cc_tracker', { day: today, done: [], streak: 0, last: null });
+  if (st.day !== today) {
+    const y = new Date(Date.now() - 864e5).toDateString();
+    if (st.last !== y && st.last !== today) st.streak = 0;
+    st = { ...st, day: today, done: [] };
+    store.set('cc_tracker', st);
+  }
+  const C = 2 * Math.PI * 52, fg = $('#ringFg');
+  fg.style.strokeDasharray = C;
+  function paint() {
+    const n = st.done.length;
+    $('#doneCount').textContent = n;
+    fg.style.strokeDashoffset = C * (1 - n / casinos.length);
+    $('#streak').textContent = st.streak;
+  }
+  $('#trList').innerHTML = casinos.map((c, i) => `
+    <li class="tr-row ${st.done.includes(c.id) ? 'done' : ''}" data-id="${c.id}" style="--d:${i * 30}ms">
+      <button class="tr-check" aria-label="Mark ${c.n} claimed" aria-pressed="${st.done.includes(c.id)}"><span>✓</span></button>
+      <div class="tr-name">${c.n}<small>${fmt(c.sc)} SC signup · ${c.daily} daily</small></div>
+      <a class="tr-go" href="${c.url}" target="_blank" rel="noopener${c.url === STAKE ? ' sponsored' : ''}">Claim ↗</a>
+    </li>`).join('');
+  $$('.tr-check').forEach(b => b.addEventListener('click', e => {
+    const row = b.closest('.tr-row'), id = row.dataset.id;
+    const on = !st.done.includes(id);
+    st.done = on ? [...st.done, id] : st.done.filter(x => x !== id);
+    if (on && st.last !== today) { st.streak = (st.streak || 0) + 1; st.last = today; }
+    row.classList.toggle('done', on); b.setAttribute('aria-pressed', on);
+    store.set('cc_tracker', st); paint();
+    if (on) {
+      burst(e.clientX, e.clientY, 16);
+      if (st.done.length === casinos.length) { party(); toast('Full run done. Certified stacker 🐵'); }
+    }
+  }));
+  $('#resetBtn').addEventListener('click', () => {
+    st.done = []; store.set('cc_tracker', st);
+    $$('.tr-row').forEach(r => r.classList.remove('done')); $$('.tr-check').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    paint(); toast('Tracker reset for today');
+  });
+  paint();
+});
+</script>
+</body>
+</html>

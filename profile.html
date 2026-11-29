@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Profile · Chump Change</title>
+<meta name="description" content="Your Chump Change account, Broke Mode streak and share link.">
+<meta name="theme-color" content="#14063f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="profile">
+<div class="wrap">
+  <header class="top">
+    <h1 class="logo" aria-label="Chump Change"><span class="w1" data-letters="0">CHUMP</span><span class="w2" data-letters="5">CHANGE</span></h1>
+  </header>
+  <div class="me rv">
+    <div class="avatar">🐵</div>
+    <div>
+      <div class="me-name"><span data-username="Guest">Guest</span> <span class="me-tag" data-if-user hidden>(Pro Chump)</span></div>
+      <div class="me-sub" id="meSub">No account yet</div>
+    </div>
+  </div>
+  <div class="stat-card big-stat rv" data-if-user hidden>
+    <div class="stat-label">Claimed in Broke Mode today</div>
+    <div class="stat-num"><span id="claimed">0</span><small> / 16 casinos</small></div>
+    <div class="stat-sub">Streak: <b id="pStreak">0</b> 🔥 · <a class="link" href="broke.html#tracker">Open tracker →</a></div>
+  </div>
+  <div class="join small rv" data-if-guest>
+    <div class="join-copy"><h2>Make a free account <span>in 10 seconds.</span></h2><p class="muted">Get the Broke Mode tracker, state check and first dibs on new drops.</p></div>
+    <a class="cta cta-main full" href="index.html#join">Create my free account <span>→</span></a>
+  </div>
+  <div class="stat-card big-stat rv">
+    <div class="stat-label">Total freeplay available</div>
+    <div class="stat-num"><span data-count="total">0</span><small> SC free</small></div>
+    <div class="stat-sub">Across all 16 free social sweepstakes platforms. No purchase required.</div>
+  </div>
+  <div class="share rv">
+    <div class="share-title">Put your friends on</div>
+    <p>Send them Chump Change so they can grab the free coins too.</p>
+    <div class="share-box"><input type="text" id="shareInput" value="https://chumpchange.win" readonly aria-label="Chump Change link"><button class="copy-btn" id="copyBtn">COPY</button></div>
+  </div>
+  <button class="link signout" id="signOut" data-if-user hidden>Sign out on this device</button>
+</div>
+<script src="persist.js"></script>
+<script src="common.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const { $, store, user, toast, burst, RESTRICTED } = CC;
+  const u = user();
+  if (u) {
+    const since = new Date(u.joined).toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
+    $('#meSub').textContent = `${u.state} · member since ${since}` + (RESTRICTED.includes(u.state) ? ' · ⚠️ restricted state' : '');
+    const st = store.get('cc_tracker', { day: '', done: [], streak: 0 });
+    $('#claimed').textContent = st.day === new Date().toDateString() ? st.done.length : 0;
+    $('#pStreak').textContent = st.streak || 0;
+  }
+  $('#copyBtn').addEventListener('click', e => {
+    const v = $('#shareInput').value;
+    const done = () => { toast('Link copied 🐵'); burst(e.clientX, e.clientY, 30); };
+    if (navigator.clipboard) navigator.clipboard.writeText(v).then(done, () => { $('#shareInput').select(); document.execCommand('copy'); done(); });
+    else { $('#shareInput').select(); document.execCommand('copy'); done(); }
+  });
+  $('#signOut').addEventListener('click', () => { store.del('cc_user'); location.reload(); });
+});
+</script>
+</body>
+</html>

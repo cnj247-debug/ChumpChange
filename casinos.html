@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>All Casinos · Chump Change</title>
+<meta name="description" content="Every sweepstakes casino with free Sweeps Coins on signup, ranked by freeplay and rating.">
+<meta name="theme-color" content="#14063f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="casinos">
+<div class="wrap">
+  <!-- NEON SIGN -->
+  <header class="strip-sign">
+    <div class="sign rv">
+      <span class="sign-top">WELCOME TO</span>
+      <h1 class="logo" aria-label="The Chump Strip"><span class="w1" data-letters="0">THE</span><span class="w2" data-letters="3">STRIP</span></h1>
+      <span class="sign-sub">16 casinos · <b data-count="total">0</b> free SC · open 24/7</span>
+    </div>
+  </header>
+
+  <!-- DOUBLE MARQUEE -->
+  <div class="marq" aria-hidden="true"><div class="marq-track" id="marq1"></div></div>
+  <div class="marq rev" aria-hidden="true"><div class="marq-track" id="marq2"></div></div>
+
+  <!-- JACKPOT BOARD -->
+  <section class="jp rv">
+    <div class="jp-main">
+      <span class="jp-label">🎰 Free Sweeps Coins on the board</span>
+      <div class="odometer" id="odo" aria-label="76.3 free Sweeps Coins"></div>
+    </div>
+    <div class="jp-mini">
+      <div><b data-count="25">0</b><small>Biggest bonus (SC)</small></div>
+      <div><b id="avgR">4.7</b><small>Avg rating ★</small></div>
+      <div><b data-count="12">0</b><small>Tier S &amp; A spots</small></div>
+      <div><b>$0</b><small>To claim them all</small></div>
+    </div>
+  </section>
+
+  <!-- PODIUM -->
+  <section class="block podium-wrap">
+    <div class="block-head rv"><span class="kicker">Top of the strip</span><h2>The <span>big three.</span></h2></div>
+    <div class="podium" id="podium"></div>
+  </section>
+
+  <!-- BONUS BOARD -->
+  <section class="block">
+    <div class="board rv">
+      <div class="board-head"><span class="dot"></span> BONUS BOARD <span class="live">LIVE OFFERS</span></div>
+      <div class="board-row board-cols"><span>#</span><span>Casino</span><span>Signup</span><span>Daily</span><span>Tier</span><span></span></div>
+      <div id="board"></div>
+    </div>
+  </section>
+
+  <!-- CONTROLS + GRID -->
+  <section class="block">
+    <div class="sec-head"><h3>Every casino on the strip</h3><span class="count-pill"><b id="shown">16</b> showing</span></div>
+    <div class="controls">
+      <label class="search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Search casinos…" aria-label="Search casinos"></label>
+      <div class="chips" role="group" aria-label="Sort casinos">
+        <button class="chip active" data-sort="all">👑 All</button>
+        <button class="chip" data-sort="free">⚡ Most freeplay</button>
+        <button class="chip" data-sort="rating">⭐ Top rated</button>
+        <button class="chip" data-sort="tier">🔥 Tier S &amp; A</button>
+        <button class="chip" data-sort="daily">📅 High daily</button>
+      </div>
+    </div>
+    <div class="grid busy" id="allList"></div>
+    <p class="empty" id="empty" hidden>No casinos match that. Try another name.</p>
+  </section>
+
+  <!-- SLOT -->
+  <section class="block">
+    <div class="slot" id="slot">
+      <div class="slot-head"><h2>Can't pick? <span>Pull the lever.</span></h2><p>We'll spin up a free bonus for you.</p></div>
+      <div class="slot-body">
+        <div class="reels"><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div class="payline" aria-hidden="true"></div></div>
+        <button class="lever" aria-label="Spin the slot machine"><span class="lever-stick"></span><span class="lever-ball"></span></button>
+      </div>
+      <button class="spin-btn">SPIN</button>
+      <div class="slot-result" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="block final rv">
+    <h2>Out of coins? <span>Broke Mode's got you.</span></h2>
+    <a class="broke" href="broke.html"><span class="boom">💥</span> ENTER BROKE MODE <span class="arr">›</span></a>
+  </section>
+</div>
+<script src="persist.js"></script>
+<script src="common.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const { $, $$, casinos, card, reveal, slot, fmt, hue, mono, STAKE, total, reduce } = CC;
+  const link = c => `href="${c.url}" target="_blank" rel="noopener${c.url === STAKE ? ' sponsored' : ''}"`;
+
+  /* marquees */
+  const m1 = casinos.map(c => `<span class="mq" style="--h:${hue(c)}">${c.n}</span><span class="mq-star">★</span>`).join('');
+  const m2 = casinos.map(c => `<span class="mq2">${fmt(c.sc)} SC FREE @ ${c.n.toUpperCase()}</span><span class="mq-star">◆</span>`).join('');
+  $('#marq1').innerHTML = m1 + m1; $('#marq2').innerHTML = m2 + m2;
+
+  /* odometer */
+  const digits = fmt(total).split('');
+  $('#odo').innerHTML = digits.map(d => d === '.' ? '<span class="odo-dot">.</span>' :
+    `<span class="odo-d"><span class="odo-strip" data-v="${d}">${[...Array(20)].map((_, i) => `<span>${i % 10}</span>`).join('')}</span></span>`).join('') + '<span class="odo-unit">SC</span>';
+  const spinOdo = () => $$('.odo-strip').forEach((s, i) => {
+    const v = +s.dataset.v; s.style.transition = 'none'; s.style.transform = 'translateY(0)'; s.offsetHeight;
+    s.style.transition = `transform ${reduce ? 0 : 1600 + i * 350}ms cubic-bezier(.16,1,.3,1)`;
+    s.style.transform = `translateY(-${(10 + v) * 1}em)`;
+  });
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { spinOdo(); o.disconnect(); } })).observe($('#odo'));
+  $('#avgR').textContent = (casinos.reduce((s, c) => s + c.r, 0) / casinos.length).toFixed(1);
+
+  /* podium */
+  const top = casinos.slice(0, 3), order = [1, 0, 2];
+  $('#podium').innerHTML = order.map(i => { const c = top[i]; return `
+    <a class="pod p${i + 1} rv" style="--d:${[150, 0, 300][i]}ms" ${link(c)}>
+      ${i === 0 ? '<span class="crown">👑</span>' : ''}
+      <span class="mono big" style="--h:${hue(c)}">${mono(c.n)}</span>
+      <b class="pod-n">${c.n}</b>
+      <span class="pod-sc">${fmt(c.sc)} SC</span>
+      <span class="pod-stand"><em>${i + 1}</em></span>
+    </a>`; }).join('');
+
+  /* bonus board */
+  $('#board').innerHTML = casinos.map((c, i) => `
+    <a class="board-row flip" style="--d:${i * 70}ms" ${link(c)}>
+      <span class="b-rank">${String(i + 1).padStart(2, '0')}</span>
+      <span class="b-name"><span class="mono sm" style="--h:${hue(c)}">${mono(c.n)}</span>${c.n}</span>
+      <span class="b-sc">${fmt(c.sc)} SC</span>
+      <span class="b-daily ${c.daily === 'High' ? 'hi' : ''}">${c.daily.toUpperCase()}</span>
+      <span class="b-tier t-${c.t.toLowerCase()}">${c.t}</span>
+      <span class="b-go">GO ›</span>
+    </a>`).join('');
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { $$('.flip').forEach(r => r.classList.add('on')); o.disconnect(); } }), { threshold: 0.1 }).observe($('#board'));
+
+  /* grid */
+  let mode = 'all';
+  function render() {
+    const q = $('#q').value.trim().toLowerCase();
+    let list = [...casinos];
+    if (mode === 'free') list.sort((a, b) => b.sc - a.sc);
+    if (mode === 'rating') list.sort((a, b) => b.r - a.r || b.sc - a.sc);
+    if (mode === 'tier') list = list.filter(c => c.t !== 'B');
+    if (mode === 'daily') list = list.filter(c => c.daily === 'High');
+    if (q) list = list.filter(c => c.n.toLowerCase().includes(q));
+    $('#allList').innerHTML = list.map((c, i) => card(c, i, { sticker: true })).join('');
+    $('#shown').textContent = list.length;
+    $('#empty').hidden = list.length > 0;
+    reveal();
+  }
+  $$('.chip').forEach(ch => ch.addEventListener('click', () => { $$('.chip').forEach(x => x.classList.remove('active')); ch.classList.add('active'); mode = ch.dataset.sort; render(); }));
+  $('#q').addEventListener('input', render);
+  render();
+  slot($('#slot'));
+});
+</script>
+</body>
+</html>
