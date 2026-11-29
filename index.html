@@ -104,7 +104,7 @@
         <div class="state-msg" id="stateMsg" aria-live="polite"></div>
         <label class="check"><input type="checkbox" name="age" required> I'm 18+ (21+ where required) and I agree to play responsibly.</label>
         <button class="cta cta-main full" type="submit">Create my free account <span>→</span></button>
-        <p class="fine">Your account is saved on this device. No purchase necessary.</p>
+        <p class="fine">We'll only email you about new free bonus drops. No spam, no purchase necessary.</p>
         <div class="form-err" id="formErr" role="alert"></div>
       </form>
 
@@ -193,6 +193,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!state) return (err.textContent = 'Pick your state.', f.state.focus());
     if (!f.age.checked) return (err.textContent = 'You need to confirm your age to join.', f.age.focus());
     store.set('cc_user', { name, email, state, joined: Date.now() });
+    fetch('https://formsubmit.co/ajax/chumpchangecasino@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ name, email, state, age_confirmed: 'yes', signed_up: new Date().toLocaleString(), _subject: `New Chump Change sign-up: ${name} (${state})`, _template: 'table', _captcha: 'false' }),
+    }).catch(() => {});
     party();
     toast(`Welcome to the crew, ${name} 🐵`);
     document.querySelectorAll('[data-username]').forEach(el => (el.textContent = name));
