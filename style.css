@@ -810,3 +810,11 @@ body{padding-bottom:0}
 .ticker{z-index:3}
 .ln-scroll{top:68px}
 body{padding-top:68px}
+
+/* ===== top art (home + casinos) ===== */
+.top-art{position:relative;margin:16px auto 0;max-width:760px;border-radius:24px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 0 0 4px #ffc93a22,0 0 50px #ff3bdc66;animation:heroIn 1s var(--ease) both}
+.top-art img{width:100%;height:auto;display:block;animation:breathe 7s ease-in-out infinite}
+.strip-top{display:grid;gap:4px;justify-items:center;padding-top:16px}
+.jp-art{position:relative;margin:0;width:min(100%,420px);border-radius:24px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 0 0 4px #ffc93a22,0 0 50px #ffc93a66;animation:heroIn 1s var(--ease) both}
+.jp-art img{width:100%;height:auto;max-height:440px;object-fit:cover;object-position:top;display:block;animation:breathe 7s ease-in-out infinite}
+@media(min-width:880px){.strip-top{grid-template-columns:auto 1fr;align-items:center;gap:30px}.jp-art{width:340px}.jp-art img{max-height:none}}
