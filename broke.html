@@ -24,8 +24,8 @@
       </h1>
       <p class="bm-lead">Nobody will float ya a few bucks? That's fine. <b>We got ya.</b> Here's how to stack free Sweeps Coins with exactly <span class="hl">$0.00</span> in your pocket.</p>
       <div class="bm-stats">
-        <div class="bm-stat"><b data-count="47">0</b><small>SC starter stack from the top 4</small></div>
-        <div class="bm-stat"><b data-count="total">0</b><small>SC if you claim all 16</small></div>
+        <div class="bm-stat"><b data-count="top4">0</b><small>SC starter stack from the top 4</small></div>
+        <div class="bm-stat"><b data-count="total">0</b><small>SC if you claim all <span data-n>63</span></small></div>
       </div>
       <a class="cta cta-main" href="#tracker">Start my tracker <span>↓</span></a>
     </div>
@@ -55,7 +55,7 @@
   <section class="block">
     <div class="block-head rv"><span class="kicker">The $0 game plan</span><h2>Five moves to <span>stack coins.</span></h2></div>
     <div class="plan">
-      <article class="move rv" style="--d:0ms"><span class="m-n">01</span><h3>Claim every signup bonus</h3><p>Hit all 16 casinos once. That's 76+ free Sweeps Coins before you do anything else. Start with Tier S.</p></article>
+      <article class="move rv" style="--d:0ms"><span class="m-n">01</span><h3>Claim every signup bonus</h3><p>Hit all <span data-n>63</span> casinos once. That's <span data-total>100</span>+ free Sweeps Coins before you do anything else. Start with Tier S.</p></article>
       <article class="move rv" style="--d:80ms"><span class="m-n">02</span><h3>Log in every day</h3><p>Most sites drop free coins daily just for logging in. Use the tracker below so you never miss one.</p></article>
       <article class="move rv" style="--d:160ms"><span class="m-n">03</span><h3>Use free mail-in entries</h3><p>Sweepstakes casinos offer a free way to get Sweeps Coins, often by mailing a request. Check each site's sweepstakes rules.</p></article>
       <article class="move rv" style="--d:240ms"><span class="m-n">04</span><h3>Follow for giveaways</h3><p>Casinos run social giveaways and bonus codes. Follow the ones you like and check in when you claim.</p></article>
@@ -72,7 +72,7 @@
             <circle cx="60" cy="60" r="52" class="pr-bg"/>
             <circle cx="60" cy="60" r="52" class="pr-fg" id="ringFg"/>
           </svg>
-          <div class="ring-num"><b id="doneCount">0</b><small>/ 16</small></div>
+          <div class="ring-num"><b id="doneCount">0</b><small>/ <span data-n>63</span></small></div>
         </div>
         <div class="tr-copy">
           <span class="kicker">Daily drop tracker</span>
@@ -93,7 +93,7 @@
 
   <section class="block final rv">
     <h2>Broke today. <span>Stacked tomorrow.</span></h2>
-    <a class="cta cta-main" href="casinos.html">Browse all 16 casinos <span>→</span></a>
+    <a class="cta cta-main" href="casinos.html">Browse all <span data-n>63</span> casinos <span>→</span></a>
   </section>
 </div>
 
@@ -109,8 +109,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const faces = ['😎', '😐', '😬', '🫠'];
   const outs = [
     'Payday\'s close. Grab the top 3 signup bonuses now so you\'ve got coins ready when you want them.',
-    'Ramen budget. Claim the top 4 for a 47 SC starter stack and log in daily.',
-    'Couch cushion money. Run the full tracker below every day: all 16 sites, 76+ SC, $0 spent.',
+    `Ramen budget. Claim the top 4 for a ${Math.floor(CC.casinos.slice(0,4).reduce((s,c)=>s+c.sc,0))} SC starter stack and log in daily.`,
+    `Couch cushion money. Run the full tracker below every day: all ${CC.count} sites, ${Math.floor(CC.total)}+ SC, $0 spent.`,
     'Pocket lint. Full Broke Mode: every signup bonus, every daily login and the free mail-in entries. Zero dollars, all hustle.',
   ];
   const m = $('#meter');
@@ -144,7 +144,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#trList').innerHTML = casinos.map((c, i) => `
     <li class="tr-row ${st.done.includes(c.id) ? 'done' : ''}" data-id="${c.id}" style="--d:${i * 30}ms">
       <button class="tr-check" aria-label="Mark ${c.n} claimed" aria-pressed="${st.done.includes(c.id)}"><span>✓</span></button>
-      <div class="tr-name">${c.n}<small>${fmt(c.sc)} SC signup · ${c.daily} daily</small></div>
+      <div class="tr-name">${c.n}<small>${CC.bonus(c)} signup · ${c.daily} daily</small></div>
       <a class="tr-go" href="${c.url}" target="_blank" rel="noopener${c.url === STAKE ? ' sponsored' : ''}">Claim ↗</a>
     </li>`).join('');
   $$('.tr-check').forEach(b => b.addEventListener('click', e => {

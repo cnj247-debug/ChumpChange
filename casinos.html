@@ -18,7 +18,7 @@
     <div class="sign rv">
       <span class="sign-top">WELCOME TO</span>
       <h1 class="logo" aria-label="The Chump Strip"><span class="w1" data-letters="0">THE</span><span class="w2" data-letters="3">STRIP</span></h1>
-      <span class="sign-sub">16 casinos · <b data-count="total">0</b> free SC · open 24/7</span>
+      <span class="sign-sub"><span data-n>63</span> casinos · <b data-count="total">0</b> free SC · open 24/7</span>
     </div>
   </header>
 
@@ -30,11 +30,11 @@
   <section class="jp rv">
     <div class="jp-main">
       <span class="jp-label">🎰 Free Sweeps Coins on the board</span>
-      <div class="odometer" id="odo" aria-label="76.3 free Sweeps Coins"></div>
+      <div class="odometer" id="odo" aria-label="Free Sweeps Coins total"></div>
     </div>
     <div class="jp-mini">
       <div><b data-count="25">0</b><small>Biggest bonus (SC)</small></div>
-      <div><b id="avgR">4.7</b><small>Avg rating ★</small></div>
+      <div><b id="avgR">0</b><small>Instant/fast cashout</small></div>
       <div><b data-count="12">0</b><small>Tier S &amp; A spots</small></div>
       <div><b>$0</b><small>To claim them all</small></div>
     </div>
@@ -57,13 +57,14 @@
 
   <!-- CONTROLS + GRID -->
   <section class="block">
-    <div class="sec-head"><h3>Every casino on the strip</h3><span class="count-pill"><b id="shown">16</b> showing</span></div>
+    <div class="sec-head"><h3>Every casino on the strip</h3><span class="count-pill"><b id="shown">63</b> showing</span></div>
     <div class="controls">
       <label class="search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Search casinos…" aria-label="Search casinos"></label>
       <div class="chips" role="group" aria-label="Sort casinos">
         <button class="chip active" data-sort="all">👑 All</button>
-        <button class="chip" data-sort="free">⚡ Most freeplay</button>
-        <button class="chip" data-sort="rating">⭐ Top rated</button>
+        <button class="chip" data-sort="free">💰 Most freeplay</button>
+        <button class="chip" data-sort="speed">⚡ Fastest cashout</button>
+        <button class="chip" data-sort="new">🆕 New</button>
         <button class="chip" data-sort="tier">🔥 Tier S &amp; A</button>
         <button class="chip" data-sort="daily">📅 High daily</button>
       </div>
@@ -99,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* marquees */
   const m1 = casinos.map(c => `<span class="mq" style="--h:${hue(c)}">${c.n}</span><span class="mq-star">★</span>`).join('');
-  const m2 = casinos.map(c => `<span class="mq2">${fmt(c.sc)} SC FREE @ ${c.n.toUpperCase()}</span><span class="mq-star">◆</span>`).join('');
+  const m2 = casinos.map(c => `<span class="mq2">${CC.bonus(c)} FREE @ ${c.n.toUpperCase()}</span><span class="mq-star">◆</span>`).join('');
   $('#marq1').innerHTML = m1 + m1; $('#marq2').innerHTML = m2 + m2;
 
   /* odometer */
@@ -112,7 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
     s.style.transform = `translateY(-${(10 + v) * 1}em)`;
   });
   new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { spinOdo(); o.disconnect(); } })).observe($('#odo'));
-  $('#avgR').textContent = (casinos.reduce((s, c) => s + c.r, 0) / casinos.length).toFixed(1);
+  $('#avgR').textContent = casinos.filter(c => c.speed === 'Instant' || c.speed === 'Fast').length;
 
   /* podium */
   const top = casinos.slice(0, 3), order = [1, 0, 2];
@@ -121,7 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ${i === 0 ? '<span class="crown">👑</span>' : ''}
       <span class="mono big" style="--h:${hue(c)}">${mono(c.n)}</span>
       <b class="pod-n">${c.n}</b>
-      <span class="pod-sc">${fmt(c.sc)} SC</span>
+      <span class="pod-sc">${CC.bonus(c)}</span>
       <span class="pod-stand"><em>${i + 1}</em></span>
     </a>`; }).join('');
 
@@ -130,7 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <a class="board-row flip" style="--d:${i * 70}ms" ${link(c)}>
       <span class="b-rank">${String(i + 1).padStart(2, '0')}</span>
       <span class="b-name"><span class="mono sm" style="--h:${hue(c)}">${mono(c.n)}</span>${c.n}</span>
-      <span class="b-sc">${fmt(c.sc)} SC</span>
+      <span class="b-sc">${CC.bonus(c)}</span>
       <span class="b-daily ${c.daily === 'High' ? 'hi' : ''}">${c.daily.toUpperCase()}</span>
       <span class="b-tier t-${c.t.toLowerCase()}">${c.t}</span>
       <span class="b-go">GO ›</span>
@@ -143,7 +144,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const q = $('#q').value.trim().toLowerCase();
     let list = [...casinos];
     if (mode === 'free') list.sort((a, b) => b.sc - a.sc);
-    if (mode === 'rating') list.sort((a, b) => b.r - a.r || b.sc - a.sc);
+    if (mode === 'speed') list.sort((a, b) => CC.SPEED[a.speed] - CC.SPEED[b.speed] || a.slow - b.slow);
+    if (mode === 'new') list = list.filter(c => c.isNew);
     if (mode === 'tier') list = list.filter(c => c.t !== 'B');
     if (mode === 'daily') list = list.filter(c => c.daily === 'High');
     if (q) list = list.filter(c => c.n.toLowerCase().includes(q));

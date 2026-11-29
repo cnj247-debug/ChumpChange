@@ -5,25 +5,76 @@
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
 
+  /* Data from sweepsgrail.com (Nov 29, 2026). Offers change often, check each site. */
   const casinos = [
-    { id: 'stake', n: 'Stake.us', sc: 25, r: 5.0, t: 'S', daily: 'High', url: STAKE, note: 'Highest signup freeplay available right now.' },
-    { id: 'zula', n: 'Zula Casino', sc: 10, r: 4.9, t: 'A', daily: 'High', url: 'https://www.zulacasino.com', note: 'Instant free credit on phone & email verify.' },
-    { id: 'sportzino', n: 'Sportzino', sc: 7, r: 4.8, t: 'A', daily: 'High', url: 'https://sportzino.com', note: 'Sports picks & slots social sweepstakes.' },
-    { id: 'wow', n: 'WOW Vegas', sc: 5, r: 4.8, t: 'A', daily: 'Med', url: 'https://www.wowvegas.com', note: '900+ slot games with free coin drops.' },
-    { id: 'casinio', n: 'Casinio', sc: 4, r: 4.7, t: 'B', daily: 'Med', url: 'https://casinio.com' },
-    { id: 'lonestar', n: 'LoneStar', sc: 2.5, r: 4.7, t: 'A', daily: 'High', url: 'https://lonestar.com' },
-    { id: 'playfame', n: 'PlayFame', sc: 2.5, r: 4.7, t: 'A', daily: 'High', url: 'https://playfame.com' },
-    { id: 'spree', n: 'Spree', sc: 2.5, r: 4.6, t: 'B', daily: 'High', url: 'https://spree.com' },
-    { id: 'megabonanza', n: 'MegaBonanza', sc: 2.5, r: 4.7, t: 'B', daily: 'Med', url: 'https://megabonanza.com' },
-    { id: 'jackpota', n: 'Jackpota', sc: 2.5, r: 4.6, t: 'B', daily: 'Med', url: 'https://jackpota.com' },
-    { id: 'spinblitz', n: 'SpinBlitz', sc: 2.5, r: 4.6, t: 'A', daily: 'Med', url: 'https://spinblitz.com' },
-    { id: 'pulsz', n: 'Pulsz', sc: 2.3, r: 4.8, t: 'A', daily: 'High', url: 'https://www.pulsz.com' },
-    { id: 'crown', n: 'Crown Coins', sc: 2, r: 4.8, t: 'A', daily: 'High', url: 'https://crowncoinscasino.com' },
-    { id: 'realprize', n: 'RealPrize', sc: 2, r: 4.7, t: 'A', daily: 'High', url: 'https://www.realprize.com' },
-    { id: 'luckyland', n: 'LuckyLand Slots', sc: 2, r: 4.7, t: 'A', daily: 'Med', url: 'https://luckylandslots.com' },
-    { id: 'chumba', n: 'Chumba Casino', sc: 2, r: 4.7, t: 'A', daily: 'Med', url: 'https://www.chumbacasino.com' },
+    {"id": "stake", "n": "Stake.us", "sc": 25.0, "w": "25 SC", "t": "S", "daily": "High", "speed": "Instant", "slow": 1, "promo": "Low", "cash": "$50", "gift": "-", "crypto": "$50", "vip": "Yes", "vipGC": true, "parent": "Sweepsteaks Limited", "loc": "Cyprus", "isNew": false, "url": STAKE, "note": "Highest signup freeplay on the list."},
+    {"id": "crowncoins", "n": "Crown Coins", "sc": 2.0, "w": "2 SC", "t": "S", "daily": "High", "speed": "Normal", "slow": 9, "promo": "High", "cash": "$50", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": true, "parent": "Sunflower LTD", "loc": "USA - Delaware", "isNew": false, "url": "https://crowncoinscasino.com"},
+    {"id": "zula", "note": "Instant free credit on phone & email verify.", "n": "Zula Casino", "sc": 10.0, "w": "10 SC", "t": "A", "daily": "High", "speed": "Normal", "slow": 14, "promo": "Med", "cash": "$50", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": true, "parent": "Priority Play, SCPS LLC", "loc": "USA - Delaware", "isNew": false, "url": "https://www.zulacasino.com"},
+    {"id": "sportzino", "n": "Sportzino", "sc": 7.0, "w": "7 SC", "t": "A", "daily": "High", "speed": "Normal", "slow": 12, "promo": "Med", "cash": "$50", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": true, "parent": "Priority Play, SSPS LLC", "loc": "USA - Delaware", "isNew": false, "url": "https://sportzino.com", "note": "Sports picks & slots social sweepstakes."},
+    {"id": "luckylandcasino", "n": "LuckyLand Casino", "sc": 5.0, "w": "5 SC", "t": "A", "daily": "Med", "speed": "Normal", "slow": 10, "promo": "Med", "cash": "$50", "gift": "$10", "crypto": "-", "vip": "Yes", "vipGC": true, "parent": "VGW, VGW LuckyLand, Inc", "loc": "Malta", "isNew": false, "url": "https://www.luckylandcasino.com"},
+    {"id": "legendz", "n": "Legendz", "sc": 3.0, "w": "3 SC", "t": "A", "daily": "High", "speed": "Fast", "slow": 7, "promo": "Med", "cash": "$100", "gift": "$10", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "Platinum Panther LTD/LLC", "loc": "Malta", "isNew": false, "url": "https://www.legendz.com"},
+    {"id": "mcluck", "n": "McLuck", "sc": 2.5, "w": "2.5 SC", "t": "A", "daily": "Med", "speed": "Normal", "slow": 12, "promo": "High", "cash": "$75", "gift": "$10", "crypto": "-", "vip": "Yes", "vipGC": true, "parent": "B-Two Operations Limited (B2)", "loc": "Isle Of Man", "isNew": false, "url": "https://www.mcluck.com"},
+    {"id": "playfame", "n": "PlayFame", "sc": 2.5, "w": "2.5 SC", "t": "A", "daily": "Med", "speed": "Normal", "slow": 12, "promo": "High", "cash": "$75", "gift": "$10", "crypto": "-", "vip": "Yes", "vipGC": true, "parent": "B-Two Operations Limited (B2)", "loc": "Estonia", "isNew": false, "url": "https://www.playfame.com"},
+    {"id": "hellomillions", "n": "HelloMillions", "sc": 2.5, "w": "2.5 SC", "t": "A", "daily": "Med", "speed": "Normal", "slow": 15, "promo": "High", "cash": "$75", "gift": "$10", "crypto": "-", "vip": "Yes", "vipGC": true, "parent": "B-Two Operations Limited (B2)", "loc": "Isle Of Man", "isNew": false, "url": "https://www.hellomillions.com"},
+    {"id": "lonestar", "n": "LoneStar", "sc": 2.5, "w": "2.5 SC", "t": "A", "daily": "High", "speed": "Normal", "slow": 36, "promo": "High", "cash": "$100", "gift": "$45", "crypto": "-", "vip": "No", "vipGC": false, "parent": "RealPlay Tech Inc.", "loc": "USA - Delaware", "isNew": false, "url": "https://lonestarcasino.com"},
+    {"id": "spinblitz", "n": "SpinBlitz", "sc": 2.5, "w": "2.5 SC", "t": "A", "daily": "Med", "speed": "Normal", "slow": 10, "promo": "High", "cash": "$75", "gift": "$10", "crypto": "-", "vip": "No", "vipGC": false, "parent": "B-Two Operations Limited (B2)", "loc": "Isle Of Man", "isNew": false, "url": "https://www.spinblitz.com"},
+    {"id": "pulsz", "n": "Pulsz", "sc": 2.0, "w": "2 SC", "t": "A", "daily": "Med", "speed": "Normal", "slow": 12, "promo": "High", "cash": "$100", "gift": "$10", "crypto": "-", "vip": "Yes", "vipGC": true, "parent": "Yellow Social (YSI)", "loc": "Gibraltar", "isNew": false, "url": "https://www.pulsz.com"},
+    {"id": "coinsbackcasino", "n": "CoinsBack Casino", "sc": 2.0, "w": "2 SC", "t": "A", "daily": "None", "speed": "Normal", "slow": 14, "promo": "High", "cash": "$100", "gift": "-", "crypto": "-", "vip": "No", "vipGC": false, "parent": "MW Services Limited", "loc": "Gibraltar", "isNew": true, "url": "https://www.coinsbackcasino.com"},
+    {"id": "realprize", "n": "RealPrize", "sc": 2.0, "w": "2 SC", "t": "A", "daily": "High", "speed": "Normal", "slow": 40, "promo": "High", "cash": "$100", "gift": "$45", "crypto": "-", "vip": "Yes", "vipGC": true, "parent": "RealPlay Tech Inc.", "loc": "USA - Delaware", "isNew": false, "url": "https://realprize.com"},
+    {"id": "pulszbingo", "n": "Pulsz Bingo", "sc": 2.0, "w": "2 SC", "t": "A", "daily": "Med", "speed": "Normal", "slow": 9, "promo": "High", "cash": "$100", "gift": "$25", "crypto": "-", "vip": "Yes", "vipGC": true, "parent": "Yellow Social (YSI)", "loc": "Gibraltar", "isNew": false, "url": "https://www.pulszbingo.com"},
+    {"id": "spinquest", "n": "SpinQuest", "sc": 2.0, "w": "2 SC", "t": "A", "daily": "High", "speed": "Instant", "slow": 10, "promo": "Med", "cash": "-", "gift": "-", "crypto": "-", "vip": "No", "vipGC": false, "parent": "Social Gaming Room LLC", "loc": "USA - California", "isNew": false, "url": "https://spinquest.com"},
+    {"id": "chumba", "n": "Chumba Casino", "sc": 2.0, "w": "2 SC", "t": "A", "daily": "Med", "speed": "Normal", "slow": 16, "promo": "Med", "cash": "$100", "gift": "$10", "crypto": "-", "vip": "No", "vipGC": false, "parent": "VGW, VGW Holdings", "loc": "Malta", "isNew": false, "url": "https://www.chumbacasino.com"},
+    {"id": "shuffle", "n": "Shuffle", "sc": 1.0, "w": "1 SC", "t": "A", "daily": "High", "speed": "Instant", "slow": 6, "promo": "Low", "cash": "-", "gift": "-", "crypto": "$100", "vip": "Yes", "vipGC": true, "parent": "Munyon Canyon Ltd.", "loc": "British Virgin Islands", "isNew": false, "url": "https://shuffle.us"},
+    {"id": "myprize", "n": "MyPrize", "sc": 1.0, "w": "1 SC", "t": "A", "daily": "Med", "speed": "Instant", "slow": 7, "promo": "High", "cash": "$100", "gift": "-", "crypto": "$100", "vip": "Yes", "vipGC": true, "parent": "My Technology Inc.", "loc": "USA - Florida", "isNew": false, "url": "https://myprize.us"},
+    {"id": "modo", "n": "Modo", "sc": 1.0, "w": "1 SC", "t": "A", "daily": "Low", "speed": "Fast", "slow": 4, "promo": "High", "cash": "$50", "gift": "$20", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "ARB Gaming LLC", "loc": "USA - Arizona", "isNew": false, "url": "https://modo.us"},
+    {"id": "rebet", "n": "ReBet", "sc": 1.0, "w": "1 SC", "t": "A", "daily": "High", "speed": "Instant", "slow": 4, "promo": "High", "cash": "$20", "gift": "-", "crypto": "-", "vip": "No", "vipGC": false, "parent": "ReBet Inc", "loc": "USA - Massachusetts", "isNew": false, "url": "https://rebet.app"},
+    {"id": "dogghouse", "n": "Dogg House", "sc": 1.0, "w": "1 SC", "t": "A", "daily": "High", "speed": "Instant", "slow": 5, "promo": "High", "cash": "$20", "gift": "-", "crypto": "-", "vip": "No", "vipGC": false, "parent": "Trivelta LLC", "loc": "USA - Massachusetts", "isNew": false, "url": "https://dogghousecasino.com"},
+    {"id": "rainbetus", "n": "Rainbet.us", "sc": 0, "w": "1 RC", "t": "A", "daily": "High", "speed": "Fast", "slow": 7, "promo": "Med", "cash": "$50", "gift": "-", "crypto": "$15", "vip": "Yes", "vipGC": false, "parent": "Sweepstone Ltd", "loc": "Cyprus", "isNew": true, "url": "https://rainbet.us"},
+    {"id": "rolla", "n": "Rolla", "sc": 10.0, "w": "10 SC", "t": "B", "daily": "Low", "speed": "Normal", "slow": 18, "promo": "Med", "cash": "$100", "gift": "$50", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "MW Services Limited", "loc": "Gibraltar", "isNew": false, "url": "https://www.rolla.com"},
+    {"id": "wowvegas", "n": "WOW Vegas", "sc": 5.0, "w": "5 SC", "t": "B", "daily": "Med", "speed": "Normal", "slow": 17, "promo": "Med", "cash": "$50", "gift": "$20", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "MW Services Limited", "loc": "Gibraltar", "isNew": false, "url": "https://www.wowvegas.com"},
+    {"id": "novig", "n": "Novig", "sc": 5.0, "w": "5 SC", "t": "B", "daily": "Low", "speed": "Normal", "slow": 9, "promo": "High", "cash": "$20", "gift": "-", "crypto": "-", "vip": "No", "vipGC": false, "parent": "Novig Technologies, Inc", "loc": "USA - New York", "isNew": false, "url": "https://novig.us"},
+    {"id": "casinio", "n": "Casinio", "sc": 4.0, "w": "4 SC", "t": "B", "daily": "Med", "speed": "Normal", "slow": 11, "promo": "Med", "cash": "$100", "gift": "$100", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "Parea Gaming, Inc", "loc": "", "isNew": true, "url": "https://casinio.com"},
+    {"id": "mojogo", "n": "Mojogo", "sc": 3.3, "w": "3.3 SC", "t": "B", "daily": "None", "speed": "Normal", "slow": 14, "promo": "Med", "cash": "$100", "gift": "-", "crypto": "-", "vip": "No", "vipGC": false, "parent": "", "loc": "", "isNew": true, "url": "https://www.mojogo.com"},
+    {"id": "jollysweeps", "n": "JollySweeps", "sc": 3.0, "w": "3 SC", "t": "B", "daily": "Low", "speed": "Normal", "slow": 14, "promo": "Med", "cash": "$100", "gift": "$50", "crypto": "-", "vip": "No", "vipGC": false, "parent": "Platinum Panther Ltd", "loc": "Malta", "isNew": true, "url": "https://jollysweeps.com"},
+    {"id": "runeriches", "n": "RuneRiches", "sc": 3.0, "w": "3 SC", "t": "B", "daily": "Low", "speed": "Normal", "slow": 14, "promo": "Med", "cash": "$100", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "Chariot Interactive LLC", "loc": "USA", "isNew": true, "url": "https://www.runeriches.com"},
+    {"id": "spree", "n": "Spree", "sc": 2.5, "w": "2.5 SC", "t": "B", "daily": "Med", "speed": "Normal", "slow": 10, "promo": "High", "cash": "$100", "gift": "$10", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "Play Spree Ltd", "loc": "Isle Of Man", "isNew": false, "url": "https://spree.com"},
+    {"id": "megabonanza", "n": "MegaBonanza", "sc": 2.5, "w": "2.5 SC", "t": "B", "daily": "Med", "speed": "Normal", "slow": 12, "promo": "High", "cash": "$50", "gift": "$10", "crypto": "-", "vip": "Yes", "vipGC": true, "parent": "LuminaryPlay Operations Limited (B2)", "loc": "Estonia", "isNew": false, "url": "https://www.megabonanza.com"},
+    {"id": "jackpota", "n": "Jackpota", "sc": 2.5, "w": "2.5 SC", "t": "B", "daily": "Med", "speed": "Normal", "slow": 10, "promo": "High", "cash": "$75", "gift": "$10", "crypto": "-", "vip": "No", "vipGC": false, "parent": "Silver Social Operations Limited (B2)", "loc": "Estonia", "isNew": false, "url": "https://www.jackpota.com"},
+    {"id": "pickem", "n": "PickEm", "sc": 2.0, "w": "2 SC", "t": "B", "daily": "Med", "speed": "Normal", "slow": 13, "promo": "Med", "cash": "$100", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "Joyloop, Inc.", "loc": "", "isNew": true, "url": "https://pickem.social"},
+    {"id": "upup", "n": "UpUp", "sc": 2.0, "w": "2 SC", "t": "B", "daily": "Med", "speed": "Normal", "slow": 8, "promo": "Med", "cash": "$100", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": true, "parent": "Infinity Up Pty Ltd", "loc": "Austrailia", "isNew": true, "url": "https://upupcasino.com"},
+    {"id": "baba", "n": "Baba", "sc": 2.0, "w": "2 SC", "t": "B", "daily": "Low", "speed": "Normal", "slow": 35, "promo": "Low", "cash": "$100", "gift": "$50", "crypto": "-", "vip": "No", "vipGC": false, "parent": "Baba Entertainment LTD", "loc": "USA - Florida", "isNew": false, "url": "https://www.babacasino.com"},
+    {"id": "jackpotdaily", "n": "Jackpot Daily", "sc": 2.0, "w": "2 SC", "t": "B", "daily": "Med", "speed": "Normal", "slow": 17, "promo": "High", "cash": "$100", "gift": "-", "crypto": "-", "vip": "No", "vipGC": false, "parent": "", "loc": "", "isNew": false, "url": "https://www.jackpotdaily.com"},
+    {"id": "stackr", "n": "Stackr", "sc": 2.0, "w": "2 SC", "t": "B", "daily": "Low", "speed": "Normal", "slow": 18, "promo": "Med", "cash": "$100", "gift": "-", "crypto": "$100", "vip": "Yes", "vipGC": false, "parent": "Stackr Social LLC", "loc": "USA - Arizona", "isNew": false, "url": "https://www.stackrcasino.com"},
+    {"id": "dara", "n": "Dara", "sc": 2.0, "w": "2 SC", "t": "B", "daily": "Low", "speed": "Normal", "slow": 25, "promo": "Med", "cash": "$100", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "International Games System Co., Ltd.", "loc": "Taiwan", "isNew": false, "url": "https://daracasino.com"},
+    {"id": "fortunarush", "n": "FortunaRush", "sc": 1.2, "w": "1.2 SC", "t": "B", "daily": "Med", "speed": "Normal", "slow": 22, "promo": "High", "cash": "$100", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "FortunaRush Entertainment LLC", "loc": "USA - Delaware", "isNew": false, "url": "https://www.fortunarush.com"},
+    {"id": "vegasbuilder", "n": "VegasBuilder", "sc": 1.0, "w": "1 SC", "t": "B", "daily": "Low", "speed": "Normal", "slow": 11, "promo": "High", "cash": "$100", "gift": "-", "crypto": "-", "vip": "No", "vipGC": false, "parent": "", "loc": "", "isNew": true, "url": "https://vegasbuilder.com"},
+    {"id": "slothub", "n": "SlotHub", "sc": 1.0, "w": "1 SC", "t": "B", "daily": "Low", "speed": "Normal", "slow": 9, "promo": "High", "cash": "$100", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "", "loc": "", "isNew": true, "url": "https://slothub.us"},
+    {"id": "crazycoins", "n": "Crazy Coins", "sc": 1.0, "w": "1 SC", "t": "B", "daily": "Low", "speed": "Normal", "slow": 21, "promo": "Med", "cash": "$75", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "CrazyCoins Holding LLC", "loc": "USA", "isNew": true, "url": "https://crazycoinscasino.com"},
+    {"id": "joya", "n": "Joya", "sc": 1.0, "w": "1 SC", "t": "B", "daily": "Low", "speed": "Normal", "slow": 12, "promo": "High", "cash": "$100", "gift": "-", "crypto": "-", "vip": "No", "vipGC": false, "parent": "", "loc": "", "isNew": true, "url": "https://joya.us"},
+    {"id": "coinz", "n": "Coinz", "sc": 1.0, "w": "1 SC", "t": "B", "daily": "Low", "speed": "Normal", "slow": 10, "promo": "High", "cash": "$100", "gift": "-", "crypto": "-", "vip": "No", "vipGC": false, "parent": "", "loc": "", "isNew": true, "url": "https://coinz.us"},
+    {"id": "sweepstakescasino", "n": "SweepstakesCasino", "sc": 1.0, "w": "1 SC", "t": "B", "daily": "Low", "speed": "Fast", "slow": 8, "promo": "Med", "cash": "$50", "gift": "-", "crypto": "$50", "vip": "Yes", "vipGC": false, "parent": "WW Funcrafters JWA LLC", "loc": "USA - Delaware", "isNew": false, "url": "https://sweepstakescasino.com"},
+    {"id": "thrillcoins", "n": "ThrillCoins", "sc": 1.0, "w": "1 SC", "t": "B", "daily": "Low", "speed": "Fast", "slow": 12, "promo": "High", "cash": "$50", "gift": "-", "crypto": "$50", "vip": "Yes", "vipGC": false, "parent": "WW Funcrafters JWA LLC", "loc": "USA - Delaware", "isNew": false, "url": "https://thrillcoins.com"},
+    {"id": "bangcoins", "n": "BangCoins", "sc": 1.0, "w": "1 SC", "t": "B", "daily": "None", "speed": "Instant", "slow": 7, "promo": "High", "cash": "$50", "gift": "-", "crypto": "$50", "vip": "Yes", "vipGC": false, "parent": "WW Funcrafters JWA LLC", "loc": "USA - Delaware", "isNew": false, "url": "https://bangcoins.com"},
+    {"id": "dimesweeps", "n": "DimeSweeps", "sc": 1.0, "w": "1 SC", "t": "B", "daily": "None", "speed": "Instant", "slow": 10, "promo": "High", "cash": "$50", "gift": "-", "crypto": "$50", "vip": "Yes", "vipGC": false, "parent": "WW Funcrafters JWA LLC", "loc": "USA - Delaware", "isNew": false, "url": "https://dimesweeps.com"},
+    {"id": "sweepsroyal", "n": "SweepsRoyal", "sc": 1.0, "w": "1 SC", "t": "B", "daily": "None", "speed": "Fast", "slow": 12, "promo": "High", "cash": "$50", "gift": "-", "crypto": "$50", "vip": "Yes", "vipGC": false, "parent": "WW Funcrafters JWA LLC", "loc": "USA - Delaware", "isNew": false, "url": "https://sweepsroyal.com"},
+    {"id": "richsweeps", "n": "RichSweeps", "sc": 1.0, "w": "1 SC", "t": "B", "daily": "None", "speed": "Fast", "slow": 12, "promo": "High", "cash": "$50", "gift": "-", "crypto": "$50", "vip": "Yes", "vipGC": false, "parent": "WW Funcrafters JWA LLC Betsperts Inc.", "loc": "USA - Illinois", "isNew": false, "url": "https://richsweeps.com"},
+    {"id": "speedsweeps", "n": "SpeedSweeps", "sc": 1.0, "w": "1 SC", "t": "B", "daily": "None", "speed": "Fast", "slow": 7, "promo": "High", "cash": "$50", "gift": "-", "crypto": "$50", "vip": "Yes", "vipGC": false, "parent": "WW Funcrafters JWA LLC", "loc": "USA - Delaware", "isNew": false, "url": "https://speedsweeps.com"},
+    {"id": "jackpotgo", "n": "Jackpot Go", "sc": 0.6, "w": "0.6 SC", "t": "B", "daily": "High", "speed": "Fast", "slow": 11, "promo": "High", "cash": "$2", "gift": "-", "crypto": "-", "vip": "No", "vipGC": false, "parent": "Jackpot Go Casino Entertainment Ltd.", "loc": "UK", "isNew": false, "url": "https://jackpotgo.com"},
+    {"id": "cidercasino", "n": "Cider Casino", "sc": 0.3, "w": "0.3 SC", "t": "B", "daily": "Med", "speed": "Fast", "slow": 12, "promo": "High", "cash": "$5", "gift": "-", "crypto": "-", "vip": "No", "vipGC": false, "parent": "Mirror Studio Limited", "loc": "Hong Kong", "isNew": false, "url": "https://cidercasino.com"},
+    {"id": "luckyrush", "n": "LuckyRush", "sc": 0.2, "w": "0.2 SC", "t": "B", "daily": "Low", "speed": "Normal", "slow": 12, "promo": "High", "cash": "$100", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "High Rollers of St. Lucie, Inc", "loc": "USA - Florida", "isNew": false, "url": "https://luckyrush.io"},
+    {"id": "cardcrush", "n": "Card Crush", "sc": 0, "w": "2 MC", "t": "B", "daily": "Med", "speed": "Normal", "slow": 12, "promo": "High", "cash": "$75", "gift": "$10", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "Vision NL Limited", "loc": "Isle Of Man", "isNew": true, "url": "https://www.cardcrush.com"},
+    {"id": "zumbacards", "n": "Zumba Cards", "sc": 0, "w": "5 Cards", "t": "B", "daily": "Low", "speed": "Normal", "slow": 23, "promo": "Low", "cash": "$100", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "", "loc": "", "isNew": true, "url": "https://www.zumbacards.com"},
+    {"id": "luckyhands", "n": "LuckyHands", "sc": 0, "w": "See site", "t": "B", "daily": "Med", "speed": "Instant", "slow": 9, "promo": "Med", "cash": "$50", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "Lucky Hands LLC", "loc": "USA - Delaware", "isNew": false, "url": "https://luckyhands.com"},
+    {"id": "fortunewins", "n": "Fortune Wins", "sc": 0, "w": "3,000 FC", "t": "B", "daily": "High", "speed": "Normal", "slow": 16, "promo": "Med", "cash": "$50", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "Priority Play, Social Gaming LLC", "loc": "USA - Delaware", "isNew": false, "url": "https://fortunewins.com"},
+    {"id": "fortunepurple", "n": "FortunePurple", "sc": 0, "w": "See site", "t": "B", "daily": "Low", "speed": "Normal", "slow": 15, "promo": "Med", "cash": "$50", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": true, "parent": "Pearl Studio LTD", "loc": "Hong Kong", "isNew": true, "url": "https://fortunepurple.com"},
+    {"id": "courtside", "n": "Courtside", "sc": 0, "w": "1,000 Courtside Coins on signup", "t": "B", "daily": "None", "speed": "Fast", "slow": 5, "promo": "Med", "cash": "$50", "gift": "-", "crypto": "-", "vip": "No", "vipGC": false, "parent": "Courtside Games Inc", "loc": "USA - New York", "isNew": true, "url": "https://www.courtside.app"},
+    {"id": "chipnwin", "n": "ChipNWin", "sc": 0, "w": "30 Crystals", "t": "B", "daily": "Low", "speed": "Normal", "slow": 16, "promo": "Med", "cash": "$100", "gift": "$50", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "Games United B.V.", "loc": "USA - Delaware", "isNew": false, "url": "https://chipnwin.com"},
+    {"id": "clubs", "n": "Clubs", "sc": 0, "w": "10 Spins", "t": "B", "daily": "Med", "speed": "Normal", "slow": 16, "promo": "Med", "cash": "$100", "gift": "$50", "crypto": "-", "vip": "No", "vipGC": false, "parent": "KHK Games, Inc", "loc": "USA - Pennsylvania", "isNew": false, "url": "https://clubs.poker"},
   ];
+  const SPEED = { Instant: 0, Fast: 1, Normal: 2, Slow: 3 };
+  const bonus = c => (c.sc ? `${fmt(c.sc)} SC` : c.w);
   const maxSC = Math.max(...casinos.map(c => c.sc));
+  const count = casinos.length;
   const total = Math.round(casinos.reduce((s, c) => s + c.sc, 0) * 10) / 10;
   const fmt = n => (Number.isInteger(n) ? String(n) : n.toFixed(1));
 
@@ -46,15 +97,30 @@
   const mono = n => { const w = n.replace(/\.us|Casino|Slots/g, '').trim().split(/\s+/); return w.length > 1 ? (w[0][0] + w[1][0]).toUpperCase() : w[0][0].toUpperCase() + w[0][1].toLowerCase(); };
   function card(c, i, opts = {}) {
     const stake = c.url === STAKE;
-    const note = opts.note && c.note ? c.note : `${c.daily} daily freebie · Official site`;
+    const note = opts.note && c.note ? c.note : `${c.daily === 'None' ? 'No' : c.daily} daily freebie · Official site`;
+    const v = x => (x && x !== '-' ? x : '—');
     return `<article class="card ${c.t === 'S' ? 'tier-s' : ''}" style="--d:${Math.min(i, 8) * 60}ms">
       ${opts.rank ? `<span class="rank">${i + 1}</span>` : ''}
-      ${opts.sticker && c.sc >= 5 ? '<span class="sticker hot">HOT</span>' : opts.sticker && c.daily === 'High' ? '<span class="sticker daily">DAILY $</span>' : ''}
+      ${c.isNew ? '<span class="sticker new">NEW</span>' : opts.sticker && c.sc >= 5 ? '<span class="sticker hot">HOT</span>' : opts.sticker && c.daily === 'High' ? '<span class="sticker daily">DAILY $</span>' : ''}
       <div class="card-head"><div class="ch-l"><span class="mono" style="--h:${hue(c)}">${mono(c.n)}</span><h4>${c.n}</h4></div><span class="tier ${c.t.toLowerCase()}">TIER ${c.t}</span></div>
-      <div class="stars">${'★'.repeat(Math.round(c.r))} ${c.r.toFixed(1)}</div>
-      <div class="reward"><span class="amt">${fmt(c.sc)} SC</span><span class="lbl">free on signup</span></div>
+      <div class="speed sp-${c.speed.toLowerCase()}">⚡ ${c.speed} redeem</div>
+      <div class="reward"><span class="amt${c.sc ? '' : ' alt'}">${bonus(c)}</span><span class="lbl">free on signup</span></div>
       <p class="note">${note}</p>
       <div class="bar" aria-hidden="true"><i style="--w:${Math.max(8, (c.sc / maxSC) * 100)}%"></i></div>
+      <details class="intel"><summary>Full intel</summary>
+        <dl>
+          <div><dt>Welcome bonus</dt><dd>${c.w}</dd></div>
+          <div><dt>Daily freebie</dt><dd>${c.daily}</dd></div>
+          <div><dt>Redeem speed</dt><dd>${c.speed} <small>(${c.slow}% report slow)</small></dd></div>
+          <div><dt>Promo value</dt><dd>${c.promo}</dd></div>
+          <div><dt>Cash redeem min</dt><dd>${v(c.cash)}</dd></div>
+          <div><dt>Gift card min</dt><dd>${v(c.gift)}</dd></div>
+          <div><dt>Crypto redeem min</dt><dd>${v(c.crypto)}</dd></div>
+          <div><dt>VIP program</dt><dd>${c.vip}${c.vipGC ? ' <small>(levels up with GC)</small>' : ''}</dd></div>
+          <div class="wide"><dt>Parent company</dt><dd>${v(c.parent)}</dd></div>
+          <div class="wide"><dt>Based in</dt><dd>${v(c.loc)}</dd></div>
+        </dl>
+      </details>
       <a class="go ${stake ? 'orange' : ''}" href="${c.url}" target="_blank" rel="noopener${stake ? ' sponsored' : ''}">${stake ? 'Claim 25 SC ↗' : 'Launch Casino ↗'}</a>
     </article>`;
   }
@@ -80,7 +146,7 @@
   }
   function countOnView() {
     const els = $$('[data-count]');
-    const go = el => countUp(el, parseFloat(el.dataset.count === 'total' ? total : el.dataset.count));
+    const go = el => countUp(el, parseFloat(el.dataset.count === 'total' ? total : el.dataset.count === 'n' ? count : el.dataset.count === 'top4' ? Math.floor(casinos.slice(0, 4).reduce((a, c) => a + c.sc, 0)) : el.dataset.count));
     if (!('IntersectionObserver' in window)) return els.forEach(go);
     const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { go(e.target); o.unobserve(e.target); } }), { threshold: 0.5 });
     els.forEach(el => o.observe(el));
@@ -93,7 +159,7 @@
       <canvas id="rain" aria-hidden="true"></canvas>
       <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div>
       <div class="ticker" aria-label="Featured bonuses"><div class="ticker-track" id="ticker"></div></div>`);
-    const tick = casinos.slice(0, 8).map(c => `<span>🔥 ${c.n} <b>${fmt(c.sc)} SC FREE</b></span>`).join('');
+    const tick = casinos.slice(0, 8).map(c => `<span>🔥 ${c.n} <b>${bonus(c)} FREE</b></span>`).join('');
     $('#ticker').innerHTML = tick + tick;
 
     const tabs = [['home', 'index.html', '🏠', 'Home'], ['casinos', 'casinos.html', '🎰', 'Casinos'], ['profile', 'profile.html', '👤', 'Profile'], ['broke', 'broke.html', '💥', 'Broke']];
@@ -268,7 +334,7 @@
         spinning = false; btn.disabled = false; btn.textContent = 'SPIN AGAIN';
         const stake = c.url === STAKE;
         res.innerHTML = `<div class="win"><div class="w-t">${jackpot ? 'JACKPOT! ' : 'YOUR PICK: '}${c.n}</div>
-          <div class="w-s">${fmt(c.sc)} SC free on signup · Tier ${c.t} · ★ ${c.r.toFixed(1)}</div>
+          <div class="w-s">${bonus(c)} free on signup · Tier ${c.t} · ${c.speed} redeem</div>
           <a class="go ${stake ? 'orange' : ''}" href="${c.url}" target="_blank" rel="noopener${stake ? ' sponsored' : ''}">Claim at ${c.n} ↗</a></div>`;
         res.classList.add('show');
         const r = root.querySelector('.reels').getBoundingClientRect();
@@ -290,6 +356,7 @@
     });
   }
 
-  window.CC = { hue, mono, STAKE, casinos, total, fmt, card, reveal, countUp, toast, burst, party, slot, store, user, RESTRICTED, WATCH, STATES, reduce, $, $$ };
+  document.addEventListener('DOMContentLoaded', () => { $$('[data-n]').forEach(el => (el.textContent = count)); $$('[data-total]').forEach(el => (el.textContent = Math.floor(total))); });
+  window.CC = { count, bonus, SPEED, hue, mono, STAKE, casinos, total, fmt, card, reveal, countUp, toast, burst, party, slot, store, user, RESTRICTED, WATCH, STATES, reduce, $, $$ };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
