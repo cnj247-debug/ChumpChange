@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="learn" class="page-learn">
+<div class="ln-scroll" aria-hidden="true"><span id="lnScroll"></span></div>
 <div class="wrap">
 
   <!-- HERO -->
@@ -38,6 +39,7 @@
       <div class="ring r1" aria-hidden="true"></div>
       <div class="ring r2" aria-hidden="true"></div>
       <img class="float" src="assets/mascot1.jpg" alt="Chump Change mascot ready to teach" width="720" height="478">
+      <div class="ln-bubble" aria-live="off"><span id="lnBubble"></span><i class="caret" aria-hidden="true"></i></div>
       <div class="ln-sticker s1" aria-hidden="true">RTP?</div>
       <div class="ln-sticker s2" aria-hidden="true">SC vs GC?</div>
       <div class="ln-sticker s3" aria-hidden="true">Volatility?!</div>
@@ -83,6 +85,8 @@
     </div>
   </section>
 
+  <div class="ln-band" aria-hidden="true"><div class="ln-band-track"><span>NO PURCHASE NECESSARY</span><b>★</b><span>KNOW YOUR RTP</span><b>★</b><span>PICK YOUR VOLATILITY</span><b>★</b><span>VERIFY ID EARLY</span><b>★</b><span>CLAIM YOUR DAILIES</span><b>★</b><span>SET A STOP LINE</span><b>★</b><span>NO PURCHASE NECESSARY</span><b>★</b><span>KNOW YOUR RTP</span><b>★</b><span>PICK YOUR VOLATILITY</span><b>★</b><span>VERIFY ID EARLY</span><b>★</b><span>CLAIM YOUR DAILIES</span><b>★</b><span>SET A STOP LINE</span><b>★</b></div></div>
+
   <!-- RTP -->
   <section class="block" id="rtp" data-lesson="2">
     <div class="block-head rv"><span class="kicker">Lesson 2 · RTP</span><h2>RTP = <span>Return to Player.</span></h2>
@@ -123,6 +127,8 @@
       </div>
       <p class="vol-desc" id="volDesc"></p>
       <div class="vol-chart">
+        <span class="v-count" id="vCount">Spin 0 / 200</span>
+        <span class="v-pop" id="vPop" hidden></span>
         <svg viewBox="0 0 600 240" preserveAspectRatio="none" id="volSvg" aria-label="Simulated balance over 200 spins">
           <line x1="0" y1="120" x2="600" y2="120" class="v-base"/>
           <g id="volGhosts"></g>
@@ -146,6 +152,8 @@
       <div class="vt-row"><span>Broke Mode pick?</span><span>✅ Yes</span><span>👍 Sure</span><span>⚠️ Careful</span></div>
     </div>
   </section>
+
+  <div class="ln-band rev" aria-hidden="true"><div class="ln-band-track"><span>NO PURCHASE NECESSARY</span><b>💰</b><span>KNOW YOUR RTP</span><b>💰</b><span>PICK YOUR VOLATILITY</span><b>💰</b><span>VERIFY ID EARLY</span><b>💰</b><span>CLAIM YOUR DAILIES</span><b>💰</b><span>SET A STOP LINE</span><b>💰</b><span>NO PURCHASE NECESSARY</span><b>💰</b><span>KNOW YOUR RTP</span><b>💰</b><span>PICK YOUR VOLATILITY</span><b>💰</b><span>VERIFY ID EARLY</span><b>💰</b><span>CLAIM YOUR DAILIES</span><b>💰</b><span>SET A STOP LINE</span><b>💰</b></div></div>
 
   <!-- TIPS -->
   <section class="block" id="tips" data-lesson="4">
@@ -191,9 +199,35 @@
 
 <script src="persist.js"></script>
 <script src="common.js"></script>
+<script src="sound.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   const { $, $$, burst, party, toast, store, reduce } = CC;
+  const sfx = n => window.CC_SFX && window.CC_SFX(n);
+
+  /* scroll progress */
+  const sb = $('#lnScroll');
+  const onScroll = () => { const h = document.documentElement.scrollHeight - innerHeight; sb.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* wavy title letters */
+  let li = 0;
+  $$('.ln-title .t1, .ln-title .t2').forEach(el => {
+    el.innerHTML = el.textContent.split(' ').map(w => `<span class="lw">${[...w].map(ch => `<span class="lt" style="--i:${li++}">${ch}</span>`).join('')}</span>`).join(' ');
+  });
+
+  /* mascot speech bubble */
+  const lines = ['Yo! Class is in session 🎓', 'RTP = how much comes back 🎯', 'Low volatility = more spins 🚗', 'Never buy coins to chase a loss 🛑', 'Verify your ID early 🪪', 'Ace the quiz at the bottom 🧠'];
+  let bi = 0, typeT;
+  const bub = $('#lnBubble');
+  const typeLine = () => {
+    const txt = lines[bi++ % lines.length]; let k = 0; clearInterval(typeT);
+    bub.parentElement.classList.remove('pop'); void bub.offsetWidth; bub.parentElement.classList.add('pop');
+    if (reduce) { bub.textContent = txt; return; }
+    bub.textContent = ''; typeT = setInterval(() => { bub.textContent = txt.slice(0, ++k); if (k >= txt.length) clearInterval(typeT); }, 32);
+  };
+  typeLine(); setInterval(typeLine, 4200);
+
 
   /* lesson progress */
   const seen = new Set();
@@ -209,7 +243,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* coin flip */
-  $$('.coin').forEach(c => c.addEventListener('click', e => { c.classList.toggle('turned'); burst(e.clientX, e.clientY, 12); }));
+  $$('.coin').forEach(c => c.addEventListener('click', e => { c.classList.toggle('turned'); sfx('whoosh'); burst(e.clientX, e.clientY, 12); }));
 
   /* RTP calc */
   const rR = $('#rtpR'), rB = $('#rtpB');
@@ -225,7 +259,14 @@ document.addEventListener('DOMContentLoaded', () => {
     v.className = 'rtp-verdict ' + (r >= 97 ? 'good' : r >= 95.5 ? 'ok' : 'bad');
     v.textContent = r >= 97 ? '🔥 Great RTP. This is what you want.' : r >= 95.5 ? '👍 Solid. Around average for online slots.' : '🚩 Low RTP. Your coins will drain faster here.';
   };
-  [rR, rB].forEach(x => x.addEventListener('input', paintRtp)); paintRtp();
+  let lastDrop = 0;
+  const dropCoin = () => {
+    if (reduce) return; const now = performance.now(); if (now - lastDrop < 90) return; lastDrop = now;
+    const bar = $('.rtp-bar'), c = document.createElement('i'); c.className = 'drop-coin';
+    const r = +rR.value; c.style.left = (Math.random() < 0.85 ? Math.random() * r : r + Math.random() * (100 - r)) + '%';
+    bar.parentElement.appendChild(c); setTimeout(() => c.remove(), 900); sfx('slide');
+  };
+  [rR, rB].forEach(x => x.addEventListener('input', () => { paintRtp(); dropCoin(); })); paintRtp();
 
   /* volatility sim — all modes ~96% RTP */
   const MODES = {
@@ -241,23 +282,46 @@ document.addEventListener('DOMContentLoaded', () => {
     return { pts, bal, hits, big };
   }
   const toPts = (pts, max) => pts.map((v, i) => `${(i / 200) * 600},${240 - (v / max) * 240}`).join(' ');
+  let anim = null;
   function run(first) {
-    const r = sim(), max = Math.max(200, ...r.pts) * 1.05;
-    const line = $('#volLine'), gh = $('#volGhosts');
-    if (!first && line.getAttribute('points')) {
+    const r = sim(), max = Math.max(200, ...r.pts) * 1.05, col = MODES[mode].c;
+    const line = $('#volLine'), gh = $('#volGhosts'), pop = $('#vPop'), btn = $('#volRun');
+    if (!first && line.dataset.raw) {
       const g = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
-      g.setAttribute('points', line.dataset.raw ? toPts(JSON.parse(line.dataset.raw), max) : ''); g.setAttribute('class', 'v-ghost'); g.style.stroke = MODES[mode].c;
+      g.setAttribute('points', toPts(JSON.parse(line.dataset.raw), max)); g.setAttribute('class', 'v-ghost'); g.style.stroke = line.style.stroke;
       gh.appendChild(g); while (gh.children.length > 4) gh.firstChild.remove();
     }
-    $('.v-base').setAttribute('y1', 240 - (100 / max) * 240); $('.v-base').setAttribute('y2', 240 - (100 / max) * 240);
-    line.dataset.raw = JSON.stringify(r.pts);
-    line.setAttribute('points', toPts(r.pts, max)); line.style.stroke = MODES[mode].c;
-    if (!reduce) { const L = 2400; line.style.strokeDasharray = L; line.style.strokeDashoffset = L; line.getBoundingClientRect(); line.style.transition = 'stroke-dashoffset 1.2s cubic-bezier(.16,1,.3,1)'; line.style.strokeDashoffset = 0; }
-    const end = Math.round(r.bal * 10) / 10;
-    $('#vEnd').textContent = end + ' SC'; $('#vEnd').className = end >= 100 ? 'up' : 'down';
-    $('#vHits').textContent = `${r.hits} / 200`;
-    $('#vBig').textContent = r.big ? r.big + 'x' : 'none';
-    if (!first && r.big >= 100) { party(); toast(`${r.big}x hit. That's high volatility for ya 🚀`); }
+    const by = 240 - (100 / max) * 240; $('.v-base').setAttribute('y1', by); $('.v-base').setAttribute('y2', by);
+    line.dataset.raw = JSON.stringify(r.pts); line.style.stroke = col; pop.hidden = true;
+    const bigIdx = r.big ? r.pts.findIndex((v, i) => i > 0 && Math.abs(v - r.pts[i - 1] + 1 - r.big) < 1e-6) : -1;
+    const finish = () => {
+      const end = Math.round(r.bal * 10) / 10;
+      $('#vEnd').textContent = end + ' SC'; $('#vEnd').className = end >= 100 ? 'up' : 'down';
+      $('#vHits').textContent = `${r.hits} / 200`; $('#vBig').textContent = r.big ? r.big + 'x' : 'none';
+      $$('.vol-stats div').forEach((d, i) => { d.classList.remove('bump'); void d.offsetWidth; d.style.setProperty('--d', i * 90 + 'ms'); d.classList.add('bump'); });
+      $('#vCount').textContent = 'Spin 200 / 200'; btn.disabled = false;
+      if (bigIdx > 0 && r.big >= 10) {
+        pop.textContent = r.big >= 100 ? `💥 ${r.big}x!` : `+${r.big}x`; pop.hidden = false;
+        pop.style.left = (bigIdx / 200) * 100 + '%'; pop.style.top = ((240 - (r.pts[bigIdx] / max) * 240) / 240) * 100 + '%';
+        pop.classList.toggle('mega', r.big >= 100);
+      }
+      if (!first) {
+        if (r.big >= 100) { party(); sfx('big'); toast(`${r.big}x hit. That's high volatility for ya 🚀`); }
+        else if (end > 100) sfx('win'); else sfx('wrong');
+      }
+    };
+    cancelAnimationFrame(anim);
+    if (first || reduce) { line.setAttribute('points', toPts(r.pts, max)); finish(); return; }
+    ['#vEnd', '#vHits', '#vBig'].forEach(x => { $(x).textContent = '…'; $(x).className = ''; });
+    btn.disabled = true; const t0 = performance.now(), D = 1700; let lastN = 0;
+    const frame = now => {
+      const k = Math.min(1, (now - t0) / D), n = Math.max(1, Math.round(k * 200));
+      line.setAttribute('points', toPts(r.pts.slice(0, n + 1), max));
+      $('#vCount').textContent = `Spin ${n} / 200`;
+      if (n - lastN >= 4) { sfx('tick'); lastN = n; }
+      if (k < 1) anim = requestAnimationFrame(frame); else finish();
+    };
+    anim = requestAnimationFrame(frame);
   }
   $$('.vol-pick button').forEach(b => b.addEventListener('click', () => {
     mode = b.dataset.v; $$('.vol-pick button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); });
@@ -280,7 +344,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ['Hit frequency', 'How often a spin pays anything at all. Not the same as RTP.'],
   ];
   $('#gloss').innerHTML = G.map(([t, d], i) => `<button class="g-card rv" style="--d:${i * 40}ms" aria-label="${t}: tap to see meaning"><span class="g-in"><span class="g-f">${t}</span><span class="g-b">${d}</span></span></button>`).join('');
-  $$('.g-card').forEach(c => c.addEventListener('click', () => c.classList.toggle('turned')));
+  $$('.g-card').forEach(c => c.addEventListener('click', () => { c.classList.toggle('turned'); sfx('whoosh'); }));
   CC.reveal();
 
   /* quiz */
@@ -300,12 +364,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (qi >= Q.length) {
       const pass = score >= 5; store.set('cc_quiz_best', Math.max(best, score));
       $('#qBox').innerHTML = `<div class="q-end ${pass ? 'pass' : ''}">
-        <div class="q-big">${score}/${Q.length}</div>
+        <div class="q-big">${score}/${Q.length}</div>${pass ? '<div class="stamp" aria-hidden="true">CERTIFIED<small>NOT A CHUMP</small></div>' : ''}
         <h3>${pass ? '🎓 Certified Not-A-Chump' : score >= 3 ? '😅 Almost there, homie' : '🐵 Still a little chump-ish'}</h3>
         <p class="muted">${pass ? 'You know more than most players. Go put it to work.' : 'Scroll back up, skim the lessons, and take another shot.'}</p>
         <div class="q-actions"><button class="cta cta-ghost" id="qAgain">Retake quiz</button>${pass ? '<a class="cta cta-main" href="casinos.html">Pick a casino <span>→</span></a>' : ''}</div></div>`;
       $('#qAgain').addEventListener('click', () => { qi = 0; score = 0; showQ(); });
-      if (pass) { party(); toast('Graduated. Diploma pending 🎓'); }
+      if (pass) { setTimeout(() => { party(); sfx('win'); }, 350); toast('Graduated. Diploma pending 🎓'); } else sfx('click');
       return;
     }
     const [q, opts] = Q[qi];
@@ -314,7 +378,7 @@ document.addEventListener('DOMContentLoaded', () => {
     $$('.q-opt').forEach(b => b.addEventListener('click', e => {
       const ok = +b.dataset.i === Q[qi][2];
       $$('.q-opt').forEach(x => { x.disabled = true; if (+x.dataset.i === Q[qi][2]) x.classList.add('right'); });
-      if (!ok) b.classList.add('wrong'); else { score++; burst(e.clientX, e.clientY, 22); }
+      if (!ok) { b.classList.add('wrong'); sfx('wrong'); } else { score++; sfx('right'); burst(e.clientX, e.clientY, 22); }
       $('#qWhy').innerHTML = `<b>${ok ? '✅ Nailed it.' : '❌ Not quite.'}</b> ${Q[qi][3]} <button class="link" id="qNext">${qi === Q.length - 1 ? 'See results →' : 'Next →'}</button>`;
       $('#qNext').addEventListener('click', () => { qi++; showQ(); });
       $('#qNext').focus();
