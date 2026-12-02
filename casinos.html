@@ -23,7 +23,7 @@
     <div class="sign rv">
       <span class="sign-top">WELCOME TO</span>
       <h1 class="logo" aria-label="The Chump Strip"><span class="w1" data-letters="0">THE</span><span class="w2" data-letters="3">STRIP</span></h1>
-      <span class="sign-sub"><span data-n>63</span> casinos · <b data-count="total">0</b> free SC · open 24/7</span>
+      <span class="sign-sub"><span data-n>64</span> casinos · <b data-count="total">0</b> free SC · open 24/7</span>
     </div>
   </header>
   </div>
@@ -63,7 +63,7 @@
 
   <!-- CONTROLS + GRID -->
   <section class="block">
-    <div class="sec-head"><h3>Every casino on the strip</h3><span class="count-pill"><b id="shown">63</b> showing</span></div>
+    <div class="sec-head"><h3>Every casino on the strip</h3><span class="count-pill"><b id="shown">64</b> showing</span></div>
     <div class="controls">
       <label class="search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Search casinos…" aria-label="Search casinos"></label>
       <div class="chips" role="group" aria-label="Sort casinos">
@@ -103,7 +103,7 @@
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   const { $, $$, casinos, card, reveal, slot, fmt, hue, mono, STAKE, total, reduce } = CC;
-  const link = c => `href="${c.url}" target="_blank" rel="noopener${c.url === STAKE ? ' sponsored' : ''}"`;
+  const link = c => `href="${c.url}" target="_blank" rel="${c.aff ? 'noopener sponsored' : 'noopener'}"`;
 
   /* marquees */
   const m1 = casinos.map(c => `<span class="mq" style="--h:${hue(c)}">${c.n}</span><span class="mq-star">★</span>`).join('');
