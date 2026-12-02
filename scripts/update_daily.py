@@ -17,9 +17,21 @@ def level(v):
     return {'HIGH': 'High', 'MED': 'Med', 'LOW': 'Low'}.get(v, v.title() if v and v != '-' else '-')
 
 def main():
-    req = urllib.request.Request('https://sweepsgrail.com', headers={'User-Agent': 'Mozilla/5.0 (ChumpChange daily update)'})
-    html = urllib.request.urlopen(req, timeout=60).read().decode('utf-8', 'ignore')
-    rows = BeautifulSoup(html, 'html.parser').find('table').find_all('tr')
+    UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    attempts = [('https://sweepsgrail.com', {'User-Agent': UA, 'Accept': 'text/html', 'Accept-Language': 'en-US,en;q=0.9'}),
+                ('https://r.jina.ai/https://sweepsgrail.com', {'X-Return-Format': 'html', 'User-Agent': UA})]
+    table = None
+    for url, headers in attempts:
+        try:
+            html = urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=90).read().decode('utf-8', 'ignore')
+            table = BeautifulSoup(html, 'html.parser').find('table')
+        except Exception as e:
+            print(f'{url}: {e}')
+        if table: print(f'Read data from {url}'); break
+        print(f'{url}: no table found (blocked or layout changed)')
+    if not table:
+        print('::warning::Could not read sweepsgrail today. Keeping existing daily data.'); return
+    rows = table.find_all('tr')
     hdr = [c.get_text(' ', strip=True) for c in rows[0].find_all(['th', 'td'])]
     col = {h: i for i, h in enumerate(hdr)}
     src = {}
@@ -31,7 +43,7 @@ def main():
         m = re.search(r'([\d.]+)\s*SC', w)
         src[norm(cells[0])] = {'daily': level(cells[col['Daily Freebie']]), 'w': w or 'See site', 'sc': float(m.group(1)) if m else 0}
     if len(src) < 30:
-        sys.exit(f'Only parsed {len(src)} rows, source layout may have changed. Keeping old data.')
+        print(f'::warning::Only parsed {len(src)} rows, layout may have changed. Keeping old data.'); return
 
     old = json.loads(OUT.read_text()) if OUT.exists() else {'casinos': {}}
     today = datetime.date.today().isoformat()
