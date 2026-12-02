@@ -1,7 +1,8 @@
 name: Refresh daily bonuses
 on:
   schedule:
-    - cron: '0 11 * * *'   # 6 AM Central every day
+    - cron: '0 6 * * *'   # 1 AM Central in summer (CDT)
+    - cron: '0 7 * * *'   # 1 AM Central in winter (CST)
   workflow_dispatch:
 permissions:
   contents: write
@@ -9,13 +10,26 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
+      - name: Only run at 1 AM Central
+        id: gate
+        run: |
+          off=$(TZ=America/Chicago date +%z)
+          want='0 7 * * *'; [ "$off" = "-0500" ] && want='0 6 * * *'
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" != "$want" ]; then
+            echo "Skipping: other daylight-saving slot"; echo go=no >> $GITHUB_OUTPUT
+          else echo go=yes >> $GITHUB_OUTPUT; fi
       - uses: actions/checkout@v4
+        if: steps.gate.outputs.go == 'yes'
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.go == 'yes'
         with:
           python-version: '3.12'
       - run: pip install beautifulsoup4
+        if: steps.gate.outputs.go == 'yes'
       - run: python scripts/update_daily.py
+        if: steps.gate.outputs.go == 'yes'
       - name: Commit if changed
+        if: steps.gate.outputs.go == 'yes'
         run: |
           if git diff --quiet data/daily.json; then echo "No changes"; exit 0; fi
           git config user.name "github-actions[bot]"
