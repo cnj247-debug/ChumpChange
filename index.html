@@ -17,6 +17,15 @@
 <body data-page="home">
 <div class="wrap">
 
+  <!-- TOP ART -->
+  <figure class="top-art">
+    <picture>
+      <source media="(min-width:700px)" srcset="assets/art-banner.jpg">
+      <img src="assets/art-poster-top.jpg" alt="Chump Change chimp holding cash: Turn Chump Change Into Dollar Bills" width="459" height="496">
+    </picture>
+    <span class="shine" aria-hidden="true"></span>
+  </figure>
+
   <!-- HERO -->
   <section class="intro">
     <div class="intro-copy">
@@ -28,7 +37,7 @@
       <div class="intro-ctas">
         <a class="cta cta-main" href="#join" data-if-guest>Create free account <span>→</span></a>
         <a class="cta cta-main" href="casinos.html" data-if-user hidden>Claim my free coins <span>→</span></a>
-        <a class="cta cta-ghost" href="broke.html">💥 I'm broke, help</a>
+        <a class="cta cta-ghost" href="learn.html">🎓 New here? Start here</a>
       </div>
       <div class="proof">
         <div><b data-count="total">0</b><small>SC free to claim</small></div>
@@ -38,7 +47,7 @@
     </div>
     <div class="intro-art">
       <div class="hero-art tilt">
-        <img src="assets/mascot1.jpg" alt="Chump Change mascot holding cash in a neon casino" width="720" height="478">
+        <img src="assets/art-buttons.jpg" alt="Chump Change chimp pointing at Free Spins, Top Casinos and No Deposit Bonuses" width="763" height="508">
         <span class="shine" aria-hidden="true"></span>
       </div>
       <div class="float-badge b1">+25 SC <small>Stake.us</small></div>
@@ -51,7 +60,7 @@
   <section class="block">
     <div class="block-head rv">
       <span class="kicker">Why Chump Change?</span>
-      <h2>Six reasons your broke self <span>needs this.</span></h2>
+      <h2>Six reasons you <span>need this.</span></h2>
     </div>
     <div class="reasons">
       <article class="reason rv" style="--d:0ms"><div class="r-ico">🆓</div><h3>$0 to start. Ever.</h3><p>Every casino here hands out free Sweeps Coins just for signing up. No deposit, no card, no catch.</p></article>
@@ -72,7 +81,7 @@
     <ol class="steps">
       <li class="step rv" style="--d:0ms"><span class="s-num">1</span><h3>Make your account</h3><p>Takes 10 seconds. Tell us your name and state so we flag what's open where you live.</p></li>
       <li class="step rv" style="--d:120ms"><span class="s-num">2</span><h3>Pick a casino</h3><p>Start with Tier S. Hit the button, sign up on their site and the free coins drop in.</p></li>
-      <li class="step rv" style="--d:240ms"><span class="s-num">3</span><h3>Stack &amp; come back</h3><p>Claim daily logins in Broke Mode, stack your Sweeps Coins and redeem when you hit the minimum.</p></li>
+      <li class="step rv" style="--d:240ms"><span class="s-num">3</span><h3>Stack &amp; come back</h3><p>Claim your daily logins, stack your Sweeps Coins and redeem when you hit the minimum.</p></li>
     </ol>
   </section>
 
@@ -84,7 +93,7 @@
         <h2 data-if-guest>Create your <span>Chump Change</span> account</h2>
         <h2 data-if-user hidden>You're in, <span data-username>homie</span>.</h2>
         <ul class="perks">
-          <li>✅ Personal Broke Mode daily tracker</li>
+          <li>✅ Personal daily free-coin tracker</li>
           <li>✅ State check so you only see what works for you</li>
           <li>✅ First dibs on new bonus drops</li>
         </ul>
@@ -111,6 +120,8 @@
       <div class="joined" data-if-user hidden>
         <div class="joined-coin">🪙</div>
         <p>Your account is ready. Go grab your first free coins.</p>
+        <a class="cta cta-main full" href="casinos.html">See all 16 casinos <span>→</span></a>
+        <a class="cta cta-ghost full" href="learn.html">Take Rookie School</a>
         <a class="cta cta-main full" href="casinos.html">See all <span data-n>63</span> casinos <span>→</span></a>
         <a class="cta cta-ghost full" href="broke.html">Open Broke Mode</a>
       </div>
@@ -158,12 +169,13 @@
   <!-- FINAL CTA -->
   <section class="block final rv">
     <h2>Stop being a chump. <span>Start stacking.</span></h2>
-    <a class="broke" href="broke.html"><span class="boom">💥</span> ENTER BROKE MODE <span class="arr">›</span></a>
+    <a class="cta cta-main" href="casinos.html">Browse all 16 casinos <span>→</span></a>
   </section>
 </div>
 
 <script src="persist.js"></script>
 <script src="common.js"></script>
+<script src="sound.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   const { $, casinos, card, reveal, slot, STATES, RESTRICTED, WATCH, store, party, toast } = CC;
