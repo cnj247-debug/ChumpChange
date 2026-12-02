@@ -113,15 +113,13 @@
         <div class="state-msg" id="stateMsg" aria-live="polite"></div>
         <label class="check"><input type="checkbox" name="age" required> I'm 18+ (21+ where required) and I agree to play responsibly.</label>
         <button class="cta cta-main full" type="submit">Create my free account <span>→</span></button>
-        <p class="fine">We'll only email you about new free bonus drops. No spam, no purchase necessary.</p>
+        <p class="fine">By joining you agree to get our daily free bonus drop emails. Unsubscribe anytime. No spam, no purchase necessary.</p>
         <div class="form-err" id="formErr" role="alert"></div>
       </form>
 
       <div class="joined" data-if-user hidden>
         <div class="joined-coin">🪙</div>
         <p>Your account is ready. Go grab your first free coins.</p>
-        <a class="cta cta-main full" href="casinos.html">See all 16 casinos <span>→</span></a>
-        <a class="cta cta-ghost full" href="learn.html">Take Rookie School</a>
         <a class="cta cta-main full" href="casinos.html">See all <span data-n>64</span> casinos <span>→</span></a>
         <a class="cta cta-ghost full" href="broke.html">Open Broke Mode</a>
       </div>
@@ -169,7 +167,7 @@
   <!-- FINAL CTA -->
   <section class="block final rv">
     <h2>Stop being a chump. <span>Start stacking.</span></h2>
-    <a class="cta cta-main" href="casinos.html">Browse all 16 casinos <span>→</span></a>
+    <a class="cta cta-main" href="casinos.html">Browse all <span data-n>64</span> casinos <span>→</span></a>
   </section>
 </div>
 
@@ -206,7 +204,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!f.age.checked) return (err.textContent = 'You need to confirm your age to join.', f.age.focus());
     store.set('cc_user', { name, email, state, joined: Date.now() });
     const fd = new FormData();
-    Object.entries({ name, email, state, age_confirmed: 'yes', signed_up: new Date().toLocaleString(), _subject: `New Chump Change sign-up: ${name} (${state})`, _template: 'table', _captcha: 'false' }).forEach(([k, v]) => fd.append(k, v));
+    Object.entries({ name, email, state, age_confirmed: 'yes', daily_emails: 'opted in', page: location.href, signed_up: new Date().toLocaleString(), _subject: `New Chump Change sign-up: ${name} (${state})`, _template: 'table', _captcha: 'false' }).forEach(([k, v]) => fd.append(k, v));
     fetch('https://formsubmit.co/ajax/chumpchangecasino@gmail.com', { method: 'POST', headers: { Accept: 'application/json' }, body: fd }).catch(() => {});
     party();
     toast(`Welcome to the crew, ${name} 🐵`);

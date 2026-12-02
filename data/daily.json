@@ -1,0 +1,322 @@
+{
+ "updated": "2026-12-02",
+ "source": "sweepsgrail.com",
+ "casinos": {
+  "stake": {
+   "daily": "High",
+   "w": "25 SC",
+   "sc": 25.0
+  },
+  "crowncoins": {
+   "daily": "High",
+   "w": "2 SC",
+   "sc": 2.0
+  },
+  "zula": {
+   "daily": "High",
+   "w": "10 SC",
+   "sc": 10.0
+  },
+  "sportzino": {
+   "daily": "High",
+   "w": "7 SC",
+   "sc": 7.0
+  },
+  "luckylandcasino": {
+   "daily": "Med",
+   "w": "5 SC",
+   "sc": 5.0
+  },
+  "legendz": {
+   "daily": "High",
+   "w": "3 SC",
+   "sc": 3.0
+  },
+  "mcluck": {
+   "daily": "Med",
+   "w": "2.5 SC",
+   "sc": 2.5
+  },
+  "playfame": {
+   "daily": "Med",
+   "w": "2.5 SC",
+   "sc": 2.5
+  },
+  "hellomillions": {
+   "daily": "Med",
+   "w": "2.5 SC",
+   "sc": 2.5
+  },
+  "lonestar": {
+   "daily": "High",
+   "w": "2.5 SC",
+   "sc": 2.5
+  },
+  "spinblitz": {
+   "daily": "Med",
+   "w": "2.5 SC",
+   "sc": 2.5
+  },
+  "pulsz": {
+   "daily": "Med",
+   "w": "2 SC",
+   "sc": 2.0
+  },
+  "coinsbackcasino": {
+   "daily": "None",
+   "w": "2 SC",
+   "sc": 2.0
+  },
+  "realprize": {
+   "daily": "High",
+   "w": "2 SC",
+   "sc": 2.0
+  },
+  "pulszbingo": {
+   "daily": "Med",
+   "w": "2 SC",
+   "sc": 2.0
+  },
+  "spinquest": {
+   "daily": "High",
+   "w": "2 SC",
+   "sc": 2.0
+  },
+  "chumba": {
+   "daily": "Med",
+   "w": "2 SC",
+   "sc": 2.0
+  },
+  "shuffle": {
+   "daily": "High",
+   "w": "1 SC",
+   "sc": 1.0
+  },
+  "myprize": {
+   "daily": "Med",
+   "w": "1 SC",
+   "sc": 1.0
+  },
+  "modo": {
+   "daily": "Low",
+   "w": "1 SC",
+   "sc": 1.0
+  },
+  "rebet": {
+   "daily": "High",
+   "w": "1 SC",
+   "sc": 1.0
+  },
+  "dogghouse": {
+   "daily": "High",
+   "w": "1 SC",
+   "sc": 1.0
+  },
+  "rainbetus": {
+   "daily": "High",
+   "w": "1 RC",
+   "sc": 0
+  },
+  "rolla": {
+   "daily": "Low",
+   "w": "10 SC",
+   "sc": 10.0
+  },
+  "wowvegas": {
+   "daily": "Med",
+   "w": "5 SC",
+   "sc": 5.0
+  },
+  "novig": {
+   "daily": "Low",
+   "w": "5 SC",
+   "sc": 5.0
+  },
+  "casinio": {
+   "daily": "Med",
+   "w": "4 SC",
+   "sc": 4.0
+  },
+  "mojogo": {
+   "daily": "None",
+   "w": "3.3 SC",
+   "sc": 3.3
+  },
+  "jollysweeps": {
+   "daily": "Low",
+   "w": "3 SC",
+   "sc": 3.0
+  },
+  "runeriches": {
+   "daily": "Low",
+   "w": "3 SC",
+   "sc": 3.0
+  },
+  "spree": {
+   "daily": "Med",
+   "w": "2.5 SC",
+   "sc": 2.5
+  },
+  "megabonanza": {
+   "daily": "Med",
+   "w": "2.5 SC",
+   "sc": 2.5
+  },
+  "jackpota": {
+   "daily": "Med",
+   "w": "2.5 SC",
+   "sc": 2.5
+  },
+  "pickem": {
+   "daily": "Med",
+   "w": "2 SC",
+   "sc": 2.0
+  },
+  "upup": {
+   "daily": "Med",
+   "w": "2 SC",
+   "sc": 2.0
+  },
+  "baba": {
+   "daily": "Low",
+   "w": "2 SC",
+   "sc": 2.0
+  },
+  "jackpotdaily": {
+   "daily": "Med",
+   "w": "2 SC",
+   "sc": 2.0
+  },
+  "stackr": {
+   "daily": "Low",
+   "w": "2 SC",
+   "sc": 2.0
+  },
+  "dara": {
+   "daily": "Low",
+   "w": "2 SC",
+   "sc": 2.0
+  },
+  "fortunarush": {
+   "daily": "Med",
+   "w": "1.2 SC",
+   "sc": 1.2
+  },
+  "vegasbuilder": {
+   "daily": "Low",
+   "w": "1 SC",
+   "sc": 1.0
+  },
+  "slothub": {
+   "daily": "Low",
+   "w": "1 SC",
+   "sc": 1.0
+  },
+  "crazycoins": {
+   "daily": "Low",
+   "w": "1 SC",
+   "sc": 1.0
+  },
+  "joya": {
+   "daily": "Low",
+   "w": "1 SC",
+   "sc": 1.0
+  },
+  "coinz": {
+   "daily": "Low",
+   "w": "1 SC",
+   "sc": 1.0
+  },
+  "sweepstakescasino": {
+   "daily": "Low",
+   "w": "1 SC",
+   "sc": 1.0
+  },
+  "thrillcoins": {
+   "daily": "Low",
+   "w": "1 SC",
+   "sc": 1.0
+  },
+  "bangcoins": {
+   "daily": "None",
+   "w": "1 SC",
+   "sc": 1.0
+  },
+  "dimesweeps": {
+   "daily": "None",
+   "w": "1 SC",
+   "sc": 1.0
+  },
+  "sweepsroyal": {
+   "daily": "None",
+   "w": "1 SC",
+   "sc": 1.0
+  },
+  "richsweeps": {
+   "daily": "None",
+   "w": "1 SC",
+   "sc": 1.0
+  },
+  "speedsweeps": {
+   "daily": "None",
+   "w": "1 SC",
+   "sc": 1.0
+  },
+  "jackpotgo": {
+   "daily": "High",
+   "w": "0.6 SC",
+   "sc": 0.6
+  },
+  "cidercasino": {
+   "daily": "Med",
+   "w": "0.3 SC",
+   "sc": 0.3
+  },
+  "luckyrush": {
+   "daily": "Low",
+   "w": "0.2 SC",
+   "sc": 0.2
+  },
+  "cardcrush": {
+   "daily": "Med",
+   "w": "2 MC",
+   "sc": 0
+  },
+  "zumbacards": {
+   "daily": "Low",
+   "w": "5 Cards",
+   "sc": 0
+  },
+  "luckyhands": {
+   "daily": "Med",
+   "w": "-",
+   "sc": 0
+  },
+  "fortunewins": {
+   "daily": "High",
+   "w": "3,000 FC",
+   "sc": 0
+  },
+  "fortunepurple": {
+   "daily": "Low",
+   "w": "-",
+   "sc": 0
+  },
+  "courtside": {
+   "daily": "None",
+   "w": "1,000 Courtside Coins on signup",
+   "sc": 0
+  },
+  "chipnwin": {
+   "daily": "Low",
+   "w": "30 Crystals",
+   "sc": 0
+  },
+  "clubs": {
+   "daily": "Med",
+   "w": "10 Spins",
+   "sc": 0
+  }
+ },
+ "changes": []
+}
