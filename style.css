@@ -458,8 +458,9 @@ a.broke{text-decoration:none}
 
 .marq{overflow:hidden;white-space:nowrap;margin:18px -16px 0;padding:10px 0;background:#0b0628;border-top:2px solid var(--pink);border-bottom:2px solid var(--pink);transform:rotate(-1.2deg)}
 .marq.rev{margin-top:0;transform:rotate(1deg);border-color:var(--sky);background:var(--pink)}
-.marq-track{display:inline-flex;align-items:center;gap:22px;animation:marquee 40s linear infinite}
-.marq.rev .marq-track{animation-direction:reverse;animation-duration:50s}
+.marq-track{display:inline-flex;align-items:center;gap:22px;animation:marquee 110s linear infinite}
+.marq:hover .marq-track{animation-play-state:paused}
+.marq.rev .marq-track{animation-direction:reverse;animation-duration:130s}
 .mq{font-family:var(--display);font-size:clamp(20px,3.4vw,30px);color:hsl(var(--h) 100% 70%);text-shadow:0 0 14px hsl(var(--h) 100% 60%)}
 .mq2{font-weight:900;font-size:14px;letter-spacing:.06em;color:#fff}
 .mq-star{color:var(--gold)}
