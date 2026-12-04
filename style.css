@@ -858,3 +858,14 @@ body{padding-top:68px}
 .td-changes li span{color:var(--lime);font-weight:800}
 @keyframes tdIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.td-card{animation:none}}
+
+/* referral links */
+.aff-tag{display:block;margin:0 0 8px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.invites{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.invites{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.invites{grid-template-columns:repeat(4,1fr)}}
+.invite{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:14px;border-radius:14px;background:#250f6e;border:1px solid var(--bd);color:#fff;text-decoration:none;transition:all .2s var(--ease);min-width:0}
+.invite b{font-size:15px;overflow-wrap:anywhere}
+.invite span{font-size:13px;font-weight:800;color:var(--pink)}
+.invite:hover{border-color:var(--pink);box-shadow:0 0 14px #ff3bdc66;transform:translateY(-2px)}
+.aff-note{margin:14px 0 0;font-size:12.5px;line-height:1.5;color:var(--mut);text-align:center}

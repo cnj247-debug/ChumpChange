@@ -3,73 +3,77 @@
   /* AFFILIATE LINKS: paste your referral URL between the quotes for any casino.
      Filled-in links replace the normal casino link everywhere on the site and get rel="sponsored". */
   const AFFILIATES = {
-    
-  const AFFILIATES = {
-  "stake": 'https://stake.us/?c=Chump', // Stake.us
-  "crowncoins": '', // Crown Coins
-  "zula": '', // Zula Casino
-  "acebet": 'https://acebet.cc/welcome/r/chumpchange', // AceBet
-  "sportzino": '', // Sportzino
-  "luckylandcasino": '', // LuckyLand Casino
-  "legendz": '', // Legendz
-  "mcluck": '', // McLuck
-  "playfame": '', // PlayFame
-  "hellomillions": '', // HelloMillions
-  "lonestar": '', // LoneStar
-  "spinblitz": '', // SpinBlitz
-  "pulsz": '', // Pulsz
-  "coinsbackcasino": '', // CoinsBack Casino
-  "realprize": '', // RealPrize
-  "pulszbingo": '', // Pulsz Bingo
-  "spinquest": 'https://spinquest.com?u=Chump', // SpinQuest
-  "chumba": '', // Chumba Casino
-  "shuffle": '', // Shuffle
-  "myprize": 'https://myprize.us/invite/player7665969365033', // MyPrize
-  "modo": 'https://modo.us?referralCode=FDRR9G', // Modo
-  "rebet": '', // ReBet
-  "dogghouse": '', // Dogg House
-  "rainbetus": '', // Rainbet.us
-  "rolla": '', // Rolla
-  "wowvegas": 'https://www.wowvegas.com/?raf=13106553', // WOW Vegas
-  "novig": '', // Novig
-  "casinio": '', // Casinio
-  "mojogo": '', // Mojogo
-  "jollysweeps": '', // JollySweeps
-  "runeriches": '', // RuneRiches
-  "spree": '', // Spree
-  "megabonanza": '', // MegaBonanza
-  "jackpota": '', // Jackpota
-  "pickem": '', // PickEm
-  "upup": '', // UpUp
-  "baba": '', // Baba
-  "jackpotdaily": '', // Jackpot Daily
-  "stackr": '', // Stackr
-  "dara": '', // Dara
-  "fortunarush": '', // FortunaRush
-  "vegasbuilder": '', // VegasBuilder
-  "slothub": '', // SlotHub
-  "crazycoins": '', // Crazy Coins
-  "joya": '', // Joya
-  "coinz": '', // Coinz
-  "sweepstakescasino": '', // SweepstakesCasino
-  "thrillcoins": '', // ThrillCoins
-  "bangcoins": 'https://bangcoins.com/?ref=r_cassie247', // BangCoins
-  "dimesweeps": '', // DimeSweeps
-  "sweepsroyal": '', // SweepsRoyal
-  "richsweeps": '', // RichSweeps
-  "speedsweeps": '', // SpeedSweeps
-  "jackpotgo": '', // Jackpot Go
-  "cidercasino": '', // Cider Casino
-  "luckyrush": '', // LuckyRush
-  "cardcrush": 'https://www.cardcrush.com/lp/raf?r=6117fcba%2F118448001', // Card Crush
-  "zumbacards": '', // Zumba Cards
-  "luckyhands": 'https://luckyhands.com/login?tab=sign-up&code=936ad265-0cf2-4576-b2be-6914487471a0', // LuckyHands
-  "fortunewins": 'https://fortunewins.com/signup/85d938ed-d83d-42fe-8c00-3fc2d6a6cabc', // Fortune Wins
-  "fortunepurple": '', // FortunePurple
-  "courtside": '', // Courtside
-  "chipnwin": '', // ChipNWin
-  "clubs": '', // Clubs
-};
+    "stake": 'https://stake.us/?c=Chump', // Stake.us
+    "crowncoins": '', // Crown Coins
+    "zula": '', // Zula Casino
+    "acebet": 'https://acebet.cc/welcome/r/chumpchange', // AceBet
+    "sportzino": '', // Sportzino
+    "luckylandcasino": '', // LuckyLand Casino
+    "legendz": '', // Legendz
+    "mcluck": '', // McLuck
+    "playfame": '', // PlayFame
+    "hellomillions": '', // HelloMillions
+    "lonestar": 'https://www.lonestarcasino.com/refer/3600478', // LoneStar
+    "spinblitz": '', // SpinBlitz
+    "pulsz": '', // Pulsz
+    "coinsbackcasino": '', // CoinsBack Casino
+    "realprize": '', // RealPrize
+    "pulszbingo": '', // Pulsz Bingo
+    "spinquest": 'https://spinquest.com?u=Chump', // SpinQuest
+    "chumba": '', // Chumba Casino
+    "shuffle": '', // Shuffle
+    "myprize": 'https://myprize.us/invite/player7665969365033', // MyPrize
+    "modo": 'https://modo.us?referralCode=FDRR9G', // Modo
+    "rebet": '', // ReBet
+    "dogghouse": 'https://snoopdogg.onelink.me/Iztv/U-CAS-5RS-YP', // Dogg House
+    "rainbetus": '', // Rainbet.us
+    "rolla": '', // Rolla
+    "wowvegas": 'https://www.wowvegas.com/?raf=13106553', // WOW Vegas
+    "novig": '', // Novig
+    "casinio": '', // Casinio
+    "mojogo": '', // Mojogo
+    "jollysweeps": '', // JollySweeps
+    "runeriches": '', // RuneRiches
+    "spree": '', // Spree
+    "megabonanza": '', // MegaBonanza
+    "jackpota": '', // Jackpota
+    "pickem": '', // PickEm
+    "upup": '', // UpUp
+    "baba": '', // Baba
+    "jackpotdaily": '', // Jackpot Daily
+    "stackr": '', // Stackr
+    "dara": '', // Dara
+    "fortunarush": '', // FortunaRush
+    "vegasbuilder": '', // VegasBuilder
+    "slothub": '', // SlotHub
+    "crazycoins": '', // Crazy Coins
+    "joya": '', // Joya
+    "coinz": '', // Coinz
+    "sweepstakescasino": '', // SweepstakesCasino
+    "thrillcoins": 'https://thrillcoins.com/?ref=r_cnj247', // ThrillCoins
+    "bangcoins": 'https://bangcoins.com/?ref=r_cassie247', // BangCoins
+    "dimesweeps": '', // DimeSweeps
+    "sweepsroyal": '', // SweepsRoyal
+    "richsweeps": '', // RichSweeps
+    "speedsweeps": 'https://speedsweeps.com/?ref=r_cassieholi', // SpeedSweeps
+    "jackpotgo": '', // Jackpot Go
+    "cidercasino": '', // Cider Casino
+    "luckyrush": '', // LuckyRush
+    "cardcrush": 'https://www.cardcrush.com/lp/raf?r=6117fcba%2F118448001', // Card Crush
+    "zumbacards": '', // Zumba Cards
+    "luckyhands": 'https://luckyhands.com/login?tab=sign-up&code=936ad265-0cf2-4576-b2be-6914487471a0', // LuckyHands
+    "fortunewins": 'https://fortunewins.com/signup/85d938ed-d83d-42fe-8c00-3fc2d6a6cabc', // Fortune Wins
+    "fortunepurple": '', // FortunePurple
+    "courtside": '', // Courtside
+    "chipnwin": '', // ChipNWin
+    "clubs": '', // Clubs
+    "yaycasino": 'https://www.yaycasino.com/signup/5a77d5d8-6992-4fbb-900e-9f195de2de12', // Yay Casino
+    "newluck": 'https://luck.newluck.net/signup?ref=GCSRM96A', // NewLuck
+  };
+  /* Extra referral links for a casino that has a second invite code (shown in "Chump's invite links" on the Casinos page). */
+  const AFFILIATES_EXTRA = [
+    { id: 'cardcrush', label: 'Card Crush (invite #2)', url: 'https://www.cardcrush.com/lp/raf?r=c48a0daa%2F114744153' },
+  ];
   const STAKE = AFFILIATES.stake;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = s => document.querySelector(s);
@@ -141,9 +145,11 @@
     {"id": "courtside", "n": "Courtside", "sc": 0, "w": "1,000 Courtside Coins on signup", "t": "B", "daily": "None", "speed": "Fast", "slow": 5, "promo": "Med", "cash": "$50", "gift": "-", "crypto": "-", "vip": "No", "vipGC": false, "parent": "Courtside Games Inc", "loc": "USA - New York", "isNew": true, "url": "https://www.courtside.app"},
     {"id": "chipnwin", "n": "ChipNWin", "sc": 0, "w": "30 Crystals", "t": "B", "daily": "Low", "speed": "Normal", "slow": 16, "promo": "Med", "cash": "$100", "gift": "$50", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "Games United B.V.", "loc": "USA - Delaware", "isNew": false, "url": "https://chipnwin.com"},
     {"id": "clubs", "n": "Clubs", "sc": 0, "w": "10 Spins", "t": "B", "daily": "Med", "speed": "Normal", "slow": 16, "promo": "Med", "cash": "$100", "gift": "$50", "crypto": "-", "vip": "No", "vipGC": false, "parent": "KHK Games, Inc", "loc": "USA - Pennsylvania", "isNew": false, "url": "https://clubs.poker"},
+    {"id": "yaycasino", "n": "Yay Casino", "sc": 0, "w": "Up to 12 SC + 120K GC", "t": "B", "daily": "Med", "speed": "Normal", "slow": null, "promo": "Med", "cash": "-", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "", "loc": "", "isNew": true, "url": "https://www.yaycasino.com", "note": "Welcome pack plus a daily login bonus. 50 SC minimum to redeem."},
+    {"id": "newluck", "n": "NewLuck", "sc": 0, "w": "3 SC + 150K GC", "t": "B", "daily": "Low", "speed": "Normal", "slow": null, "promo": "Med", "cash": "$100", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "Eventures Limited", "loc": "British Virgin Islands", "isNew": true, "url": "https://luck.newluck.net", "note": "New site. Free SC unlock through email, ID check and tasks."},
   ];
   casinos.forEach(c => { const a = (AFFILIATES[c.id] || '').trim(); if (a) c.url = a; c.aff = !!a; });
-  const rel = c => `noopener${c.aff ? ' sponsored' : ''}`;
+  const rel = c => (c.aff ? 'sponsored noopener' : 'noopener');
   const SPEED = { Instant: 0, Fast: 1, Normal: 2, Slow: 3 };
   const bonus = c => (c.sc ? `${fmt(c.sc)} SC` : c.w);
   const maxSC = Math.max(...casinos.map(c => c.sc));
@@ -184,7 +190,7 @@
         <dl>
           <div><dt>Welcome bonus</dt><dd>${c.w}</dd></div>
           <div><dt>Daily freebie</dt><dd>${c.daily}</dd></div>
-          <div><dt>Redeem speed</dt><dd>${c.speed} <small>(${c.slow}% report slow)</small></dd></div>
+          <div><dt>Redeem speed</dt><dd>${c.speed}${c.slow == null ? '' : ` <small>(${c.slow}% report slow)</small>`}</dd></div>
           <div><dt>Promo value</dt><dd>${c.promo}</dd></div>
           <div><dt>Cash redeem min</dt><dd>${v(c.cash)}</dd></div>
           <div><dt>Gift card min</dt><dd>${v(c.gift)}</dd></div>
@@ -194,6 +200,7 @@
           <div class="wide"><dt>Based in</dt><dd>${v(c.loc)}</dd></div>
         </dl>
       </details>
+      ${c.aff ? '<span class="aff-tag">🤝 Chump invite link</span>' : ''}
       <a class="go ${stake ? 'orange' : ''}" href="${c.url}" target="_blank" rel="${rel(c)}">${stake ? 'Claim 25 SC ↗' : 'Launch Casino ↗'}</a>
     </article>`;
   }
@@ -257,7 +264,7 @@
           <div class="fp-cols">
             <section><h4>About Chump Change</h4><p>Chump Change is an independent directory of free social sweepstakes casino offers. We are not a casino, we do not offer gambling, and we never handle your money or coins. Play for fun with free virtual coins.</p></section>
             <section><h4>No purchase necessary</h4><p>Every casino listed offers free Sweeps Coins with no purchase necessary, including free alternative methods of entry such as mail-in requests. A purchase will not increase your chances of winning. Void where prohibited.</p></section>
-            <section><h4>Affiliate disclosure</h4><p>Some links on this site are affiliate links, including our Stake.us link. If you sign up through them, we may earn a commission from the casino at no cost to you. This never changes the bonus you get. Rankings reflect our own opinion.</p></section>
+            <section><h4>Affiliate disclosure</h4><p>Many of the casino links on this site are affiliate/referral links (they're marked as sponsored, and cards with one say &ldquo;Chump invite link&rdquo;). If you sign up through them, we may earn a commission or referral reward from the casino at no cost to you. This never changes the bonus you get. Rankings reflect our own opinion.</p></section>
             <section><h4>Eligibility &amp; locations</h4><p>You must be 18+ (21+ where required) and located in an eligible state. Sweepstakes casinos are banned or restricted in several states, including CA, NY, NJ, MI, WA, NV, ID, CT and MT, and rules change often. Always check each casino's terms and sweepstakes rules before registering.</p></section>
             <section><h4>Offers &amp; accuracy</h4><p>Bonus amounts, ratings and tiers are for information only and can change at any time without notice. The casino's own terms always apply. Sweeps Coin redemptions require identity verification and minimums set by each casino. Gold Coins have no cash value.</p></section>
             <section><h4>Play responsibly</h4><p>Sweepstakes games are entertainment, not a way to make money. Set limits, never spend money you need, and never chase losses. If gambling stops being fun, call or text <b>1-800-GAMBLER</b> or visit ncpgambling.org for free, confidential help.</p></section>
@@ -437,6 +444,6 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => { $$('[data-n]').forEach(el => (el.textContent = count)); $$('[data-total]').forEach(el => (el.textContent = Math.floor(total))); });
-  window.CC = { rel, AFFILIATES, count, bonus, SPEED, hue, mono, STAKE, casinos, total, fmt, card, reveal, countUp, toast, burst, party, slot, store, user, RESTRICTED, WATCH, STATES, reduce, $, $$ };
+  window.CC = { rel, AFFILIATES, AFFILIATES_EXTRA, count, bonus, SPEED, hue, mono, STAKE, casinos, total, fmt, card, reveal, countUp, toast, burst, party, slot, store, user, RESTRICTED, WATCH, STATES, reduce, $, $$ };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
