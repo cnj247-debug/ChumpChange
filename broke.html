@@ -4,8 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Broke Mode · Chump Change</title>
-<meta name="description" content="Broke Mode: the $0 game plan for stacking free Sweeps Coins. Signup bonuses, daily drops and a tracker so you never miss free coins.">
+<meta name="description" content="Broke Mode: the $0 game plan for stacking free Sweeps Coins. Signup bonuses, daily drops and a tracker so you never miss free coins. Entertainment only.">
 <meta name="theme-color" content="#14063f">
+<meta property="og:title" content="Broke Mode · Chump Change">
+<meta property="og:description" content="Broke Mode: the $0 game plan for stacking free Sweeps Coins. Signup bonuses, daily drops and a tracker. Entertainment only.">
+<meta property="og:image" content="https://chumpchange.win/assets/mascot1.jpg">
+<meta property="og:url" content="https://chumpchange.win/broke.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Broke Mode · Chump Change">
+<meta name="twitter:description" content="Broke Mode: the $0 game plan for stacking free Sweeps Coins. Signup bonuses, daily drops and a tracker. Entertainment only.">
+<meta name="twitter:image" content="https://chumpchange.win/assets/mascot1.jpg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -24,8 +36,8 @@
       </h1>
       <p class="bm-lead">Nobody will float ya a few bucks? That's fine. <b>We got ya.</b> Here's how to stack free Sweeps Coins with exactly <span class="hl">$0.00</span> in your pocket.</p>
       <div class="bm-stats">
-        <div class="bm-stat"><b data-count="top4">0</b><small>SC starter stack from the top 4</small></div>
-        <div class="bm-stat"><b data-count="total">0</b><small>SC if you claim all <span data-n>66</span></small></div>
+        <div class="bm-stat"><b data-count="top4">…</b><small>SC starter stack from the top 4</small></div>
+        <div class="bm-stat"><b data-count="total">…</b><small>SC if you claim all <span data-n>…</span></small></div>
       </div>
       <a class="cta cta-main" href="#tracker">Start my tracker <span>↓</span></a>
     </div>
@@ -55,7 +67,7 @@
   <section class="block">
     <div class="block-head rv"><span class="kicker">The $0 game plan</span><h2>Five moves to <span>stack coins.</span></h2></div>
     <div class="plan">
-      <article class="move rv" style="--d:0ms"><span class="m-n">01</span><h3>Claim every signup bonus</h3><p>Hit all <span data-n>66</span> casinos once. That's <span data-total>100</span>+ free Sweeps Coins before you do anything else. Start with Tier S.</p></article>
+      <article class="move rv" style="--d:0ms"><span class="m-n">01</span><h3>Claim every signup bonus</h3><p>Hit all <span data-n>…</span> casinos once. That's <span data-total>…</span> free Sweeps Coins before you do anything else. Start with Tier S. Offers change, and nothing here is a guaranteed win.</p></article>
       <article class="move rv" style="--d:80ms"><span class="m-n">02</span><h3>Log in every day</h3><p>Most sites drop free coins daily just for logging in. Use the tracker below so you never miss one.</p></article>
       <article class="move rv" style="--d:160ms"><span class="m-n">03</span><h3>Use free mail-in entries</h3><p>Sweepstakes casinos offer a free way to get Sweeps Coins, often by mailing a request. Check each site's sweepstakes rules.</p></article>
       <article class="move rv" style="--d:240ms"><span class="m-n">04</span><h3>Follow for giveaways</h3><p>Casinos run social giveaways and bonus codes. Follow the ones you like and check in when you claim.</p></article>
@@ -85,7 +97,7 @@
             <circle cx="60" cy="60" r="52" class="pr-bg"/>
             <circle cx="60" cy="60" r="52" class="pr-fg" id="ringFg"/>
           </svg>
-          <div class="ring-num"><b id="doneCount">0</b><small>/ <span data-n>66</span></small></div>
+          <div class="ring-num"><b id="doneCount">0</b><small>/ <span data-n>…</span></small></div>
         </div>
         <div class="tr-copy">
           <span class="kicker">Daily drop tracker</span>
@@ -106,7 +118,7 @@
 
   <section class="block final rv">
     <h2>Broke today. <span>Stacked tomorrow.</span></h2>
-    <a class="cta cta-main" href="casinos.html">Browse all <span data-n>66</span> casinos <span>→</span></a>
+    <a class="cta cta-main" href="casinos.html">Browse all <span data-n>…</span> casinos <span>→</span></a>
   </section>
 </div>
 
@@ -120,7 +132,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   /* daily bonus refresh: data/daily.json is rewritten every day by a GitHub Action */
   let daily = null;
   try { daily = await (await fetch('data/daily.json', { cache: 'no-cache' })).json(); } catch (e) {}
-  if (daily && daily.casinos) casinos.forEach(c => { const d = daily.casinos[c.id]; if (d) Object.assign(c, d); });
+  /* Daily ratings can refresh. Signup SC stays on the shared casino list so totals match every other page. */
+  if (daily && daily.casinos) casinos.forEach(c => { const d = daily.casinos[c.id]; if (d && d.daily) c.daily = d.daily; });
   const rank = { High: 0, Med: 1, Low: 2 };
   const lvl = c => `<span class="dl dl-${(c.daily || '-').toLowerCase()}">${c.daily === '-' ? 'No' : c.daily} daily</span>`;
   const rel = c => c.aff ? 'sponsored noopener' : 'noopener';
@@ -148,15 +161,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   }
   casinos.sort(CC.affFirst((a, b) => (rank[a.daily] ?? 3) - (rank[b.daily] ?? 3)));
-  $('#brokeList').innerHTML = [...casinos].sort(CC.affFirst((a, b) => b.sc - a.sc)).slice(0, 4).map((c, i) => card(c, i, { note: true })).join('');
+  const drops = CC.topDrops(4);
+  $('#brokeList').innerHTML = drops.map((c, i) => card(c, i, { note: true })).join('');
+  CC.paintFigures();
   reveal();
 
-  /* meter */
+  /* meter — same four casinos and the same sum as the stat and the cards */
   const faces = ['😎', '😐', '😬', '🫠'];
   const outs = [
     'Payday\'s close. Grab the top 3 signup bonuses now so you\'ve got coins ready when you want them.',
-    `Ramen budget. Claim the top 4 for a ${Math.floor(CC.casinos.slice(0,4).reduce((s,c)=>s+c.sc,0))} SC starter stack and log in daily.`,
-    `Couch cushion money. Run the full tracker below every day: all ${CC.count} sites, ${Math.floor(CC.total)}+ SC, $0 spent.`,
+    `Ramen budget. The top 4 free drops (${CC.listAnd(drops.map(c => c.n))}) add up to a ${CC.fmt(CC.figures().top4)} SC starter stack. Log in daily after that.`,
+    `Couch cushion money. Run the full tracker below every day: all ${CC.count} sites, ${CC.fmt(CC.total)} SC on the board, $0 spent.`,
     'Pocket lint. Full Broke Mode: every signup bonus, every daily login and the free mail-in entries. Zero dollars, all hustle.',
   ];
   const m = $('#meter');

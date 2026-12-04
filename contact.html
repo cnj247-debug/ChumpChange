@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Contact · Chump Change</title>
+<meta name="description" content="Email Chump Change. We're a directory, not a casino, so we can't fix a casino account.">
+<meta name="theme-color" content="#14063f">
+<meta property="og:title" content="Contact · Chump Change">
+<meta property="og:description" content="Email Chump Change. We're a directory, not a casino, so we can't fix a casino account.">
+<meta property="og:image" content="https://chumpchange.win/assets/mascot1.jpg">
+<meta property="og:url" content="https://chumpchange.win/contact.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contact · Chump Change">
+<meta name="twitter:description" content="Email Chump Change. We're a directory, not a casino, so we can't fix a casino account.">
+<meta name="twitter:image" content="https://chumpchange.win/assets/mascot1.jpg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="legal">
+<div class="wrap">
+  <article class="legal">
+    <span class="kicker">Yell at the chimp</span>
+    <h1>Contact <span>us.</span></h1>
+    <p class="legal-updated">We read this inbox. Casino support does not.</p>
+    <p>Chump Change is a directory. We can't reset a casino password, push a redemption through, or see your Sweeps Coin balance. For that, use the casino's own help page. For this site, email <a data-email href="mailto:chumpchangecasino@gmail.com">chumpchangecasino@gmail.com</a>.</p>
+    <div class="callout">
+      <p>Unsubscribe from bonus emails, ask about the privacy policy, or tell us a listing looks wrong. Same address: <a data-email href="mailto:chumpchangecasino@gmail.com">chumpchangecasino@gmail.com</a>.</p>
+    </div>
+
+    <form class="join-form" id="contactForm" novalidate>
+      <label>Name
+        <input name="name" required maxlength="80" autocomplete="name" placeholder="Your name">
+      </label>
+      <label>Email
+        <input name="email" type="email" required autocomplete="email" placeholder="you@email.com">
+      </label>
+      <label>Message
+        <textarea name="message" required maxlength="4000" placeholder="What's up?"></textarea>
+      </label>
+      <button class="cta cta-main full" type="submit">Send it <span>→</span></button>
+      <p class="fine">This goes to the same inbox as signups, through our contact form. See the <a href="privacy.html">privacy policy</a>.</p>
+      <div class="form-err" id="contactErr" role="alert"></div>
+    </form>
+    <div class="joined" id="contactDone" hidden>
+      <div class="joined-coin">🐵</div>
+      <p>Got it. If it needs a reply, we'll write back from that same address.</p>
+    </div>
+  </article>
+</div>
+<script src="persist.js"></script>
+<script src="common.js"></script>
+<script src="sound.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const { $ } = CC;
+  $('#contactForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target.elements, err = $('#contactErr');
+    const name = f.name.value.trim(), email = f.email.value.trim(), message = f.message.value.trim();
+    err.textContent = '';
+    if (!name) return (err.textContent = 'Add your name.', f.name.focus());
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return (err.textContent = 'That email doesn\'t look right.', f.email.focus());
+    if (message.length < 4) return (err.textContent = 'Say a little more than that.', f.message.focus());
+    const fd = new FormData();
+    Object.entries({ name, email, message, page: location.href, sent: new Date().toLocaleString(), _subject: `Chump Change contact: ${name}`, _template: 'table', _captcha: 'false', _replyto: email }).forEach(([k, v]) => fd.append(k, v));
+    fetch(`https://formsubmit.co/ajax/${CC.CONTACT_EMAIL}`, { method: 'POST', headers: { Accept: 'application/json' }, body: fd }).catch(() => {});
+    e.target.hidden = true;
+    $('#contactDone').hidden = false;
+    CC.toast('Message sent 🐵');
+  });
+});
+</script>
+</body>
+</html>
