@@ -3,71 +3,73 @@
   /* AFFILIATE LINKS: paste your referral URL between the quotes for any casino.
      Filled-in links replace the normal casino link everywhere on the site and get rel="sponsored". */
   const AFFILIATES = {
-    "stake": 'https://stake.us/?c=Chump', // Stake.us
-    "crowncoins": '', // Crown Coins
-    "zula": '', // Zula Casino
-    "acebet": 'https://acebet.cc/welcome/r/chumpchange', // AceBet
-    "sportzino": '', // Sportzino
-    "luckylandcasino": '', // LuckyLand Casino
-    "legendz": '', // Legendz
-    "mcluck": '', // McLuck
-    "playfame": '', // PlayFame
-    "hellomillions": '', // HelloMillions
-    "lonestar": '', // LoneStar
-    "spinblitz": '', // SpinBlitz
-    "pulsz": '', // Pulsz
-    "coinsbackcasino": '', // CoinsBack Casino
-    "realprize": '', // RealPrize
-    "pulszbingo": '', // Pulsz Bingo
-    "spinquest": 'https://spinquest.com?u=Chump', // SpinQuest
-    "chumba": '', // Chumba Casino
-    "shuffle": '', // Shuffle
-    "myprize": 'https://myprize.us/invite/player7665969365033', // MyPrize
-    "modo": 'https://modo.us?referralCode=FDRR9G', // Modo
-    "rebet": '', // ReBet
-    "dogghouse": '', // Dogg House
-    "rainbetus": '', // Rainbet.us
-    "rolla": '', // Rolla
-    "wowvegas": '', // WOW Vegas
-    "novig": '', // Novig
-    "casinio": '', // Casinio
-    "mojogo": '', // Mojogo
-    "jollysweeps": '', // JollySweeps
-    "runeriches": '', // RuneRiches
-    "spree": '', // Spree
-    "megabonanza": '', // MegaBonanza
-    "jackpota": '', // Jackpota
-    "pickem": '', // PickEm
-    "upup": '', // UpUp
-    "baba": '', // Baba
-    "jackpotdaily": '', // Jackpot Daily
-    "stackr": '', // Stackr
-    "dara": '', // Dara
-    "fortunarush": '', // FortunaRush
-    "vegasbuilder": '', // VegasBuilder
-    "slothub": '', // SlotHub
-    "crazycoins": '', // Crazy Coins
-    "joya": '', // Joya
-    "coinz": '', // Coinz
-    "sweepstakescasino": '', // SweepstakesCasino
-    "thrillcoins": '', // ThrillCoins
-    "bangcoins": '', // BangCoins
-    "dimesweeps": '', // DimeSweeps
-    "sweepsroyal": '', // SweepsRoyal
-    "richsweeps": '', // RichSweeps
-    "speedsweeps": '', // SpeedSweeps
-    "jackpotgo": '', // Jackpot Go
-    "cidercasino": '', // Cider Casino
-    "luckyrush": '', // LuckyRush
-    "cardcrush": '', // Card Crush
-    "zumbacards": '', // Zumba Cards
-    "luckyhands": 'https://luckyhands.com/login?tab=sign-up&code=936ad265-0cf2-4576-b2be-6914487471a0', // LuckyHands
-    "fortunewins": '', // Fortune Wins
-    "fortunepurple": '', // FortunePurple
-    "courtside": '', // Courtside
-    "chipnwin": '', // ChipNWin
-    "clubs": '', // Clubs
-  };
+    
+  const AFFILIATES = {
+  "stake": 'https://stake.us/?c=Chump', // Stake.us
+  "crowncoins": '', // Crown Coins
+  "zula": '', // Zula Casino
+  "acebet": 'https://acebet.cc/welcome/r/chumpchange', // AceBet
+  "sportzino": '', // Sportzino
+  "luckylandcasino": '', // LuckyLand Casino
+  "legendz": '', // Legendz
+  "mcluck": '', // McLuck
+  "playfame": '', // PlayFame
+  "hellomillions": '', // HelloMillions
+  "lonestar": '', // LoneStar
+  "spinblitz": '', // SpinBlitz
+  "pulsz": '', // Pulsz
+  "coinsbackcasino": '', // CoinsBack Casino
+  "realprize": '', // RealPrize
+  "pulszbingo": '', // Pulsz Bingo
+  "spinquest": 'https://spinquest.com?u=Chump', // SpinQuest
+  "chumba": '', // Chumba Casino
+  "shuffle": '', // Shuffle
+  "myprize": 'https://myprize.us/invite/player7665969365033', // MyPrize
+  "modo": 'https://modo.us?referralCode=FDRR9G', // Modo
+  "rebet": '', // ReBet
+  "dogghouse": '', // Dogg House
+  "rainbetus": '', // Rainbet.us
+  "rolla": '', // Rolla
+  "wowvegas": 'https://www.wowvegas.com/?raf=13106553', // WOW Vegas
+  "novig": '', // Novig
+  "casinio": '', // Casinio
+  "mojogo": '', // Mojogo
+  "jollysweeps": '', // JollySweeps
+  "runeriches": '', // RuneRiches
+  "spree": '', // Spree
+  "megabonanza": '', // MegaBonanza
+  "jackpota": '', // Jackpota
+  "pickem": '', // PickEm
+  "upup": '', // UpUp
+  "baba": '', // Baba
+  "jackpotdaily": '', // Jackpot Daily
+  "stackr": '', // Stackr
+  "dara": '', // Dara
+  "fortunarush": '', // FortunaRush
+  "vegasbuilder": '', // VegasBuilder
+  "slothub": '', // SlotHub
+  "crazycoins": '', // Crazy Coins
+  "joya": '', // Joya
+  "coinz": '', // Coinz
+  "sweepstakescasino": '', // SweepstakesCasino
+  "thrillcoins": '', // ThrillCoins
+  "bangcoins": 'https://bangcoins.com/?ref=r_cassie247', // BangCoins
+  "dimesweeps": '', // DimeSweeps
+  "sweepsroyal": '', // SweepsRoyal
+  "richsweeps": '', // RichSweeps
+  "speedsweeps": '', // SpeedSweeps
+  "jackpotgo": '', // Jackpot Go
+  "cidercasino": '', // Cider Casino
+  "luckyrush": '', // LuckyRush
+  "cardcrush": 'https://www.cardcrush.com/lp/raf?r=6117fcba%2F118448001', // Card Crush
+  "zumbacards": '', // Zumba Cards
+  "luckyhands": 'https://luckyhands.com/login?tab=sign-up&code=936ad265-0cf2-4576-b2be-6914487471a0', // LuckyHands
+  "fortunewins": 'https://fortunewins.com/signup/85d938ed-d83d-42fe-8c00-3fc2d6a6cabc', // Fortune Wins
+  "fortunepurple": '', // FortunePurple
+  "courtside": '', // Courtside
+  "chipnwin": '', // ChipNWin
+  "clubs": '', // Clubs
+};
   const STAKE = AFFILIATES.stake;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = s => document.querySelector(s);
