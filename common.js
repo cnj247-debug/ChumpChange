@@ -17,7 +17,7 @@
     "spinblitz": '', // SpinBlitz
     "pulsz": '', // Pulsz
     "coinsbackcasino": '', // CoinsBack Casino
-    "realprize": '', // RealPrize
+    "realprize": 'https://realprize.com/refer/3301416', // RealPrize
     "pulszbingo": '', // Pulsz Bingo
     "spinquest": 'https://spinquest.com?u=Chump', // SpinQuest
     "chumba": '', // Chumba Casino
@@ -149,6 +149,10 @@
     {"id": "newluck", "n": "NewLuck", "sc": 0, "w": "3 SC + 150K GC", "t": "B", "daily": "Low", "speed": "Normal", "slow": null, "promo": "Med", "cash": "$100", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "Eventures Limited", "loc": "British Virgin Islands", "isNew": true, "url": "https://luck.newluck.net", "note": "New site. Free SC unlock through email, ID check and tasks."},
   ];
   casinos.forEach(c => { const a = (AFFILIATES[c.id] || '').trim(); if (a) c.url = a; c.aff = !!a; });
+  /* Referral casinos lead every generated list. `listed` keeps the old order inside each group, even when a page sorts again. */
+  const listed = new Map(casinos.map((c, i) => [c.id, i]));
+  const affFirst = (cmp = () => 0) => (a, b) => (Number(b.aff) - Number(a.aff)) || cmp(a, b) || (listed.get(a.id) - listed.get(b.id));
+  casinos.sort(affFirst());
   const rel = c => (c.aff ? 'sponsored noopener' : 'noopener');
   const SPEED = { Instant: 0, Fast: 1, Normal: 2, Slow: 3 };
   const bonus = c => (c.sc ? `${fmt(c.sc)} SC` : c.w);
@@ -444,6 +448,6 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => { $$('[data-n]').forEach(el => (el.textContent = count)); $$('[data-total]').forEach(el => (el.textContent = Math.floor(total))); });
-  window.CC = { rel, AFFILIATES, AFFILIATES_EXTRA, count, bonus, SPEED, hue, mono, STAKE, casinos, total, fmt, card, reveal, countUp, toast, burst, party, slot, store, user, RESTRICTED, WATCH, STATES, reduce, $, $$ };
+  window.CC = { rel, AFFILIATES, AFFILIATES_EXTRA, affFirst, count, bonus, SPEED, hue, mono, STAKE, casinos, total, fmt, card, reveal, countUp, toast, burst, party, slot, store, user, RESTRICTED, WATCH, STATES, reduce, $, $$ };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

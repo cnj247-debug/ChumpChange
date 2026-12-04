@@ -131,6 +131,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const picks = [...pool].sort(() => rnd() - 0.5).slice(0, 3);
     const affAll = casinos.filter(c => c.aff && !picks.includes(c)), affGood = affAll.filter(c => c.daily !== 'Low' && c.daily !== '-'), aff = affGood.length ? affGood : affAll;
     if (aff.length && !picks.some(c => c.aff)) picks[2] = aff[key % aff.length];
+    picks.sort((a, b) => Number(b.aff) - Number(a.aff));
     $('#tdKicker').textContent = now.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
     if (daily && daily.updated) $('#tdSub').textContent = `New picks every day. Daily bonus ratings last refreshed ${new Date(daily.updated + 'T12:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}.`;
     $('#tdSpot').innerHTML = picks.map((c, i) => `
@@ -146,8 +147,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       box.innerHTML = `<h3>What changed</h3><ul>${ch.slice(0, 8).map(x => `<li><b>${x.n}</b> ${x.field}: ${x.from || '-'} → <span>${x.to}</span></li>`).join('')}</ul>`;
     }
   }
-  casinos.sort((a, b) => (rank[a.daily] ?? 3) - (rank[b.daily] ?? 3));
-  $('#brokeList').innerHTML = [...casinos].sort((a, b) => b.sc - a.sc).slice(0, 4).map((c, i) => card(c, i, { note: true })).join('');
+  casinos.sort(CC.affFirst((a, b) => (rank[a.daily] ?? 3) - (rank[b.daily] ?? 3)));
+  $('#brokeList').innerHTML = [...casinos].sort(CC.affFirst((a, b) => b.sc - a.sc)).slice(0, 4).map((c, i) => card(c, i, { note: true })).join('');
   reveal();
 
   /* meter */
