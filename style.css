@@ -338,10 +338,6 @@ a.broke{text-decoration:none}
 .join-form input:focus,.join-form select:focus,.join-form textarea:focus{outline:none;border-color:var(--lime);box-shadow:0 0 0 4px #b6ff2e33}
 .join-form button:disabled{opacity:.45;filter:grayscale(.6);cursor:not-allowed;box-shadow:none;animation:none}
 .join-form button:disabled::after{display:none}
-.join-submit{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
-.join-submit .cta{flex:1 1 220px}
-.join-privacy{font-weight:800;font-size:14px;color:var(--lime);text-decoration:none;white-space:nowrap}
-.join-privacy:hover{text-decoration:underline}
 .join-form .check{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:13.5px;color:var(--mut)}
 .check input{width:20px;height:20px;accent-color:var(--lime);flex:none;margin-top:1px}
 .fine{margin:0;text-align:center;font-size:12px;color:var(--mut)}
