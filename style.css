@@ -829,6 +829,7 @@ body{padding-top:68px}
 .speed.sp-slow{background:#ff4d6d22;color:#ff8fa3}
 .reward .amt.alt{font-size:20px}
 .sticker.new{background:var(--lime);color:#14063f}
+.sticker.new.s2{right:78px;transform:rotate(-3deg)}
 .intel{margin:0 0 12px;border:1px solid #ffffff22;border-radius:12px;background:#0000002a}
 .intel summary{cursor:pointer;padding:8px 12px;font-weight:800;font-size:13px;color:var(--gold);list-style:none}
 .intel summary::-webkit-details-marker{display:none}
@@ -892,3 +893,47 @@ body{padding-top:68px}
 .missing img{width:min(100%,420px);margin:10px auto 0;border-radius:24px;border:3px solid var(--gold);box-shadow:0 0 40px #ff3bdc55}
 .missing .cta{margin:8px}
 @media(max-width:420px){.tabs a{font-size:10px;padding:6px 2px}.tabs .ti{font-size:16px}}
+
+/* claimed today + free SC tally */
+.claim{display:flex;align-items:center;gap:10px;min-height:44px;margin:0 0 10px;font-weight:800;font-size:14px;cursor:pointer}
+.claim input{width:22px;height:22px;accent-color:var(--lime);flex:none}
+.card:has(.claim input:checked){border-color:var(--lime)}
+.redeem-v{margin:0 0 8px;font-size:12.5px;line-height:1.35;font-weight:700;color:var(--sky)}
+.hustle{margin-top:18px;padding:14px 14px 12px;border-radius:18px;background:#250f6e;border:1px solid var(--bd)}
+.hustle-lead{margin:0;font-weight:800;font-size:16px;line-height:1.25}
+.hustle-lead b{color:var(--lime);font-family:var(--display);font-weight:400;font-size:26px}
+.hustle-sub{margin:4px 0 10px;color:var(--mut);font-size:13px;font-weight:700}
+.hustle-bar{height:12px;border-radius:99px;background:#ffffff1a;overflow:hidden}
+.hustle-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--sky),var(--lime))}
+.hustle-of{margin:8px 0 0;font-weight:800;font-size:14px}
+.hustle-of b{color:var(--lime)}
+
+/* new this week */
+.newweek{margin-top:18px}
+.newweek-row{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.newweek-row::-webkit-scrollbar{height:0}
+.nw{position:relative;flex:0 0 168px;scroll-snap-align:start;display:flex;flex-direction:column;gap:4px;min-height:108px;padding:12px;border-radius:16px;text-decoration:none;color:#fff;background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid #7f5cff88}
+.nw b{font-size:15px;line-height:1.2}
+.nw-sc{color:var(--lime);font-weight:800;font-size:13px}
+.nw small{color:var(--mut);font-weight:700;font-size:12px}
+.nw-hot{align-self:flex-start;font-size:10px;font-weight:900;letter-spacing:.06em;padding:3px 7px;border-radius:7px;background:#ff3b5c;color:#fff}
+.nw-hot.new{background:var(--lime);color:#14063f}
+
+/* free spins & deals */
+.deals{margin-top:18px}
+.deal{margin-top:10px;padding:14px;border-radius:18px;background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid #7f5cff88}
+.deal-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.deal-tag{font-size:11px;font-weight:900;letter-spacing:.04em;padding:4px 8px;border-radius:999px;background:var(--gold);color:var(--ink)}
+.deal-tag.new{background:var(--lime)}
+.deal h3{margin:0;font-size:18px;line-height:1.25}
+.deal-who{margin:4px 0 0;font-weight:800;color:var(--pink);font-size:13px}
+.deal p{margin:8px 0 12px;color:var(--mut);font-size:14px}
+.deals-empty{margin:8px 0 0;padding:16px;border-radius:16px;border:1px dashed #ffffff55;color:var(--mut);font-weight:800;text-align:center}
+
+/* welcome back */
+.wb{position:fixed;z-index:108;top:68px;left:0;right:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;background:#24105f;border-bottom:2px solid var(--lime);box-shadow:0 10px 24px #000a}
+.wb-copy{flex:1 1 180px;min-width:0}
+.wb-msg{margin:0;font-weight:800;font-size:15px;line-height:1.3}
+.wb-who{margin:2px 0 0;color:var(--lime);font-weight:800;font-size:13px}
+.wb-go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border-radius:12px;font-weight:900;font-size:14px;text-decoration:none;color:var(--ink);background:linear-gradient(90deg,var(--sky),var(--lime))}
+.wb-x{flex:0 0 auto;width:44px;height:44px;border:1px solid #ffffff33;border-radius:12px;background:#ffffff14;font-size:18px;line-height:1}

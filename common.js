@@ -1,7 +1,8 @@
 /* Chump Change shared: data, chrome, effects, account */
 (() => {
   /* AFFILIATE LINKS: paste your referral URL between the quotes for any casino.
-     Filled-in links replace the normal casino link everywhere on the site and get rel="sponsored". */
+     Filled-in links replace the normal casino link everywhere on the site.
+     Every outbound casino link opens in a new tab with rel="noopener sponsored". */
   const AFFILIATES = {
     "stake": 'https://stake.us/?c=Chump', // Stake.us
     "crowncoins": '', // Crown Coins
@@ -150,12 +151,59 @@
     {"id": "newluck", "n": "NewLuck", "sc": 0, "w": "3 SC + 150K GC", "t": "B", "daily": "Low", "speed": "Normal", "slow": null, "promo": "Med", "cash": "$100", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "Eventures Limited", "loc": "British Virgin Islands", "isNew": true, "url": "https://luck.newluck.net", "note": "New site. Free SC unlock through email, ID check and tasks."},
     {"id": "farmspins", "n": "FarmSpins", "sc": 0, "w": "250 BS + 25 SC for $9.99", "t": "B", "daily": "Med", "speed": "Normal", "slow": null, "promo": "Med", "cash": "$100", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "Genex Interactive LLC", "loc": "USA - Wyoming", "isNew": true, "url": "https://farmspins.com", "note": "Welcome pack is a $9.99 purchase. Daily bonus up to 2 SC. $100 minimum to redeem."},
   ];
-  casinos.forEach(c => { const a = (AFFILIATES[c.id] || '').trim(); if (a) c.url = a; c.aff = !!a; });
+  /* dateAdded from git history of common.js (first day the id appears).
+     2026-11-29 is the original directory, including Zula (f1da512).
+     Put a new casino's date in ADDED_LATER or it will not show under New this week. */
+  const ADDED_LATER = {
+    acebet: '2026-12-02', // 1d3df50, first seen 2026-12-02
+    yaycasino: '2026-12-04',
+    newluck: '2026-12-04',
+    farmspins: '2026-12-05',
+  };
+  const ORIGINAL_ADDED = '2026-11-29';
+  /* Numbers below were copied from that casino's own public page on 2026-12-05.
+     source is kept for editors and is not printed on the card. No other casino
+     had a minimum or speed I could confirm, so those cards omit this line. */
+  const VERIFIED_REDEEM = {
+    wowvegas: {
+      cash: '50 SC cash',
+      gift: '20 SC gift card',
+      source: 'https://help.wowvegas.com/en/articles/10676686-how-do-i-redeem',
+    },
+    mcluck: {
+      cash: '75 SC cash',
+      gift: '10 SC gift card',
+      speed: 'Gift cards typically within 48 hours. Cash typically 3–5 business days.',
+      source: 'https://blog.mcluck.com/faq/minimum-redemption-amount/',
+    },
+    modo: {
+      cash: '50 played-through SC cash',
+      gift: '20 played-through SC gift card',
+      speed: 'Instant in minutes for a fee, or typically within 24 hours.',
+      source: 'https://modo.us/promo-rules.pdf',
+      speedSource: 'https://support.modo.us/en_us/how-long-does-it-take-to-redeem-sc-HJqtAiElzg',
+    },
+  };
+  casinos.forEach(c => {
+    const a = (AFFILIATES[c.id] || '').trim();
+    if (a) c.url = a;
+    c.aff = !!a;
+    c.dateAdded = ADDED_LATER[c.id] || ORIGINAL_ADDED;
+    if (VERIFIED_REDEEM[c.id]) c.redeem = VERIFIED_REDEEM[c.id];
+  });
   /* Referral casinos lead every generated list. `listed` keeps the old order inside each group, even when a page sorts again. */
   const listed = new Map(casinos.map((c, i) => [c.id, i]));
   const affFirst = (cmp = () => 0) => (a, b) => (Number(b.aff) - Number(a.aff)) || cmp(a, b) || (listed.get(a.id) - listed.get(b.id));
   casinos.sort(affFirst());
-  const rel = c => (c.aff ? 'sponsored noopener' : 'noopener');
+  /* noopener + sponsored, then any extra tokens already on the link (nofollow, noreferrer). */
+  const relTokens = extra => {
+    const set = new Set(String(extra || '').split(/\s+/).filter(Boolean));
+    set.add('noopener');
+    set.add('sponsored');
+    const rest = [...set].filter(t => t !== 'noopener' && t !== 'sponsored');
+    return ['noopener', 'sponsored', ...rest].join(' ');
+  };
+  const rel = (c, extra) => relTokens(extra || (c && c.rel));
   const SPEED = { Instant: 0, Fast: 1, Normal: 2, Slow: 3 };
   const fmt = n => {
     const x = Math.round((Number(n) || 0) * 10) / 10;
@@ -209,6 +257,55 @@
   };
   const user = () => store.get('cc_user', null);
 
+  /* ---------- claimed today (local midnight reset, shared with Broke Mode) ---------- */
+  function tracker() {
+    const today = new Date().toDateString();
+    let st = store.get('cc_tracker', null);
+    if (!st || typeof st !== 'object') st = { day: today, done: [], streak: 0, last: null };
+    if (!Array.isArray(st.done)) st.done = [];
+    if (st.day !== today) {
+      const y = new Date(Date.now() - 864e5).toDateString();
+      if (st.last !== y && st.last !== today) st.streak = 0;
+      st = { ...st, day: today, done: [] };
+      store.set('cc_tracker', st);
+    }
+    return st;
+  }
+  function isClaimed(id) { return tracker().done.includes(id); }
+  function setClaimed(id, on) {
+    const st = tracker();
+    const has = st.done.includes(id);
+    if (on && !has) st.done = [...st.done, id];
+    if (!on && has) st.done = st.done.filter(x => x !== id);
+    const today = new Date().toDateString();
+    if (on && st.last !== today) { st.streak = (st.streak || 0) + 1; st.last = today; }
+    store.set('cc_tracker', st);
+    paintClaims();
+    return st;
+  }
+  function resetToday() {
+    const st = tracker();
+    st.done = [];
+    store.set('cc_tracker', st);
+    paintClaims();
+    return st;
+  }
+  function claimStats() {
+    const st = tracker();
+    const done = new Set(st.done);
+    const claimedSc = sumSc(casinos.filter(c => done.has(c.id)));
+    const total = sumSc(casinos);
+    const left = Math.round((total - claimedSc) * 10) / 10;
+    return { n: st.done.length, all: casinos.length, claimedSc, total, left, st };
+  }
+  function redeemLine(c) {
+    const r = c.redeem;
+    if (!r) return '';
+    const bits = [r.cash, r.gift, r.speed].filter(Boolean);
+    if (!bits.length) return '';
+    return `<p class="redeem-v">Redeem: ${bits.join(' · ')}</p>`;
+  }
+
   /* ---------- card ---------- */
   const hue = c => (casinos.indexOf(c) * 47 + 280) % 360;
   const mono = n => { const w = n.replace(/\.us|Casino|Slots/g, '').trim().split(/\s+/); return w.length > 1 ? (w[0][0] + w[1][0]).toUpperCase() : w[0][0].toUpperCase() + w[0][1].toLowerCase(); };
@@ -218,7 +315,8 @@
     const v = x => (x && x !== '-' ? x : '—');
     return `<article class="card ${c.t === 'S' ? 'tier-s' : ''}" style="--d:${Math.min(i, 8) * 60}ms">
       ${opts.rank ? `<span class="rank">${i + 1}</span>` : ''}
-      ${c.isNew ? '<span class="sticker new">NEW</span>' : opts.sticker && c.sc >= 5 ? '<span class="sticker hot">HOT</span>' : opts.sticker && c.daily === 'High' ? '<span class="sticker daily">DAILY $</span>' : ''}
+      ${c.aff ? '<span class="sticker hot">HOT</span>' : ''}
+      ${c.isNew ? `<span class="sticker new${c.aff ? ' s2' : ''}">NEW</span>` : (!c.aff && opts.sticker && c.daily === 'High' ? '<span class="sticker daily">DAILY $</span>' : '')}
       <div class="card-head"><div class="ch-l"><span class="mono" style="--h:${hue(c)}">${mono(c.n)}</span><h4>${c.n}</h4></div><span class="tier ${c.t.toLowerCase()}">TIER ${c.t}</span></div>
       <div class="speed sp-${c.speed.toLowerCase()}">⚡ ${c.speed} redeem</div>
       <div class="reward"><span class="amt${c.sc ? '' : ' alt'}">${bonus(c)}</span><span class="lbl">free on signup</span></div>
@@ -239,6 +337,8 @@
         </dl>
       </details>
       ${c.aff ? '<span class="aff-tag">🤝 Chump invite link</span>' : ''}
+      ${redeemLine(c)}
+      <label class="claim"><input type="checkbox" data-claim="${c.id}" ${isClaimed(c.id) ? 'checked' : ''}><span>Claimed today</span></label>
       <a class="go ${stake ? 'orange' : ''}" href="${c.url}" target="_blank" rel="${rel(c)}">${stake ? `Claim ${bonus(c)} ↗` : 'Launch Casino ↗'}</a>
     </article>`;
   }
@@ -448,7 +548,12 @@
     });
     const btn = root.querySelector('.spin-btn'), lever = root.querySelector('.lever'), res = root.querySelector('.slot-result');
     let spinning = false;
-    const pick = () => { const w = casinos.map(c => c.sc + 1); let r = Math.random() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < w.length; i++) { r -= w[i]; if (r <= 0) return casinos[i]; } return casinos[0]; };
+    /* Existing slot. Lands on a random Chump referral casino (a filled-in AFFILIATES url). */
+    const pick = () => {
+      const pool = casinos.filter(c => c.aff);
+      const list = pool.length ? pool : casinos;
+      return list[(Math.random() * list.length) | 0];
+    };
     function spin() {
       if (spinning) return; spinning = true;
       btn.disabled = true; btn.textContent = 'SPINNING…';
@@ -480,9 +585,264 @@
     btn.addEventListener('click', spin); lever.addEventListener('click', spin);
   }
 
+  /* ---------- outbound links, claims UI, deals, welcome back ---------- */
+  function ourHost(host) {
+    const h = String(host || '').replace(/^www\./, '').toLowerCase();
+    const here = String(location.hostname || '').replace(/^www\./, '').toLowerCase();
+    return h === 'chumpchange.win' || (here && h === here);
+  }
+  function casinoFromURL(href) {
+    let url;
+    try { url = new URL(href, location.href); } catch (e) { return null; }
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return null;
+    if (ourHost(url.hostname)) return null;
+    const host = url.hostname.replace(/^www\./, '').toLowerCase();
+    return casinos.find(c => {
+      try { return new URL(c.url).hostname.replace(/^www\./, '').toLowerCase() === host; } catch (e) { return false; }
+    }) || null;
+  }
+  function dressAnchor(a) {
+    const href = a.getAttribute('href') || '';
+    if (!href || href.startsWith('#') || /^(mailto:|tel:|javascript:)/i.test(href)) return;
+    let url;
+    try { url = new URL(a.href, location.href); } catch (e) { return; }
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+    if (ourHost(url.hostname)) return;
+    a.target = '_blank';
+    const casino = casinoFromURL(a.href);
+    const set = new Set((a.getAttribute('rel') || '').split(/\s+/).filter(Boolean));
+    set.add('noopener');
+    if (casino) set.add('sponsored');
+    const rest = [...set].filter(t => t !== 'noopener' && t !== 'sponsored');
+    const parts = ['noopener'];
+    if (set.has('sponsored')) parts.push('sponsored');
+    a.setAttribute('rel', [...parts, ...rest].join(' '));
+  }
+  function dressRoot(root) {
+    if (!root) return;
+    if (root.matches && root.matches('a[href]')) dressAnchor(root);
+    root.querySelectorAll('a[href]').forEach(dressAnchor);
+  }
+  function rememberCasinoClick(c) {
+    if (!c) return;
+    store.set('cc_out', { id: c.id, at: Date.now() });
+  }
+  function dayISO(d = new Date()) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+  function daysSince(iso) {
+    if (!iso) return Infinity;
+    const [y, m, d] = String(iso).slice(0, 10).split('-').map(Number);
+    if (!y || !m || !d) return Infinity;
+    const then = new Date(y, m - 1, d);
+    const now = new Date();
+    const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((start - then) / 86400000);
+  }
+  function paintBroke(st) {
+    const doneCount = document.getElementById('doneCount');
+    const streak = document.getElementById('streak');
+    const fg = document.getElementById('ringFg');
+    if (doneCount) doneCount.textContent = st.done.length;
+    if (streak) streak.textContent = st.streak || 0;
+    if (fg && casinos.length) {
+      const C = 2 * Math.PI * 52;
+      fg.style.strokeDasharray = C;
+      fg.style.strokeDashoffset = String(C * (1 - st.done.length / casinos.length));
+    }
+    document.querySelectorAll('.tr-row').forEach(row => {
+      const on = st.done.includes(row.dataset.id);
+      row.classList.toggle('done', on);
+      const b = row.querySelector('.tr-check');
+      if (b) b.setAttribute('aria-pressed', String(on));
+    });
+  }
+  function paintHustle() {
+    const root = document.getElementById('hustle');
+    if (!root) return;
+    const s = claimStats();
+    const pct = s.all ? Math.round((s.n / s.all) * 100) : 0;
+    root.innerHTML = `<section class="hustle" aria-label="Free SC today">
+      <p class="hustle-lead">You could claim <b>${fmt(s.total)}</b> free SC today</p>
+      <p class="hustle-sub"><b>${fmt(s.claimedSc)}</b> claimed · <b>${fmt(s.left)}</b> still up for grabs</p>
+      <div class="hustle-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${s.all}" aria-valuenow="${s.n}" aria-label="${s.n} of ${s.all} claimed today"><i style="width:${pct}%"></i></div>
+      <p class="hustle-of"><b>${s.n}</b> of <b>${s.all}</b> claimed today</p>
+    </section>`;
+  }
+  function paintClaims() {
+    const st = tracker();
+    document.querySelectorAll('input[data-claim]').forEach(box => { box.checked = st.done.includes(box.dataset.claim); });
+    paintHustle();
+    paintBroke(st);
+  }
+  function paintNewWeek() {
+    const root = document.getElementById('newweek');
+    if (!root) return;
+    const fresh = casinos.filter(c => c.dateAdded && daysSince(c.dateAdded) >= 0 && daysSince(c.dateAdded) < 7)
+      .sort((a, b) => b.dateAdded.localeCompare(a.dateAdded) || (Number(b.aff) - Number(a.aff)) || (listed.get(a.id) - listed.get(b.id)));
+    if (!fresh.length) { root.innerHTML = ''; return; }
+    root.innerHTML = `<section class="newweek" aria-label="New this week">
+      <div class="sec-head"><h3>New this week</h3><span class="count-pill"><b>${fresh.length}</b> added</span></div>
+      <div class="newweek-row">${fresh.map(c => {
+        const when = new Date(c.dateAdded + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+        return `<a class="nw" href="${c.url}" target="_blank" rel="${rel(c)}">
+          ${c.aff ? '<span class="nw-hot">HOT</span>' : ''}
+          <b>${c.n}</b><span class="nw-sc">${bonus(c)}</span><small>Added ${when}</small>
+        </a>`;
+      }).join('')}</div>
+    </section>`;
+    dressRoot(root);
+  }
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  /* data/deals.json is a hand-edited array of
+     {casino, title, details, link, expires, added, source}.
+     link is replaced with that casino's AFFILIATES url when one is filled in.
+     Expired rows are skipped. source is for editors and is not shown. */
+  function dealUrl(d) {
+    const name = String(d.casino || '').trim().toLowerCase();
+    const c = casinos.find(x => x.id === d.casino || x.n.toLowerCase() === name);
+    const href = (c && c.aff && c.url) ? c.url : (d.link || (c && c.url) || '');
+    try {
+      const u = new URL(href, location.href);
+      if (u.protocol !== 'http:' && u.protocol !== 'https:') return '';
+      if (ourHost(u.hostname)) return '';
+      return u.href;
+    } catch (e) { return ''; }
+  }
+  function dealExpired(expires) {
+    if (!expires) return false;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(expires)) return expires < dayISO();
+    const t = Date.parse(expires);
+    return Number.isNaN(t) || t < Date.now();
+  }
+  function endsIn(expires) {
+    if (!expires) return '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(expires)) {
+      const n = -daysSince(expires);
+      if (n <= 0) return 'Ends today';
+      return n === 1 ? 'Ends in 1 day' : `Ends in ${n} days`;
+    }
+    const n = Math.ceil((Date.parse(expires) - Date.now()) / 86400000);
+    if (n <= 0) return 'Ends today';
+    return n === 1 ? 'Ends in 1 day' : `Ends in ${n} days`;
+  }
+  async function paintDeals() {
+    const root = document.getElementById('deals');
+    if (!root) return;
+    let deals = [];
+    try {
+      const res = await fetch('data/deals.json', { cache: 'no-cache' });
+      if (res.ok) deals = await res.json();
+    } catch (e) { deals = []; }
+    if (!Array.isArray(deals)) deals = [];
+    const live = deals.filter(d => d && d.title && dealUrl(d) && !dealExpired(d.expires));
+    const head = `<div class="sec-head"><h3>Free Spins &amp; Deals</h3></div>`;
+    if (!live.length) {
+      root.innerHTML = `<section class="deals" aria-label="Free spins and deals">${head}<p class="deals-empty">Fresh deals drop daily — check back</p></section>`;
+      return;
+    }
+    root.innerHTML = `<section class="deals" aria-label="Free spins and deals">${head}${live.map(d => {
+      const tags = [];
+      if (d.added && daysSince(d.added) >= 0 && daysSince(d.added) < 3) tags.push('<span class="deal-tag new">New</span>');
+      const end = endsIn(d.expires);
+      if (end) tags.push(`<span class="deal-tag">${end}</span>`);
+      const href = dealUrl(d);
+      return `<article class="deal">
+        ${tags.length ? `<div class="deal-tags">${tags.join('')}</div>` : ''}
+        <h3>${esc(d.title)}</h3>
+        <p class="deal-who">${esc(d.casino || '')}</p>
+        ${d.details ? `<p>${esc(d.details)}</p>` : ''}
+        <a class="go" href="${esc(href)}" target="_blank" rel="noopener sponsored">Claim ↗</a>
+      </article>`;
+    }).join('')}</section>`;
+    dressRoot(root);
+  }
+  function nextCasino(skipId) {
+    const done = new Set(tracker().done);
+    const open = casinos.filter(c => !done.has(c.id));
+    const rest = open.filter(c => c.id !== skipId);
+    const pool = rest.length ? rest : open;
+    if (!pool.length) return null;
+    return pool.find(c => c.aff) || pool[0];
+  }
+  function placeBanner(el) {
+    document.body.style.paddingTop = (68 + el.offsetHeight) + 'px';
+  }
+  function maybeBanner() {
+    const out = store.get('cc_out', null);
+    const el = document.getElementById('wb');
+    if (!el || !out || !out.at) return;
+    if ((store.get('cc_out_dismiss', 0) || 0) >= out.at) return;
+    const next = nextCasino(out.id);
+    const msg = el.querySelector('.wb-msg');
+    const who = el.querySelector('.wb-who');
+    const go = el.querySelector('.wb-go');
+    if (!next) {
+      msg.textContent = 'Back already? You cleared today’s board. It resets at midnight.';
+      who.textContent = '';
+      go.hidden = true;
+    } else {
+      msg.textContent = 'Back already? Grab your next free coins here.';
+      who.textContent = `${next.n} · ${bonus(next)} free`;
+      go.hidden = false;
+      go.href = next.url;
+      go.target = '_blank';
+      go.rel = rel(next);
+      go.textContent = `Claim at ${next.n} ↗`;
+    }
+    el.hidden = false;
+    placeBanner(el);
+  }
+  function initReturn() {
+    if (document.getElementById('wb')) return;
+    document.body.insertAdjacentHTML('beforeend', `<div class="wb" id="wb" hidden>
+      <div class="wb-copy"><p class="wb-msg">Back already? Grab your next free coins here.</p><p class="wb-who"></p></div>
+      <a class="wb-go" target="_blank" rel="noopener sponsored">Claim ↗</a>
+      <button type="button" class="wb-x" aria-label="Dismiss">✕</button>
+    </div>`);
+    const el = document.getElementById('wb');
+    el.querySelector('.wb-x').addEventListener('click', () => {
+      const out = store.get('cc_out', null);
+      if (out) store.set('cc_out_dismiss', out.at);
+      el.hidden = true;
+      document.body.style.paddingTop = '';
+    });
+    let away = false;
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) away = true;
+      else if (away) { away = false; paintClaims(); maybeBanner(); }
+    });
+    window.addEventListener('blur', () => { away = true; });
+    window.addEventListener('focus', () => { if (away) { away = false; maybeBanner(); } });
+    const out = store.get('cc_out', null);
+    if (out && out.at < performance.timeOrigin) maybeBanner();
+    setInterval(() => {
+      const before = (store.get('cc_tracker', {}) || {}).day;
+      const st = tracker();
+      if (st.day !== before) paintClaims();
+    }, 30000);
+  }
+
   /* ---------- boot ---------- */
   function boot() {
     chrome();
+    dressRoot(document);
+    paintHustle();
+    paintNewWeek();
+    paintDeals();
+    initReturn();
+    document.addEventListener('change', e => {
+      const box = e.target.closest && e.target.closest('input[data-claim]');
+      if (!box) return;
+      setClaimed(box.dataset.claim, box.checked);
+    });
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      dressAnchor(a);
+      const casino = casinoFromURL(a.href);
+      if (casino) rememberCasinoClick(casino);
+    }, true);
     fx = $('#fx'); fc = fx.getContext('2d'); sizeFx();
     let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(sizeFx, 150); });
     startRain(); tilt(); reveal(); countOnView();
@@ -494,7 +854,8 @@
 
   paintFigures();
   window.CC = {
-    rel, AFFILIATES, AFFILIATES_EXTRA, affFirst, bonus, SPEED, hue, mono, STAKE, casinos,
+    rel, relTokens, AFFILIATES, AFFILIATES_EXTRA, affFirst, bonus, SPEED, hue, mono, STAKE, casinos,
+    tracker, setClaimed, resetToday, isClaimed, paintClaims,
     get count() { return figures().count; },
     get total() { return figures().total; },
     figures, featured, topDrops, statNumber, sumSc, fmt, shortName, listAnd, CONTACT_EMAIL,
