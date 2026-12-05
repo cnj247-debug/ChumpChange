@@ -69,6 +69,7 @@
     "clubs": '', // Clubs
     "yaycasino": 'https://www.yaycasino.com/signup/5a77d5d8-6992-4fbb-900e-9f195de2de12', // Yay Casino
     "newluck": 'https://luck.newluck.net/signup?ref=GCSRM96A', // NewLuck
+    "farmspins": 'https://farmspins.com/?referral_code=e1b45772a6257783', // FarmSpins
   };
   /* Extra referral links for a casino that has a second invite code (shown in "Chump's invite links" on the Casinos page). */
   const AFFILIATES_EXTRA = [
@@ -147,6 +148,7 @@
     {"id": "clubs", "n": "Clubs", "sc": 0, "w": "10 Spins", "t": "B", "daily": "Med", "speed": "Normal", "slow": 16, "promo": "Med", "cash": "$100", "gift": "$50", "crypto": "-", "vip": "No", "vipGC": false, "parent": "KHK Games, Inc", "loc": "USA - Pennsylvania", "isNew": false, "url": "https://clubs.poker"},
     {"id": "yaycasino", "n": "Yay Casino", "sc": 0, "w": "Up to 12 SC + 120K GC", "t": "B", "daily": "Med", "speed": "Normal", "slow": null, "promo": "Med", "cash": "-", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "", "loc": "", "isNew": true, "url": "https://www.yaycasino.com", "note": "Welcome pack plus a daily login bonus. 50 SC minimum to redeem."},
     {"id": "newluck", "n": "NewLuck", "sc": 0, "w": "3 SC + 150K GC", "t": "B", "daily": "Low", "speed": "Normal", "slow": null, "promo": "Med", "cash": "$100", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "Eventures Limited", "loc": "British Virgin Islands", "isNew": true, "url": "https://luck.newluck.net", "note": "New site. Free SC unlock through email, ID check and tasks."},
+    {"id": "farmspins", "n": "FarmSpins", "sc": 0, "w": "250 BS + 25 SC for $9.99", "t": "B", "daily": "Med", "speed": "Normal", "slow": null, "promo": "Med", "cash": "$100", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "Genex Interactive LLC", "loc": "USA - Wyoming", "isNew": true, "url": "https://farmspins.com", "note": "Welcome pack is a $9.99 purchase. Daily bonus up to 2 SC. $100 minimum to redeem."},
   ];
   casinos.forEach(c => { const a = (AFFILIATES[c.id] || '').trim(); if (a) c.url = a; c.aff = !!a; });
   /* Referral casinos lead every generated list. `listed` keeps the old order inside each group, even when a page sorts again. */
