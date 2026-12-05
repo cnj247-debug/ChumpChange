@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "source": "sweepsgrail.com",
  "casinos": {
   "stake": {
@@ -316,6 +316,16 @@
    "daily": "Med",
    "w": "10 Spins",
    "sc": 0
+  },
+  "yaycasino": {
+   "daily": "Med",
+   "w": "2 SC",
+   "sc": 2.0
+  },
+  "farmspins": {
+   "daily": "Low",
+   "w": "1 SC",
+   "sc": 1.0
   }
  },
  "changes": []
