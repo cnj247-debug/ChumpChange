@@ -84,7 +84,7 @@
     {"id": "stake", "n": "Stake.us", "sc": 25.0, "w": "25 SC", "t": "S", "daily": "High", "speed": "Instant", "slow": 1, "promo": "Low", "cash": "$50", "gift": "-", "crypto": "$50", "vip": "Yes", "vipGC": true, "parent": "Sweepsteaks Limited", "loc": "Cyprus", "isNew": false, "url": STAKE, "note": "Highest signup freeplay on the list."},
     {"id": "crowncoins", "n": "Crown Coins", "sc": 2.0, "w": "2 SC", "t": "S", "daily": "High", "speed": "Normal", "slow": 9, "promo": "High", "cash": "$50", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": true, "parent": "Sunflower LTD", "loc": "USA - Delaware", "isNew": false, "url": "https://crowncoinscasino.com"},
     {"id": "zula", "note": "Instant free credit on phone & email verify.", "n": "Zula Casino", "sc": 10.0, "w": "10 SC", "t": "A", "daily": "High", "speed": "Normal", "slow": 14, "promo": "Med", "cash": "$50", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": true, "parent": "Priority Play, SCPS LLC", "loc": "USA - Delaware", "isNew": false, "url": "https://www.zulacasino.com"},
-    {"id": "acebet", "n": "AceBet", "note": "10 free SC on sign-up, plus a 200% first-purchase bonus.", "sc": 10.0, "w": "10 SC", "t": "A", "daily": "Med", "speed": "Fast", "slow": 5, "promo": "Med", "cash": "$50", "gift": "-", "crypto": "$50", "vip": "Yes", "vipGC": true, "parent": "Trey Mark Services Ltd", "loc": "Cyprus", "isNew": true, "url": "https://acebet.cc"},
+    {"id": "acebet", "n": "AceBet", "note": "Free SC on sign-up. Any purchase offer is optional, and you don't need it to play.", "sc": 10.0, "w": "10 SC", "t": "A", "daily": "Med", "speed": "Fast", "slow": 5, "promo": "Med", "cash": "$50", "gift": "-", "crypto": "$50", "vip": "Yes", "vipGC": true, "parent": "Trey Mark Services Ltd", "loc": "Cyprus", "isNew": true, "url": "https://acebet.cc"},
     {"id": "sportzino", "n": "Sportzino", "sc": 7.0, "w": "7 SC", "t": "A", "daily": "High", "speed": "Normal", "slow": 12, "promo": "Med", "cash": "$50", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": true, "parent": "Priority Play, SSPS LLC", "loc": "USA - Delaware", "isNew": false, "url": "https://sportzino.com", "note": "Sports picks & slots social sweepstakes."},
     {"id": "luckylandcasino", "n": "LuckyLand Casino", "sc": 5.0, "w": "5 SC", "t": "A", "daily": "Med", "speed": "Normal", "slow": 10, "promo": "Med", "cash": "$50", "gift": "$10", "crypto": "-", "vip": "Yes", "vipGC": true, "parent": "VGW, VGW LuckyLand, Inc", "loc": "Malta", "isNew": false, "url": "https://www.luckylandcasino.com"},
     {"id": "legendz", "n": "Legendz", "sc": 3.0, "w": "3 SC", "t": "A", "daily": "High", "speed": "Fast", "slow": 7, "promo": "Med", "cash": "$100", "gift": "$10", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "Platinum Panther LTD/LLC", "loc": "Malta", "isNew": false, "url": "https://www.legendz.com"},
@@ -155,16 +155,48 @@
   casinos.sort(affFirst());
   const rel = c => (c.aff ? 'sponsored noopener' : 'noopener');
   const SPEED = { Instant: 0, Fast: 1, Normal: 2, Slow: 3 };
+  const fmt = n => {
+    const x = Math.round((Number(n) || 0) * 10) / 10;
+    return Number.isInteger(x) ? String(x) : x.toFixed(1);
+  };
+  const sumSc = list => Math.round(list.reduce((s, c) => s + (Number(c.sc) || 0), 0) * 10) / 10;
   const bonus = c => (c.sc ? `${fmt(c.sc)} SC` : c.w);
-  const maxSC = Math.max(...casinos.map(c => c.sc));
-  const count = casinos.length;
-  const total = Math.round(casinos.reduce((s, c) => s + c.sc, 0) * 10) / 10;
-  const fmt = n => (Number.isInteger(n) ? String(n) : n.toFixed(1));
+  const shortName = n => n.replace(/ Casino$/, '');
+  /* Home "top 3" and the casinos podium: the directory order (referral links first). */
+  const featured = n => casinos.slice(0, n);
+  /* Broke Mode "top free SC drops": same ordering the cards use, referral links first, then biggest signup SC. */
+  const topDrops = (n = 4) => [...casinos].sort(affFirst((a, b) => b.sc - a.sc)).slice(0, n);
+  function figures() {
+    const drops = topDrops(4);
+    return {
+      count: casinos.length,
+      total: sumSc(casinos),
+      top4: sumSc(drops),
+      top4List: drops,
+      max: casinos.reduce((m, c) => Math.max(m, Number(c.sc) || 0), 0),
+      tierSA: casinos.filter(c => c.t === 'S' || c.t === 'A').length,
+      fast: casinos.filter(c => c.speed === 'Instant' || c.speed === 'Fast').length,
+    };
+  }
+  function statNumber(key) {
+    const f = figures();
+    if (key === 'total') return f.total;
+    if (key === 'n') return f.count;
+    if (key === 'top4') return f.top4;
+    if (key === 'max') return f.max;
+    if (key === 'tierSA') return f.tierSA;
+    if (key === 'fast') return f.fast;
+    const n = parseFloat(key);
+    return Number.isFinite(n) ? n : 0;
+  }
 
   /* States where sweepstakes casinos are banned or restricted (verify regularly). */
   const RESTRICTED = ['CA', 'NY', 'CT', 'MT', 'NJ', 'NV', 'WA', 'ID', 'MI'];
   const WATCH = ['LA', 'WV', 'TN', 'MD', 'AZ', 'MN', 'KY', 'MS', 'DE', 'RI', 'VT', 'PA'];
   const STATES = 'AL,AK,AZ,AR,CA,CO,CT,DE,DC,FL,GA,HI,ID,IL,IN,IA,KS,KY,LA,ME,MD,MA,MI,MN,MS,MO,MT,NE,NV,NH,NJ,NM,NY,NC,ND,OH,OK,OR,PA,RI,SC,SD,TN,TX,UT,VT,VA,WA,WV,WI,WY'.split(',');
+  /* Same inbox the signup form already emails. */
+  const CONTACT_EMAIL = 'chumpchangecasino@gmail.com';
+  const listAnd = arr => arr.length < 2 ? (arr[0] || '') : `${arr.slice(0, -1).join(', ')} and ${arr[arr.length - 1]}`;
 
   /* ---------- storage ---------- */
   const mem = {};
@@ -189,7 +221,7 @@
       <div class="speed sp-${c.speed.toLowerCase()}">⚡ ${c.speed} redeem</div>
       <div class="reward"><span class="amt${c.sc ? '' : ' alt'}">${bonus(c)}</span><span class="lbl">free on signup</span></div>
       <p class="note">${note}</p>
-      <div class="bar" aria-hidden="true"><i style="--w:${Math.max(8, (c.sc / maxSC) * 100)}%"></i></div>
+      <div class="bar" aria-hidden="true"><i style="--w:${Math.max(8, (c.sc / (figures().max || 1)) * 100)}%"></i></div>
       <details class="intel"><summary>Full intel</summary>
         <dl>
           <div><dt>Welcome bonus</dt><dd>${c.w}</dd></div>
@@ -205,35 +237,46 @@
         </dl>
       </details>
       ${c.aff ? '<span class="aff-tag">🤝 Chump invite link</span>' : ''}
-      <a class="go ${stake ? 'orange' : ''}" href="${c.url}" target="_blank" rel="${rel(c)}">${stake ? 'Claim 25 SC ↗' : 'Launch Casino ↗'}</a>
+      <a class="go ${stake ? 'orange' : ''}" href="${c.url}" target="_blank" rel="${rel(c)}">${stake ? `Claim ${bonus(c)} ↗` : 'Launch Casino ↗'}</a>
     </article>`;
   }
 
-  /* ---------- reveal on scroll ---------- */
-  const io = 'IntersectionObserver' in window && !reduce
-    ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 })
-    : null;
-  function reveal() { $$('.card:not(.in), .rv:not(.in)').forEach(el => (io ? io.observe(el) : el.classList.add('in'))); }
+  /* ---------- reveal ---------- */
+  /* Content stays visible without waiting on scroll. `.in` only kicks off the extra flourishes. */
+  function reveal() {
+    $$('.card:not(.in), .rv:not(.in)').forEach(el => el.classList.add('in'));
+    $$('.flip:not(.on)').forEach(el => el.classList.add('on'));
+  }
 
-  /* ---------- count up ---------- */
-  function countUp(el, to = total, dur = 1400) {
+  /* ---------- stats ---------- */
+  /* Show the real number immediately. A pop plays on top; the digits never sit at 0 or count through a fake value. */
+  function countUp(el, to) {
     if (!el) return;
-    const dec = Number.isInteger(to) ? 0 : 1;
-    if (reduce) { el.textContent = fmt(to); return; }
-    const t0 = performance.now();
-    const step = now => {
-      const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 4);
-      el.textContent = (to * e).toFixed(dec);
-      if (p < 1) requestAnimationFrame(step); else el.textContent = fmt(to);
-    };
-    requestAnimationFrame(step);
+    el.textContent = fmt(to == null ? figures().total : to);
+    if (!reduce) el.classList.add('num-pop');
   }
   function countOnView() {
-    const els = $$('[data-count]');
-    const go = el => countUp(el, parseFloat(el.dataset.count === 'total' ? total : el.dataset.count === 'n' ? count : el.dataset.count === 'top4' ? Math.floor(casinos.slice(0, 4).reduce((a, c) => a + c.sc, 0)) : el.dataset.count));
-    if (!('IntersectionObserver' in window)) return els.forEach(go);
-    const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { go(e.target); o.unobserve(e.target); } }), { threshold: 0.5 });
-    els.forEach(el => o.observe(el));
+    $$('[data-count]').forEach(el => countUp(el, statNumber(el.dataset.count)));
+  }
+  function paintFigures() {
+    const f = figures();
+    $$('[data-n]').forEach(el => { el.textContent = f.count; });
+    $$('[data-total]').forEach(el => { el.textContent = fmt(f.total); });
+    $$('[data-count]').forEach(el => { el.textContent = fmt(statNumber(el.dataset.count)); });
+    $$('[data-restricted]').forEach(el => { el.textContent = listAnd(RESTRICTED); });
+    $$('[data-watch]').forEach(el => { el.textContent = listAnd(WATCH); });
+    $$('[data-email]').forEach(el => {
+      el.textContent = CONTACT_EMAIL;
+      if (el.tagName === 'A') el.href = `mailto:${CONTACT_EMAIL}`;
+    });
+    const top3 = featured(3);
+    const b1 = $('#badge1'), b2 = $('#badge2'), b3 = $('#badge3');
+    if (b1 && top3[0]) b1.innerHTML = `+${fmt(top3[0].sc)} SC<small>${shortName(top3[0].n)}</small>`;
+    if (b2 && top3.length > 1) {
+      const rest = top3.slice(1).reduce((best, c) => (c.sc > best.sc ? c : best));
+      b2.innerHTML = `+${fmt(rest.sc)} SC<small>${shortName(rest.n)}</small>`;
+    }
+    if (b3 && top3[0]) b3.textContent = `🔥 Tier ${top3[0].t}`;
   }
 
   /* ---------- shared chrome ---------- */
@@ -254,14 +297,14 @@
     $('#ticker').innerHTML = tick + tick;
 
     const tabs = [['home', 'index.html', '🏠', 'Home'], ['casinos', 'casinos.html', '🎰', 'Casinos'], ['learn', 'learn.html', '🎓', 'Rookie'], ['profile', 'profile.html', '👤', 'Profile'], ['broke', 'broke.html', '💥', 'Broke']];
-    const idx = Math.max(0, tabs.findIndex(t => t[0] === page));
+    const idx = tabs.findIndex(t => t[0] === page);
     document.body.insertAdjacentHTML('beforeend', `
       <footer class="fine-print">
         <div class="wrap">
           <div class="fp-top">
             <div class="fp-brand"><span class="w1">CHUMP</span><span class="w2">CHANGE</span><p>Turn chump change into dollar bills.</p></div>
             <nav class="fp-links" aria-label="Footer">
-              <a href="index.html">Home</a><a href="casinos.html">All casinos</a><a href="learn.html">Rookie School</a><a href="profile.html">Profile</a>${page === 'home' ? '' : '<a href="broke.html">Broke Mode</a>'}<a href="index.html#join">Create account</a>
+              <a href="index.html">Home</a><a href="casinos.html">All casinos</a><a href="learn.html">Rookie School</a><a href="profile.html">Profile</a>${page === 'home' ? '' : '<a href="broke.html">Broke Mode</a>'}<a href="index.html#join">Create account</a><a href="privacy.html">Privacy</a>
             </nav>
             <div class="fp-badges"><span>18+ / 21+</span><span>No purchase necessary</span><span>Play responsibly</span></div>
           </div>
@@ -269,15 +312,15 @@
             <section><h4>About Chump Change</h4><p>Chump Change is an independent directory of free social sweepstakes casino offers. We are not a casino, we do not offer gambling, and we never handle your money or coins. Play for fun with free virtual coins.</p></section>
             <section><h4>No purchase necessary</h4><p>Every casino listed offers free Sweeps Coins with no purchase necessary, including free alternative methods of entry such as mail-in requests. A purchase will not increase your chances of winning. Void where prohibited.</p></section>
             <section><h4>Affiliate disclosure</h4><p>Many of the casino links on this site are affiliate/referral links (they're marked as sponsored, and cards with one say &ldquo;Chump invite link&rdquo;). If you sign up through them, we may earn a commission or referral reward from the casino at no cost to you. This never changes the bonus you get. Rankings reflect our own opinion.</p></section>
-            <section><h4>Eligibility &amp; locations</h4><p>You must be 18+ (21+ where required) and located in an eligible state. Sweepstakes casinos are banned or restricted in several states, including CA, NY, NJ, MI, WA, NV, ID, CT and MT, and rules change often. Always check each casino's terms and sweepstakes rules before registering.</p></section>
+            <section><h4>Eligibility &amp; locations</h4><p>You must be 18+ (21+ where required) and located in an eligible state. Sweepstakes casinos are banned or restricted in several states, including ${listAnd(RESTRICTED)}, and rules change often. Always check each casino's terms and sweepstakes rules before registering.</p></section>
             <section><h4>Offers &amp; accuracy</h4><p>Bonus amounts, ratings and tiers are for information only and can change at any time without notice. The casino's own terms always apply. Sweeps Coin redemptions require identity verification and minimums set by each casino. Gold Coins have no cash value.</p></section>
             <section><h4>Play responsibly</h4><p>Sweepstakes games are entertainment, not a way to make money. Set limits, never spend money you need, and never chase losses. If gambling stops being fun, call or text <b>1-800-GAMBLER</b> or visit ncpgambling.org for free, confidential help.</p></section>
           </div>
           <p class="fp-legal">© <span id="yr"></span> Chump Change · chumpchange.win · All casino names and trademarks belong to their respective owners and are used for identification only. Chump Change is not affiliated with or endorsed by any casino listed unless stated.</p>
         </div>
       </footer>
-      <nav class="tabs" aria-label="Main">
-        <span class="tab-ind" style="transform:translateX(${idx * 100}%)" aria-hidden="true"></span>
+      <nav class="tabs" style="--n:${tabs.length}" aria-label="Main">
+        ${idx >= 0 ? `<span class="tab-ind" style="transform:translateX(${idx * 100}%)" aria-hidden="true"></span>` : ''}
         ${tabs.map(([k, href, ico, label]) => `<a href="${href}" class="${k === page ? 'active' : ''}" ${k === page ? 'aria-current="page"' : ''}><span class="ti">${ico}</span><span>${label}</span></a>`).join('')}
       </nav>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -447,7 +490,13 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded', () => { $$('[data-n]').forEach(el => (el.textContent = count)); $$('[data-total]').forEach(el => (el.textContent = Math.floor(total))); });
-  window.CC = { rel, AFFILIATES, AFFILIATES_EXTRA, affFirst, count, bonus, SPEED, hue, mono, STAKE, casinos, total, fmt, card, reveal, countUp, toast, burst, party, slot, store, user, RESTRICTED, WATCH, STATES, reduce, $, $$ };
+  paintFigures();
+  window.CC = {
+    rel, AFFILIATES, AFFILIATES_EXTRA, affFirst, bonus, SPEED, hue, mono, STAKE, casinos,
+    get count() { return figures().count; },
+    get total() { return figures().total; },
+    figures, featured, topDrops, statNumber, sumSc, fmt, shortName, listAnd, CONTACT_EMAIL,
+    card, reveal, countUp, paintFigures, toast, burst, party, slot, store, user, RESTRICTED, WATCH, STATES, reduce, $, $$,
+  };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

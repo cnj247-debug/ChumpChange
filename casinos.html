@@ -4,8 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>All Casinos · Chump Change</title>
-<meta name="description" content="Every sweepstakes casino with free Sweeps Coins on signup, ranked by freeplay and rating.">
+<meta name="description" content="Every sweepstakes casino with free Sweeps Coins on signup, ranked by freeplay and rating. No purchase necessary. Prizes aren't guaranteed.">
 <meta name="theme-color" content="#14063f">
+<meta property="og:title" content="All Casinos · Chump Change">
+<meta property="og:description" content="Every sweepstakes casino with free Sweeps Coins on signup, ranked by freeplay and rating.">
+<meta property="og:image" content="https://chumpchange.win/assets/mascot1.jpg">
+<meta property="og:url" content="https://chumpchange.win/casinos.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="All Casinos · Chump Change">
+<meta name="twitter:description" content="Every sweepstakes casino with free Sweeps Coins on signup, ranked by freeplay and rating.">
+<meta name="twitter:image" content="https://chumpchange.win/assets/mascot1.jpg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -23,7 +35,7 @@
     <div class="sign rv">
       <span class="sign-top">WELCOME TO</span>
       <h1 class="logo" aria-label="The Chump Strip"><span class="w1" data-letters="0">THE</span><span class="w2" data-letters="3">STRIP</span></h1>
-      <span class="sign-sub"><span data-n>66</span> casinos · <b data-count="total">0</b> free SC · open 24/7</span>
+      <span class="sign-sub"><span data-n>…</span> casinos · <b data-count="total">…</b> free SC · open 24/7</span>
     </div>
   </header>
   </div>
@@ -39,9 +51,9 @@
       <div class="odometer" id="odo" aria-label="Free Sweeps Coins total"></div>
     </div>
     <div class="jp-mini">
-      <div><b data-count="25">0</b><small>Biggest bonus (SC)</small></div>
-      <div><b id="avgR">0</b><small>Instant/fast cashout</small></div>
-      <div><b data-count="12">0</b><small>Tier S &amp; A spots</small></div>
+      <div><b data-count="max">…</b><small>Biggest bonus (SC)</small></div>
+      <div><b data-count="fast">…</b><small>Instant/fast cashout</small></div>
+      <div><b data-count="tierSA">…</b><small>Tier S &amp; A spots</small></div>
       <div><b>$0</b><small>To claim them all</small></div>
     </div>
   </section>
@@ -70,7 +82,7 @@
 
   <!-- CONTROLS + GRID -->
   <section class="block">
-    <div class="sec-head"><h3>Every casino on the strip</h3><span class="count-pill"><b id="shown">66</b> showing</span></div>
+    <div class="sec-head"><h3>Every casino on the strip</h3><span class="count-pill"><b id="shown">…</b> showing</span></div>
     <div class="controls">
       <label class="search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Search casinos…" aria-label="Search casinos"></label>
       <div class="chips" role="group" aria-label="Sort casinos">
@@ -109,7 +121,7 @@
 <script src="sound.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  const { $, $$, casinos, card, reveal, slot, fmt, hue, mono, STAKE, total, reduce } = CC;
+  const { $, $$, casinos, card, reveal, slot, hue, mono } = CC;
   const link = c => `href="${c.url}" target="_blank" rel="${c.aff ? 'sponsored noopener' : 'noopener'}"`;
 
   /* invite links (every casino with a referral link, plus any extra invite codes) */
@@ -123,19 +135,15 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#marq1').innerHTML = m1 + m1; $('#marq2').innerHTML = m2 + m2;
 
   /* odometer */
-  const digits = fmt(total).split('');
+  const totalText = CC.fmt(CC.total);
+  const digits = totalText.split('');
+  $('#odo').setAttribute('aria-label', `${totalText} free Sweeps Coins`);
   $('#odo').innerHTML = digits.map(d => d === '.' ? '<span class="odo-dot">.</span>' :
     `<span class="odo-d"><span class="odo-strip" data-v="${d}">${[...Array(20)].map((_, i) => `<span>${i % 10}</span>`).join('')}</span></span>`).join('') + '<span class="odo-unit">SC</span>';
-  const spinOdo = () => $$('.odo-strip').forEach((s, i) => {
-    const v = +s.dataset.v; s.style.transition = 'none'; s.style.transform = 'translateY(0)'; s.offsetHeight;
-    s.style.transition = `transform ${reduce ? 0 : 1600 + i * 350}ms cubic-bezier(.16,1,.3,1)`;
-    s.style.transform = `translateY(-${(10 + v) * 1}em)`;
-  });
-  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { spinOdo(); o.disconnect(); } })).observe($('#odo'));
-  $('#avgR').textContent = casinos.filter(c => c.speed === 'Instant' || c.speed === 'Fast').length;
+  $$('.odo-strip').forEach(s => { s.style.transform = `translateY(-${(10 + Number(s.dataset.v))}em)`; });
 
-  /* podium */
-  const top = casinos.slice(0, 3), order = [1, 0, 2];
+  /* podium: same three as the home page "start here" list */
+  const top = CC.featured(3), order = [1, 0, 2];
   $('#podium').innerHTML = order.map(i => { const c = top[i]; return `
     <a class="pod p${i + 1} rv" style="--d:${[150, 0, 300][i]}ms" ${link(c)}>
       ${i === 0 ? '<span class="crown">👑</span>' : ''}
