@@ -302,7 +302,7 @@
       <footer class="fine-print">
         <div class="wrap">
           <div class="fp-top">
-            <div class="fp-brand"><span class="w1">CHUMP</span><span class="w2">CHANGE</span><p>Free coins. Zero dollars. Entertainment only.</p></div>
+            <div class="fp-brand"><span class="w1">CHUMP</span><span class="w2">CHANGE</span><p>Turn chump change into dollar bills.</p></div>
             <nav class="fp-links" aria-label="Footer">
               <a href="index.html">Home</a><a href="casinos.html">All casinos</a><a href="learn.html">Rookie School</a><a href="profile.html">Profile</a>${page === 'home' ? '' : '<a href="broke.html">Broke Mode</a>'}<a href="index.html#join">Create account</a><a href="privacy.html">Privacy</a>
             </nav>
