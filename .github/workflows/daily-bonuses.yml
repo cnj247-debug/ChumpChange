@@ -6,6 +6,11 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+# One refresh at a time per branch. A second run waits, then checks out the
+# tip (including the first run's commit) instead of racing a push.
+concurrency:
+  group: daily-bonuses-${{ github.ref_name }}
+  cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -18,9 +23,16 @@ jobs:
           if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" != "$want" ]; then
             echo "Skipping: other daylight-saving slot"; echo go=no >> $GITHUB_OUTPUT
           else echo go=yes >> $GITHUB_OUTPUT; fi
-      - uses: actions/checkout@v4
+      # Check out the branch tip, not the SHA that triggered this run.
+      # A re-run of an old workflow (or a push that landed before checkout)
+      # would otherwise commit on a stale snapshot and the push to the branch
+      # would be rejected as a non-fast-forward. Run 46831553242 failed that way.
+      - uses: actions/checkout@v5
         if: steps.gate.outputs.go == 'yes'
-      - uses: actions/setup-python@v5
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
         if: steps.gate.outputs.go == 'yes'
         with:
           python-version: '3.12'
@@ -34,6 +46,38 @@ jobs:
           if git diff --quiet data/daily.json; then echo "No changes"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add data/daily.json
-          git commit -m "Daily bonus refresh $(date -u +%F)"
-          git push
+          branch="${GITHUB_REF_NAME}"
+          commit_daily() {
+            git add data/daily.json
+            git commit -m "Daily bonus refresh $(date -u +%F)"
+          }
+          commit_daily
+          # main can still move while the scrape runs. Rebase onto the latest
+          # tip and retry. A conflict means both sides rewrote daily.json, so
+          # rebuild it from the new tip instead of keeping the stale copy.
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "$branch"
+            if ! git rebase "origin/$branch"; then
+              echo "Rebase conflict on attempt ${attempt}; regenerating daily.json on latest ${branch}"
+              git rebase --abort || true
+              git reset --hard "origin/$branch"
+              python scripts/update_daily.py
+              if git diff --quiet data/daily.json; then
+                echo "No changes after rebase"
+                exit 0
+              fi
+              commit_daily
+              continue
+            fi
+            if git push origin "HEAD:${branch}"; then
+              echo "Pushed daily.json to ${branch}"
+              exit 0
+            fi
+            echo "Push rejected on attempt ${attempt}"
+            sleep $((attempt * 2))
+          done
+          echo "Failed to push daily.json to ${branch}"
+          git status
+          git log --oneline -5 || true
+          git rev-parse HEAD "origin/${branch}" || true
+          exit 1
