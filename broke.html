@@ -88,6 +88,8 @@
     </div>
   </section>
 
+  <div id="hustle"></div>
+
   <!-- TRACKER -->
   <section class="block" id="tracker">
     <div class="tracker rv">
@@ -136,7 +138,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (daily && daily.casinos) casinos.forEach(c => { const d = daily.casinos[c.id]; if (d && d.daily) c.daily = d.daily; });
   const rank = { High: 0, Med: 1, Low: 2 };
   const lvl = c => `<span class="dl dl-${(c.daily || '-').toLowerCase()}">${c.daily === '-' ? 'No' : c.daily} daily</span>`;
-  const rel = c => c.aff ? 'sponsored noopener' : 'noopener';
+  const rel = c => CC.rel(c);
   {
     const now = new Date(), key = now.getFullYear() * 1000 + Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5);
     let seed = key; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
@@ -185,47 +187,28 @@ document.addEventListener('DOMContentLoaded', async () => {
   m.addEventListener('input', () => { setM(); const r = $('#meterFace').getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 10); });
   setM();
 
-  /* tracker */
-  const today = new Date().toDateString();
-  let st = store.get('cc_tracker', { day: today, done: [], streak: 0, last: null });
-  if (st.day !== today) {
-    const y = new Date(Date.now() - 864e5).toDateString();
-    if (st.last !== y && st.last !== today) st.streak = 0;
-    st = { ...st, day: today, done: [] };
-    store.set('cc_tracker', st);
-  }
-  const C = 2 * Math.PI * 52, fg = $('#ringFg');
-  fg.style.strokeDasharray = C;
-  function paint() {
-    const n = st.done.length;
-    $('#doneCount').textContent = n;
-    fg.style.strokeDashoffset = C * (1 - n / casinos.length);
-    $('#streak').textContent = st.streak;
-  }
+  /* tracker — same claimed-today list as the cards (resets at local midnight) */
+  const st = CC.tracker();
   $('#trList').innerHTML = casinos.map((c, i) => `
     <li class="tr-row ${st.done.includes(c.id) ? 'done' : ''}" data-id="${c.id}" style="--d:${i * 30}ms">
       <button class="tr-check" aria-label="Mark ${c.n} claimed" aria-pressed="${st.done.includes(c.id)}"><span>✓</span></button>
       <div class="tr-name">${c.n}<small>${CC.bonus(c)} signup · ${lvl(c)}</small></div>
-      <a class="tr-go" href="${c.url}" target="_blank" rel="${c.aff ? 'sponsored noopener' : 'noopener'}">Claim ↗</a>
+      <a class="tr-go" href="${c.url}" target="_blank" rel="${CC.rel(c)}">Claim ↗</a>
     </li>`).join('');
   $$('.tr-check').forEach(b => b.addEventListener('click', e => {
     const row = b.closest('.tr-row'), id = row.dataset.id;
-    const on = !st.done.includes(id);
-    st.done = on ? [...st.done, id] : st.done.filter(x => x !== id);
-    if (on && st.last !== today) { st.streak = (st.streak || 0) + 1; st.last = today; }
-    row.classList.toggle('done', on); b.setAttribute('aria-pressed', on);
-    store.set('cc_tracker', st); paint();
+    const on = !CC.tracker().done.includes(id);
+    CC.setClaimed(id, on);
     if (on) {
       burst(e.clientX, e.clientY, 16);
-      if (st.done.length === casinos.length) { party(); toast('Full run done. Certified stacker 🐵'); }
+      if (CC.tracker().done.length === casinos.length) { party(); toast('Full run done. Certified stacker 🐵'); }
     }
   }));
   $('#resetBtn').addEventListener('click', () => {
-    st.done = []; store.set('cc_tracker', st);
-    $$('.tr-row').forEach(r => r.classList.remove('done')); $$('.tr-check').forEach(b => b.setAttribute('aria-pressed', 'false'));
-    paint(); toast('Tracker reset for today');
+    CC.resetToday();
+    toast('Tracker reset for today');
   });
-  paint();
+  CC.paintClaims();
 });
 </script>
 </body>

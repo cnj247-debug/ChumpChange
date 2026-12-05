@@ -44,6 +44,9 @@
   <div class="marq" aria-hidden="true"><div class="marq-track" id="marq1"></div></div>
   <div class="marq rev" aria-hidden="true"><div class="marq-track" id="marq2"></div></div>
 
+  <div id="hustle"></div>
+  <div id="newweek"></div>
+
   <!-- JACKPOT BOARD -->
   <section class="jp rv">
     <div class="jp-main">
@@ -122,12 +125,12 @@
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   const { $, $$, casinos, card, reveal, slot, hue, mono } = CC;
-  const link = c => `href="${c.url}" target="_blank" rel="${c.aff ? 'sponsored noopener' : 'noopener'}"`;
+  const link = c => `href="${c.url}" target="_blank" rel="${CC.rel(c)}"`;
 
   /* invite links (every casino with a referral link, plus any extra invite codes) */
   const inv = casinos.filter(c => c.aff).map(c => ({ n: c.n, url: c.url, aff: true }))
     .concat(CC.AFFILIATES_EXTRA.map(x => ({ n: x.label, url: x.url, aff: true })));
-  $('#invites-list').innerHTML = inv.map(x => `<a class="invite" href="${x.url}" target="_blank" rel="sponsored noopener"><b>${x.n}</b><span>Join ↗</span></a>`).join('');
+  $('#invites-list').innerHTML = inv.map(x => `<a class="invite" href="${x.url}" target="_blank" rel="noopener sponsored"><b>${x.n}</b><span>Join ↗</span></a>`).join('');
 
   /* marquees */
   const m1 = casinos.map(c => `<span class="mq" style="--h:${hue(c)}">${c.n}</span><span class="mq-star">★</span>`).join('');
