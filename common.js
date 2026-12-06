@@ -151,16 +151,11 @@
     {"id": "newluck", "n": "NewLuck", "sc": 0, "w": "3 SC + 150K GC", "t": "B", "daily": "Low", "speed": "Normal", "slow": null, "promo": "Med", "cash": "$100", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "Eventures Limited", "loc": "British Virgin Islands", "isNew": true, "url": "https://luck.newluck.net", "note": "New site. Free SC unlock through email, ID check and tasks."},
     {"id": "farmspins", "n": "FarmSpins", "sc": 0, "w": "250 BS + 25 SC for $9.99", "t": "B", "daily": "Med", "speed": "Normal", "slow": null, "promo": "Med", "cash": "$100", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "Genex Interactive LLC", "loc": "USA - Wyoming", "isNew": true, "url": "https://farmspins.com", "note": "Welcome pack is a $9.99 purchase. Daily bonus up to 2 SC. $100 minimum to redeem."},
   ];
-  /* dateAdded from git history of common.js (first day the id appears).
-     2026-11-29 is the original directory, including Zula (f1da512).
-     Put a new casino's date in ADDED_LATER or it will not show under New this week. */
-  const ADDED_LATER = {
-    acebet: '2026-12-02', // 1d3df50, first seen 2026-12-02
-    yaycasino: '2026-12-04',
-    newluck: '2026-12-04',
-    farmspins: '2026-12-05',
-  };
+  /* Fallback if data/casinos-meta.json has not loaded. The daily job writes that
+     file from the first day each id appears in git, so new casinos do not need a hand-kept date. */
   const ORIGINAL_ADDED = '2026-11-29';
+  let linkHealth = null;
+  let siteInfo = null;
   /* Numbers below were copied from that casino's own public page on 2026-12-05.
      source is kept for editors and is not printed on the card. No other casino
      had a minimum or speed I could confirm, so those cards omit this line. */
@@ -185,10 +180,13 @@
     },
   };
   casinos.forEach(c => {
+    c.officialUrl = c.url;
     const a = (AFFILIATES[c.id] || '').trim();
     if (a) c.url = a;
     c.aff = !!a;
-    c.dateAdded = ADDED_LATER[c.id] || ORIGINAL_ADDED;
+    c.affDown = false;
+    c.linkDown = false;
+    c.dateAdded = ORIGINAL_ADDED;
     if (VERIFIED_REDEEM[c.id]) c.redeem = VERIFIED_REDEEM[c.id];
   });
   /* Referral casinos lead every generated list. `listed` keeps the old order inside each group, even when a page sorts again. */
@@ -204,6 +202,25 @@
     return ['noopener', 'sponsored', ...rest].join(' ');
   };
   const rel = (c, extra) => relTokens(extra || (c && c.rel));
+  function urlDead(url) {
+    const links = linkHealth && linkHealth.links;
+    if (!links || !url) return false;
+    const row = links[url];
+    return !!(row && row.status === 'dead');
+  }
+  function tagLink(href, opts = {}) {
+    const className = opts.className || '';
+    const dead = !!(opts.dead || urlDead(href));
+    const style = opts.style ? ` style="${esc(opts.style)}"` : '';
+    if (dead) return { open: `<span class="${className} is-down"${style} aria-disabled="true">`, close: '</span>' };
+    return { open: `<a class="${className}" href="${esc(href)}" target="_blank" rel="${relTokens(opts.rel || 'noopener sponsored')}"${style}>`, close: '</a>' };
+  }
+  function launchHTML(c) {
+    if (c.linkDown) return '<span class="go is-down" aria-disabled="true">Link down</span>';
+    const stake = c.url === STAKE;
+    const label = stake ? `Claim ${bonus(c)} ↗` : 'Launch Casino ↗';
+    return `<a class="go ${stake ? 'orange' : ''}" href="${esc(c.url)}" target="_blank" rel="${rel(c)}">${label}</a>`;
+  }
   const SPEED = { Instant: 0, Fast: 1, Normal: 2, Slow: 3 };
   const fmt = n => {
     const x = Math.round((Number(n) || 0) * 10) / 10;
@@ -310,10 +327,9 @@
   const hue = c => (casinos.indexOf(c) * 47 + 280) % 360;
   const mono = n => { const w = n.replace(/\.us|Casino|Slots/g, '').trim().split(/\s+/); return w.length > 1 ? (w[0][0] + w[1][0]).toUpperCase() : w[0][0].toUpperCase() + w[0][1].toLowerCase(); };
   function card(c, i, opts = {}) {
-    const stake = c.url === STAKE;
     const note = opts.note && c.note ? c.note : `${c.daily === 'None' ? 'No' : c.daily} daily freebie · Official site`;
     const v = x => (x && x !== '-' ? x : '—');
-    return `<article class="card ${c.t === 'S' ? 'tier-s' : ''}" style="--d:${Math.min(i, 8) * 60}ms">
+    return `<article class="card${c.t === 'S' ? ' tier-s' : ''}${c.linkDown ? ' link-down' : ''}" style="--d:${Math.min(i, 8) * 60}ms">
       ${opts.rank ? `<span class="rank">${i + 1}</span>` : ''}
       ${c.aff ? '<span class="sticker hot">HOT</span>' : ''}
       ${c.isNew ? `<span class="sticker new${c.aff ? ' s2' : ''}">NEW</span>` : (!c.aff && opts.sticker && c.daily === 'High' ? '<span class="sticker daily">DAILY $</span>' : '')}
@@ -337,9 +353,10 @@
         </dl>
       </details>
       ${c.aff ? '<span class="aff-tag">🤝 Chump invite link</span>' : ''}
+      ${c.affDown && !c.linkDown ? '<span class="aff-tag down">Invite link down · official site</span>' : ''}
       ${redeemLine(c)}
       <label class="claim"><input type="checkbox" data-claim="${c.id}" ${isClaimed(c.id) ? 'checked' : ''}><span>Claimed today</span></label>
-      <a class="go ${stake ? 'orange' : ''}" href="${c.url}" target="_blank" rel="${rel(c)}">${stake ? `Claim ${bonus(c)} ↗` : 'Launch Casino ↗'}</a>
+      ${launchHTML(c)}
     </article>`;
   }
 
@@ -418,6 +435,7 @@
             <section><h4>Offers &amp; accuracy</h4><p>Bonus amounts, ratings and tiers are for information only and can change at any time without notice. The casino's own terms always apply. Sweeps Coin redemptions require identity verification and minimums set by each casino. Gold Coins have no cash value.</p></section>
             <section><h4>Play responsibly</h4><p>Sweepstakes games are entertainment, not a way to make money. Set limits, never spend money you need, and never chase losses. If gambling stops being fun, call or text <b>1-800-GAMBLER</b> or visit ncpgambling.org for free, confidential help.</p></section>
           </div>
+          <p class="fp-updated" id="fpUpdated"></p>
           <p class="fp-legal">© <span id="yr"></span> Chump Change · chumpchange.win · All casino names and trademarks belong to their respective owners and are used for identification only. Chump Change is not affiliated with or endorsed by any casino listed unless stated.</p>
         </div>
       </footer>
@@ -548,10 +566,11 @@
     });
     const btn = root.querySelector('.spin-btn'), lever = root.querySelector('.lever'), res = root.querySelector('.slot-result');
     let spinning = false;
-    /* Existing slot. Lands on a random Chump referral casino (a filled-in AFFILIATES url). */
+    /* Lands on a random live Chump referral. Dead links are skipped. */
     const pick = () => {
-      const pool = casinos.filter(c => c.aff);
-      const list = pool.length ? pool : casinos;
+      const liveAff = casinos.filter(c => c.aff && !c.linkDown);
+      const live = casinos.filter(c => !c.linkDown);
+      const list = liveAff.length ? liveAff : (live.length ? live : casinos);
       return list[(Math.random() * list.length) | 0];
     };
     function spin() {
@@ -573,10 +592,13 @@
       });
       Promise.all(done).then(() => {
         spinning = false; btn.disabled = false; btn.textContent = 'SPIN AGAIN';
-        const stake = c.url === STAKE;
-        res.innerHTML = `<div class="win"><div class="w-t">${jackpot ? 'JACKPOT! ' : 'YOUR PICK: '}${c.n}</div>
+        const stake = c.url === STAKE && !c.linkDown;
+        const go = c.linkDown
+          ? '<span class="go is-down" aria-disabled="true">Link down</span>'
+          : `<a class="go ${stake ? 'orange' : ''}" href="${esc(c.url)}" target="_blank" rel="${rel(c)}">Claim at ${esc(c.n)} ↗</a>`;
+        res.innerHTML = `<div class="win"><div class="w-t">${jackpot ? 'JACKPOT! ' : 'YOUR PICK: '}${esc(c.n)}</div>
           <div class="w-s">${bonus(c)} free on signup · Tier ${c.t} · ${c.speed} redeem</div>
-          <a class="go ${stake ? 'orange' : ''}" href="${c.url}" target="_blank" rel="${rel(c)}">Claim at ${c.n} ↗</a></div>`;
+          ${go}</div>`;
         res.classList.add('show');
         const r = root.querySelector('.reels').getBoundingClientRect();
         if (jackpot) { burst(r.left + r.width / 2, r.top + r.height / 2, 90, true); burst(r.left + r.width / 2, r.top, 40); } else burst(r.left + r.width / 2, r.top + r.height / 2, 30);
@@ -685,17 +707,19 @@
       <div class="sec-head"><h3>New this week</h3><span class="count-pill"><b>${fresh.length}</b> added</span></div>
       <div class="newweek-row">${fresh.map(c => {
         const when = new Date(c.dateAdded + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-        return `<a class="nw" href="${c.url}" target="_blank" rel="${rel(c)}">
+        const t = tagLink(c.url, { className: 'nw', dead: c.linkDown });
+        return `${t.open}
           ${c.aff ? '<span class="nw-hot">HOT</span>' : ''}
-          <b>${c.n}</b><span class="nw-sc">${bonus(c)}</span><small>Added ${when}</small>
-        </a>`;
+          <b>${esc(c.n)}</b><span class="nw-sc">${bonus(c)}</span><small>${c.linkDown ? 'Link down' : 'Added ' + when}</small>
+        ${t.close}`;
       }).join('')}</div>
     </section>`;
     dressRoot(root);
   }
   const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-  /* data/deals.json is a hand-edited array of
+  /* data/deals.json is an array of
      {casino, title, details, link, expires, added, source}.
+     The daily job deletes a row after its expires date. It never adds deals.
      link is replaced with that casino's AFFILIATES url when one is filled in.
      Expired rows are skipped. source is for editors and is not shown. */
   function dealUrl(d) {
@@ -706,6 +730,7 @@
       const u = new URL(href, location.href);
       if (u.protocol !== 'http:' && u.protocol !== 'https:') return '';
       if (ourHost(u.hostname)) return '';
+      if (urlDead(u.href)) return '';
       return u.href;
     } catch (e) { return ''; }
   }
@@ -759,7 +784,7 @@
   }
   function nextCasino(skipId) {
     const done = new Set(tracker().done);
-    const open = casinos.filter(c => !done.has(c.id));
+    const open = casinos.filter(c => !done.has(c.id) && !c.linkDown);
     const rest = open.filter(c => c.id !== skipId);
     const pool = rest.length ? rest : open;
     if (!pool.length) return null;
@@ -778,7 +803,11 @@
     const who = el.querySelector('.wb-who');
     const go = el.querySelector('.wb-go');
     if (!next) {
-      msg.textContent = 'Back already? You cleared today’s board. It resets at midnight.';
+      const done = new Set(tracker().done);
+      const unfinished = casinos.filter(c => !done.has(c.id));
+      msg.textContent = unfinished.length && unfinished.every(c => c.linkDown)
+        ? 'Back already? Those links are down right now. The list resets at midnight.'
+        : 'Back already? You cleared today’s board. It resets at midnight.';
       who.textContent = '';
       go.hidden = true;
     } else {
@@ -823,13 +852,77 @@
     }, 30000);
   }
 
+  function fetchJSON(url) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    return fetch(url, { cache: 'no-cache', signal: ctrl.signal })
+      .then(res => (res.ok ? res.json() : null))
+      .catch(() => null)
+      .finally(() => clearTimeout(timer));
+  }
+  function applyMeta(meta) {
+    if (!meta || typeof meta !== 'object') return;
+    const original = /^\d{4}-\d{2}-\d{2}$/.test(meta.original) ? meta.original : ORIGINAL_ADDED;
+    const added = meta.added && typeof meta.added === 'object' ? meta.added : {};
+    casinos.forEach(c => {
+      const d = added[c.id];
+      c.dateAdded = /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : original;
+    });
+  }
+  function applyHealth(health) {
+    linkHealth = health;
+    casinos.forEach(c => {
+      const aff = (AFFILIATES[c.id] || '').trim();
+      const official = c.officialUrl || '';
+      const affDead = !!(aff && urlDead(aff));
+      const officialDead = !!(official && urlDead(official));
+      c.affDown = affDead;
+      if (aff && !affDead) {
+        c.url = aff;
+        c.aff = true;
+        c.linkDown = false;
+      } else if (official && !officialDead) {
+        c.url = official;
+        c.aff = false;
+        c.linkDown = false;
+      } else {
+        c.url = aff || official;
+        c.aff = false;
+        c.linkDown = true;
+      }
+    });
+    casinos.sort(affFirst());
+  }
+  function paintUpdated() {
+    const iso = siteInfo && siteInfo.updated;
+    const line = document.getElementById('updatedText');
+    const foot = document.getElementById('fpUpdated');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || '')) return;
+    const when = new Date(iso + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+    const today = iso === dayISO();
+    if (line) line.innerHTML = `${today ? 'Updated today' : 'Last updated'} · <time datetime="${iso}">${when}</time>`;
+    if (foot) foot.innerHTML = `Bonuses checked <time datetime="${iso}">${when}</time>`;
+  }
+  const ready = Promise.all([
+    fetchJSON('data/casinos-meta.json'),
+    fetchJSON('data/link-health.json'),
+    fetchJSON('data/site.json'),
+  ]).then(([meta, health, site]) => {
+    siteInfo = site && typeof site === 'object' ? site : null;
+    applyMeta(meta);
+    if (health && health.links && typeof health.links === 'object') applyHealth(health);
+  }).catch(() => {});
+
   /* ---------- boot ---------- */
-  function boot() {
+  async function boot() {
+    await ready;
     chrome();
+    paintUpdated();
     dressRoot(document);
     paintHustle();
     paintNewWeek();
     paintDeals();
+    paintFigures();
     initReturn();
     document.addEventListener('change', e => {
       const box = e.target.closest && e.target.closest('input[data-claim]');
@@ -855,6 +948,7 @@
   paintFigures();
   window.CC = {
     rel, relTokens, AFFILIATES, AFFILIATES_EXTRA, affFirst, bonus, SPEED, hue, mono, STAKE, casinos,
+    ready, urlDead, tagLink,
     tracker, setClaimed, resetToday, isClaimed, paintClaims,
     get count() { return figures().count; },
     get total() { return figures().total; },

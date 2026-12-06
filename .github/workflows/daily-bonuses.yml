@@ -1,11 +1,12 @@
 name: Refresh daily bonuses
 on:
   schedule:
-    - cron: '0 6 * * *'   # 1 AM Central in summer (CDT)
-    - cron: '0 7 * * *'   # 1 AM Central in winter (CST)
+    - cron: '0 6 * * *'   # 1 AM Central in summer (CDT, UTC-5)
+    - cron: '0 7 * * *'   # 1 AM Central in winter (CST, UTC-6)
   workflow_dispatch:
 permissions:
   contents: write
+  issues: write
 # One refresh at a time per branch. A second run waits, then checks out the
 # tip (including the first run's commit) instead of racing a push.
 concurrency:
@@ -14,6 +15,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - name: Only run at 1 AM Central
         id: gate
@@ -38,46 +40,76 @@ jobs:
           python-version: '3.12'
       - run: pip install beautifulsoup4
         if: steps.gate.outputs.go == 'yes'
-      - run: python scripts/update_daily.py
+      - name: Refresh daily bonus ratings
         if: steps.gate.outputs.go == 'yes'
+        run: python scripts/update_daily.py
+      # Link check, deal expiry, casino dates, RSS, sitemap, homepage timestamp.
+      # Each step keeps the last good file if it fails, and this step does not
+      # fail the job, so a later problem still lets daily.json commit.
+      - name: Refresh links, deals, dates, and feeds
+        if: steps.gate.outputs.go == 'yes'
+        run: python scripts/maintain.py
       - name: Commit if changed
         if: steps.gate.outputs.go == 'yes'
         run: |
-          if git diff --quiet data/daily.json; then echo "No changes"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
           branch="${GITHUB_REF_NAME}"
-          commit_daily() {
-            git add data/daily.json
-            git commit -m "Daily bonus refresh $(date -u +%F)"
+          paths=(data/daily.json data/deals.json data/link-health.json data/casinos-meta.json data/site.json data/feed-archive.json feed.xml sitemap.xml robots.txt)
+          commit_refresh() {
+            for p in "${paths[@]}"; do
+              if [ -e "$p" ]; then git add -- "$p"; fi
+            done
+            if git diff --cached --quiet; then
+              echo "No changes"
+              return 2
+            fi
+            git commit -m "Daily site refresh $(TZ=America/Chicago date +%F)"
           }
-          commit_daily
-          # main can still move while the scrape runs. Rebase onto the latest
-          # tip and retry. A conflict means both sides rewrote daily.json, so
-          # rebuild it from the new tip instead of keeping the stale copy.
+          commit_refresh && rc=0 || rc=$?
+          if [ "$rc" -eq 2 ]; then
+            echo "Nothing to push"
+            exit 0
+          fi
+          if [ "$rc" -ne 0 ]; then
+            exit "$rc"
+          fi
+          # main can still move while the job runs. Rebase onto the latest
+          # tip and retry. A conflict means both sides rewrote the generated
+          # files, so rebuild them from the new tip instead of keeping ours.
           for attempt in 1 2 3 4 5; do
             git fetch origin "$branch"
             if ! git rebase "origin/$branch"; then
-              echo "Rebase conflict on attempt ${attempt}; regenerating daily.json on latest ${branch}"
+              echo "Rebase conflict on attempt ${attempt}; regenerating on latest ${branch}"
               git rebase --abort || true
               git reset --hard "origin/$branch"
               python scripts/update_daily.py
-              if git diff --quiet data/daily.json; then
+              python scripts/maintain.py
+              commit_refresh && rc=0 || rc=$?
+              if [ "$rc" -eq 2 ]; then
                 echo "No changes after rebase"
                 exit 0
               fi
-              commit_daily
+              if [ "$rc" -ne 0 ]; then
+                exit "$rc"
+              fi
               continue
             fi
             if git push origin "HEAD:${branch}"; then
-              echo "Pushed daily.json to ${branch}"
+              echo "Pushed daily refresh to ${branch}"
               exit 0
             fi
             echo "Push rejected on attempt ${attempt}"
             sleep $((attempt * 2))
           done
-          echo "Failed to push daily.json to ${branch}"
+          echo "Failed to push daily refresh to ${branch}"
           git status
           git log --oneline -5 || true
           git rev-parse HEAD "origin/${branch}" || true
           exit 1
+      - name: Update the broken-link issue
+        if: steps.gate.outputs.go == 'yes'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python scripts/maintain.py --sync-issues
