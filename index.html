@@ -22,6 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" title="Chump Change daily drop" href="https://chumpchange.win/feed.xml">
 </head>
 <body data-page="home">
 <div class="wrap">
@@ -53,6 +54,7 @@
         <div><b data-count="n">…</b><small>casinos tracked</small></div>
         <div><b>$0</b><small>needed to start</small></div>
       </div>
+      <p class="updated-line" id="updatedLine"><span class="pulse-dot" aria-hidden="true"></span> <span id="updatedText">Daily bonus check</span></p>
     </div>
     <div class="intro-art">
       <div class="hero-art tilt">
@@ -188,7 +190,8 @@
 <script src="common.js"></script>
 <script src="sound.js"></script>
 <script>
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+  await CC.ready;
   const { $, card, reveal, slot, STATES, RESTRICTED, WATCH, store, party, toast } = CC;
   $('#homeList').innerHTML = CC.featured(3).map((c, i) => card(c, i, { rank: true, note: true })).join('');
   reveal();

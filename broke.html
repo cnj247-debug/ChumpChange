@@ -22,6 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" title="Chump Change daily drop" href="https://chumpchange.win/feed.xml">
 </head>
 <body data-page="broke" class="page-broke">
 <div class="wrap">
@@ -129,7 +130,8 @@
 <script src="sound.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', async () => {
-  const { $, $$, casinos, card, reveal, store, burst, party, toast, fmt, STAKE } = CC;
+  await CC.ready;
+  const { $, $$, casinos, card, reveal, store, burst, party, toast } = CC;
 
   /* daily bonus refresh: data/daily.json is rewritten every day by a GitHub Action */
   let daily = null;
@@ -138,7 +140,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (daily && daily.casinos) casinos.forEach(c => { const d = daily.casinos[c.id]; if (d && d.daily) c.daily = d.daily; });
   const rank = { High: 0, Med: 1, Low: 2 };
   const lvl = c => `<span class="dl dl-${(c.daily || '-').toLowerCase()}">${c.daily === '-' ? 'No' : c.daily} daily</span>`;
-  const rel = c => CC.rel(c);
   {
     const now = new Date(), key = now.getFullYear() * 1000 + Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5);
     let seed = key; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
@@ -149,13 +150,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     picks.sort((a, b) => Number(b.aff) - Number(a.aff));
     $('#tdKicker').textContent = now.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
     if (daily && daily.updated) $('#tdSub').textContent = `New picks every day. Daily bonus ratings last refreshed ${new Date(daily.updated + 'T12:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}.`;
-    $('#tdSpot').innerHTML = picks.map((c, i) => `
-      <a class="td-card" href="${c.url}" target="_blank" rel="${rel(c)}" style="--d:${i * 90}ms">
+    $('#tdSpot').innerHTML = picks.map((c, i) => {
+      const t = CC.tagLink(c.url, { className: 'td-card', dead: c.linkDown, style: `--d:${i * 90}ms` });
+      return `${t.open}
         <span class="td-rank">#${i + 1} today</span>
         <b>${c.n}</b>
         <span class="td-meta">${lvl(c)} · ${CC.bonus(c)} signup</span>
-        <span class="td-go">Claim today ↗</span>
-      </a>`).join('');
+        <span class="td-go">${c.linkDown ? 'Link down' : 'Claim today ↗'}</span>
+      ${t.close}`;
+    }).join('');
     const ch = (daily && daily.changes) || [];
     if (ch.length) {
       const box = $('#tdChanges'); box.hidden = false;
@@ -189,12 +192,15 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   /* tracker — same claimed-today list as the cards (resets at local midnight) */
   const st = CC.tracker();
-  $('#trList').innerHTML = casinos.map((c, i) => `
+  $('#trList').innerHTML = casinos.map((c, i) => {
+    const go = CC.tagLink(c.url, { className: 'tr-go', dead: c.linkDown });
+    return `
     <li class="tr-row ${st.done.includes(c.id) ? 'done' : ''}" data-id="${c.id}" style="--d:${i * 30}ms">
       <button class="tr-check" aria-label="Mark ${c.n} claimed" aria-pressed="${st.done.includes(c.id)}"><span>✓</span></button>
       <div class="tr-name">${c.n}<small>${CC.bonus(c)} signup · ${lvl(c)}</small></div>
-      <a class="tr-go" href="${c.url}" target="_blank" rel="${CC.rel(c)}">Claim ↗</a>
-    </li>`).join('');
+      ${go.open}${c.linkDown ? 'Down' : 'Claim ↗'}${go.close}
+    </li>`;
+  }).join('');
   $$('.tr-check').forEach(b => b.addEventListener('click', e => {
     const row = b.closest('.tr-row'), id = row.dataset.id;
     const on = !CC.tracker().done.includes(id);
