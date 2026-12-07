@@ -33,8 +33,8 @@
    "status": "blocked"
   },
   "https://coinz.us": {
-   "detail": "HTTP 403",
-   "status": "blocked"
+   "detail": "HTTP 200",
+   "status": "ok"
   },
   "https://crazycoinscasino.com": {
    "detail": "HTTP 200",
@@ -57,12 +57,12 @@
    "status": "ok"
   },
   "https://farmspins.com": {
-   "detail": "HTTP 403",
-   "status": "blocked"
+   "detail": "HTTP 200",
+   "status": "ok"
   },
   "https://farmspins.com/?referral_code=e1b45772a6257783": {
-   "detail": "HTTP 403",
-   "status": "blocked"
+   "detail": "HTTP 200",
+   "status": "ok"
   },
   "https://fortunepurple.com": {
    "detail": "HTTP 200",
@@ -161,8 +161,8 @@
    "status": "ok"
   },
   "https://slothub.us": {
-   "detail": "HTTP 403",
-   "status": "blocked"
+   "detail": "HTTP 200",
+   "status": "ok"
   },
   "https://snoopdogg.onelink.me/Iztv/U-CAS-5RS-YP": {
    "detail": "HTTP 200",
@@ -217,8 +217,8 @@
    "status": "ok"
   },
   "https://vegasbuilder.com": {
-   "detail": "HTTP 403",
-   "status": "blocked"
+   "detail": "HTTP 200",
+   "status": "ok"
   },
   "https://www.babacasino.com": {
    "detail": "HTTP 403",
@@ -237,8 +237,8 @@
    "status": "ok"
   },
   "https://www.chumbacasino.com": {
-   "detail": "HTTP 200",
-   "status": "ok"
+   "detail": "HTTP 403",
+   "status": "blocked"
   },
   "https://www.coinsbackcasino.com": {
    "detail": "HTTP 200",
@@ -273,8 +273,8 @@
    "status": "ok"
   },
   "https://www.luckylandcasino.com": {
-   "detail": "HTTP 200",
-   "status": "ok"
+   "detail": "HTTP 403",
+   "status": "blocked"
   },
   "https://www.mcluck.com": {
    "detail": "HTTP 200",
@@ -341,5 +341,5 @@
    "status": "unknown"
   }
  },
- "updated": "2026-12-06"
+ "updated": "2026-12-07"
 }
