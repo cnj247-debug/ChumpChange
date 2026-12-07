@@ -283,9 +283,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* volatility sim — all modes ~96% RTP */
   const MODES = {
-    low:  { t: [[0.30, 2], [0.12, 3]], d: 'Low volatility: lots of small wins, balance drifts slowly. Great for clearing playthrough on free coins.', c: '#ffc14d' },
-    med:  { t: [[0.20, 2], [0.05, 6], [0.013, 20]], d: 'Medium volatility: a mix of small hits and the occasional nice win. A balanced ride.', c: '#3ad7ff' },
-    high: { t: [[0.10, 1.5], [0.02, 10], [0.003, 100], [0.00062, 500]], d: 'High volatility: long dry spells, then a big hit (maybe). Most sessions lose, a few go huge. Needs a bigger bankroll.', c: '#ffb4c0' },
+    low:  { t: [[0.30, 2], [0.12, 3]], d: 'Low volatility: lots of small wins, balance drifts slowly. Great for clearing playthrough on free coins.', c: '#FF6A00' },
+    med:  { t: [[0.20, 2], [0.05, 6], [0.013, 20]], d: 'Medium volatility: a mix of small hits and the occasional nice win. A balanced ride.', c: '#1F51FF' },
+    high: { t: [[0.10, 1.5], [0.02, 10], [0.003, 100], [0.00062, 500]], d: 'High volatility: long dry spells, then a big hit (maybe). Most sessions lose, a few go huge. Needs a bigger bankroll.', c: '#FF1493' },
   };
   let mode = 'low';
   const spin = t => { let r = Math.random(); for (const [p, m] of t) { if (r < p) return m; r -= p; } return 0; };
