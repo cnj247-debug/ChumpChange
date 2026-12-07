@@ -217,9 +217,7 @@
   }
   function launchHTML(c) {
     if (c.linkDown) return '<span class="go is-down" aria-disabled="true">Link down</span>';
-    const stake = c.url === STAKE;
-    const label = stake ? `Claim ${bonus(c)} ↗` : 'Launch Casino ↗';
-    return `<a class="go ${stake ? 'orange' : ''}" href="${esc(c.url)}" target="_blank" rel="${rel(c)}">${label}</a>`;
+    return `<a class="go" href="${esc(c.url)}" target="_blank" rel="${rel(c)}">Claim ↗</a>`;
   }
   const SPEED = { Instant: 0, Fast: 1, Normal: 2, Slow: 3 };
   const fmt = n => {
@@ -229,7 +227,7 @@
   const sumSc = list => Math.round(list.reduce((s, c) => s + (Number(c.sc) || 0), 0) * 10) / 10;
   const bonus = c => (c.sc ? `${fmt(c.sc)} SC` : c.w);
   const shortName = n => n.replace(/ Casino$/, '');
-  /* Home "top 3" and the casinos podium: the directory order (referral links first). */
+  /* Home "top 3": the directory order (referral links first). */
   const featured = n => casinos.slice(0, n);
   /* Broke Mode "top free SC drops": same ordering the cards use, referral links first, then biggest signup SC. */
   const topDrops = (n = 4) => [...casinos].sort(affFirst((a, b) => b.sc - a.sc)).slice(0, n);
@@ -326,37 +324,66 @@
   /* ---------- card ---------- */
   const hue = c => (casinos.indexOf(c) * 47 + 280) % 360;
   const mono = n => { const w = n.replace(/\.us|Casino|Slots/g, '').trim().split(/\s+/); return w.length > 1 ? (w[0][0] + w[1][0]).toUpperCase() : w[0][0].toUpperCase() + w[0][1].toLowerCase(); };
-  function card(c, i, opts = {}) {
-    const note = opts.note && c.note ? c.note : `${c.daily === 'None' ? 'No' : c.daily} daily freebie · Official site`;
-    const v = x => (x && x !== '-' ? x : '—');
-    return `<article class="card${c.t === 'S' ? ' tier-s' : ''}${c.linkDown ? ' link-down' : ''}" style="--d:${Math.min(i, 8) * 60}ms">
-      ${opts.rank ? `<span class="rank">${i + 1}</span>` : ''}
-      ${c.aff ? '<span class="sticker hot">HOT</span>' : ''}
-      ${c.isNew ? `<span class="sticker new${c.aff ? ' s2' : ''}">NEW</span>` : (!c.aff && opts.sticker && c.daily === 'High' ? '<span class="sticker daily">DAILY $</span>' : '')}
-      <div class="card-head"><div class="ch-l"><span class="mono" style="--h:${hue(c)}">${mono(c.n)}</span><h4>${c.n}</h4></div><span class="tier ${c.t.toLowerCase()}">TIER ${c.t}</span></div>
-      <div class="speed sp-${c.speed.toLowerCase()}">⚡ ${c.speed} redeem</div>
-      <div class="reward"><span class="amt${c.sc ? '' : ' alt'}">${bonus(c)}</span><span class="lbl">free on signup</span></div>
-      <p class="note">${note}</p>
-      <div class="bar" aria-hidden="true"><i style="--w:${Math.max(8, (c.sc / (figures().max || 1)) * 100)}%"></i></div>
-      <details class="intel"><summary>Full intel</summary>
-        <dl>
-          <div><dt>Welcome bonus</dt><dd>${c.w}</dd></div>
-          <div><dt>Daily freebie</dt><dd>${c.daily}</dd></div>
-          <div><dt>Redeem speed</dt><dd>${c.speed}${c.slow == null ? '' : ` <small>(${c.slow}% report slow)</small>`}</dd></div>
-          <div><dt>Promo value</dt><dd>${c.promo}</dd></div>
+  function intelHTML(c) {
+    const v = x => (x && x !== '-' ? esc(String(x)) : '—');
+    const extras = AFFILIATES_EXTRA.filter(x => x.id === c.id).map(x => {
+      const t = tagLink(x.url, { className: 'intel-link', dead: urlDead(x.url) });
+      return `<div class="wide"><dt>Extra invite</dt><dd>${t.open}${esc(x.label)}${t.close}</dd></div>`;
+    }).join('');
+    return `<dl>
+          <div><dt>Welcome bonus</dt><dd>${esc(c.w)}</dd></div>
+          <div><dt>Daily freebie</dt><dd>${esc(c.daily)}</dd></div>
+          <div><dt>Redeem speed</dt><dd>${esc(c.speed)}${c.slow == null ? '' : ` <small>(${esc(c.slow)}% report slow)</small>`}</dd></div>
+          <div><dt>Promo value</dt><dd>${esc(c.promo)}</dd></div>
           <div><dt>Cash redeem min</dt><dd>${v(c.cash)}</dd></div>
           <div><dt>Gift card min</dt><dd>${v(c.gift)}</dd></div>
           <div><dt>Crypto redeem min</dt><dd>${v(c.crypto)}</dd></div>
-          <div><dt>VIP program</dt><dd>${c.vip}${c.vipGC ? ' <small>(levels up with GC)</small>' : ''}</dd></div>
+          <div><dt>VIP program</dt><dd>${esc(c.vip)}${c.vipGC ? ' <small>(levels up with GC)</small>' : ''}</dd></div>
           <div class="wide"><dt>Parent company</dt><dd>${v(c.parent)}</dd></div>
           <div class="wide"><dt>Based in</dt><dd>${v(c.loc)}</dd></div>
-        </dl>
-      </details>
+          ${c.note ? `<div class="wide"><dt>Note</dt><dd>${esc(c.note)}</dd></div>` : ''}
+          ${extras}
+        </dl>`;
+  }
+  function finePrint(c) {
+    const aff = c.aff ? ' Referral link: we may earn a commission, and it never costs you extra.' : '';
+    return `<p class="crow-fine">18+ (21+ where required). No purchase necessary. Void where prohibited. Prizes aren't guaranteed.${aff}</p>`;
+  }
+  function card(c, i, opts = {}) {
+    const tone = ` tone-${i % 3}`;
+    if (opts.compact) {
+      const offer = c.sc ? `${bonus(c)} free on signup` : c.w;
+      const badges = `${c.aff ? '<span class="sticker hot">HOT</span>' : ''}${c.isNew ? '<span class="sticker new">NEW</span>' : ''}`;
+      return `<article class="crow${c.linkDown ? ' link-down' : ''}">
+        <div class="crow-id">
+          <span class="mono${tone}">${mono(c.n)}</span>
+          <div class="crow-copy">
+            <h3>${esc(c.n)} ${badges ? `<span class="crow-badges">${badges}</span>` : ''}</h3>
+            <p class="crow-offer">${esc(offer)}</p>
+          </div>
+        </div>
+        ${launchHTML(c)}
+        ${finePrint(c)}
+        <label class="claim"><input type="checkbox" data-claim="${c.id}" ${isClaimed(c.id) ? 'checked' : ''}><span>Claimed today</span></label>
+        <details class="intel"><summary>Details</summary>${redeemLine(c)}${intelHTML(c)}</details>
+      </article>`;
+    }
+    const note = opts.note && c.note ? c.note : `${c.daily === 'None' ? 'No' : c.daily} daily freebie · Official site`;
+    return `<article class="card${c.t === 'S' ? ' tier-s' : ''}${c.linkDown ? ' link-down' : ''}" style="--d:${Math.min(i, 8) * 60}ms">
+      ${opts.rank ? `<span class="rank">${i + 1}</span>` : ''}
+      ${c.aff ? '<span class="sticker hot">HOT</span>' : ''}
+      ${c.isNew ? `<span class="sticker new${c.aff ? ' s2' : ''}">NEW</span>` : (!c.aff && opts.sticker && c.daily === 'High' ? '<span class="sticker daily">DAILY</span>' : '')}
+      <div class="card-head"><div class="ch-l"><span class="mono${tone}">${mono(c.n)}</span><h4>${esc(c.n)}</h4></div><span class="tier ${c.t.toLowerCase()}">TIER ${esc(c.t)}</span></div>
+      <div class="speed sp-${c.speed.toLowerCase()}">⚡ ${esc(c.speed)} redeem</div>
+      <div class="reward"><span class="amt${c.sc ? '' : ' alt'}">${esc(bonus(c))}</span><span class="lbl">free on signup</span></div>
+      <p class="note">${esc(note)}</p>
+      <div class="bar" aria-hidden="true"><i style="--w:${Math.max(8, (c.sc / (figures().max || 1)) * 100)}%"></i></div>
       ${c.aff ? '<span class="aff-tag">🤝 Chump invite link</span>' : ''}
       ${c.affDown && !c.linkDown ? '<span class="aff-tag down">Invite link down · official site</span>' : ''}
       ${redeemLine(c)}
       <label class="claim"><input type="checkbox" data-claim="${c.id}" ${isClaimed(c.id) ? 'checked' : ''}><span>Claimed today</span></label>
       ${launchHTML(c)}
+      <details class="intel"><summary>Full intel</summary>${intelHTML(c)}</details>
     </article>`;
   }
 
@@ -476,7 +503,7 @@
   /* ---------- FX ---------- */
   let fx, fc, parts = [], fxRun = false;
   const dpr = Math.min(2, window.devicePixelRatio || 1);
-  const colors = ['#ffc93a', '#b6ff2e', '#6fe6ff', '#ff3bdc', '#ffffff'];
+  const colors = ['#ffc14d', '#3ad7ff', '#8ec2ff', '#fff1c9', '#ffffff'];
   function sizeFx() { fx.width = innerWidth * dpr; fx.height = innerHeight * dpr; fc.setTransform(dpr, 0, 0, dpr, 0, 0); }
   function burst(x, y, n = 24, confetti = false) {
     if (reduce || !fc) return;
@@ -497,8 +524,8 @@
       fc.save(); fc.globalAlpha = Math.max(0, Math.min(1, p.life * 1.5)); fc.translate(p.x, p.y); fc.rotate(p.rot);
       if (p.coin) {
         fc.scale(Math.abs(Math.cos(p.rot * 2)) + 0.2, 1);
-        fc.fillStyle = '#ffc93a'; fc.beginPath(); fc.arc(0, 0, p.s, 0, 7); fc.fill();
-        fc.fillStyle = '#b7791f'; fc.font = `bold ${p.s * 1.3}px Outfit,sans-serif`; fc.textAlign = 'center'; fc.textBaseline = 'middle'; fc.fillText('$', 0, 1);
+        fc.fillStyle = '#ffc14d'; fc.beginPath(); fc.arc(0, 0, p.s, 0, 7); fc.fill();
+        fc.fillStyle = '#071433'; fc.font = `bold ${p.s * 1.3}px Outfit,sans-serif`; fc.textAlign = 'center'; fc.textBaseline = 'middle'; fc.fillText('$', 0, 1);
       } else { fc.fillStyle = p.c; fc.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); }
       fc.restore();
     }
@@ -518,15 +545,15 @@
     const size = () => { rain.width = innerWidth * dpr; rain.height = innerHeight * dpr; rc.setTransform(dpr, 0, 0, dpr, 0, 0); drops = Array.from({ length: Math.round(Math.min(34, innerWidth / 32)) }, () => newDrop(true)); };
     const bill = d => {
       const w = d.s * 2.2, h = d.s; rc.scale(1, Math.cos(d.flip));
-      rc.fillStyle = '#3fae49'; rc.fillRect(-w / 2, -h / 2, w, h);
-      rc.strokeStyle = '#1f6d2a'; rc.lineWidth = 1.5; rc.strokeRect(-w / 2 + 2, -h / 2 + 2, w - 4, h - 4);
-      rc.fillStyle = '#c9f5cf'; rc.beginPath(); rc.arc(0, 0, h * 0.3, 0, 7); rc.fill();
-      rc.fillStyle = '#1f6d2a'; rc.font = `bold ${h * 0.5}px Outfit,sans-serif`; rc.textAlign = 'center'; rc.textBaseline = 'middle'; rc.fillText('$', 0, 1);
+      rc.fillStyle = '#ffc14d'; rc.fillRect(-w / 2, -h / 2, w, h);
+      rc.strokeStyle = '#c78400'; rc.lineWidth = 1.5; rc.strokeRect(-w / 2 + 2, -h / 2 + 2, w - 4, h - 4);
+      rc.fillStyle = '#fff1c9'; rc.beginPath(); rc.arc(0, 0, h * 0.3, 0, 7); rc.fill();
+      rc.fillStyle = '#071433'; rc.font = `bold ${h * 0.5}px Outfit,sans-serif`; rc.textAlign = 'center'; rc.textBaseline = 'middle'; rc.fillText('$', 0, 1);
     };
     const coin = d => {
       rc.scale(Math.abs(Math.cos(d.flip)) * 0.9 + 0.1, 1);
-      rc.fillStyle = '#ffc93a'; rc.beginPath(); rc.arc(0, 0, d.s, 0, 7); rc.fill();
-      rc.strokeStyle = '#d08a12'; rc.lineWidth = 2; rc.beginPath(); rc.arc(0, 0, d.s * 0.72, 0, 7); rc.stroke();
+      rc.fillStyle = '#3ad7ff'; rc.beginPath(); rc.arc(0, 0, d.s, 0, 7); rc.fill();
+      rc.strokeStyle = '#0788b8'; rc.lineWidth = 2; rc.beginPath(); rc.arc(0, 0, d.s * 0.72, 0, 7); rc.stroke();
     };
     const loop = () => {
       if (!on) return; t++;
@@ -592,10 +619,9 @@
       });
       Promise.all(done).then(() => {
         spinning = false; btn.disabled = false; btn.textContent = 'SPIN AGAIN';
-        const stake = c.url === STAKE && !c.linkDown;
         const go = c.linkDown
           ? '<span class="go is-down" aria-disabled="true">Link down</span>'
-          : `<a class="go ${stake ? 'orange' : ''}" href="${esc(c.url)}" target="_blank" rel="${rel(c)}">Claim at ${esc(c.n)} ↗</a>`;
+          : `<a class="go" href="${esc(c.url)}" target="_blank" rel="${rel(c)}">Claim at ${esc(c.n)} ↗</a>`;
         res.innerHTML = `<div class="win"><div class="w-t">${jackpot ? 'JACKPOT! ' : 'YOUR PICK: '}${esc(c.n)}</div>
           <div class="w-s">${bonus(c)} free on signup · Tier ${c.t} · ${c.speed} redeem</div>
           ${go}</div>`;
