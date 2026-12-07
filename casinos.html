@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>All Casinos · Chump Change</title>
 <meta name="description" content="Every sweepstakes casino with free Sweeps Coins on signup, ranked by freeplay and rating. No purchase necessary. Prizes aren't guaranteed.">
-<meta name="theme-color" content="#0b1f6b">
+<meta name="theme-color" content="#FF1493">
 <meta property="og:title" content="All Casinos · Chump Change">
 <meta property="og:description" content="Every sweepstakes casino with free Sweeps Coins on signup, ranked by freeplay and rating.">
 <meta property="og:image" content="https://chumpchange.win/assets/mascot1.jpg">
@@ -33,6 +33,11 @@
     <div class="marq rev" aria-hidden="true"><div class="marq-track" id="marq2"></div></div>
   </section>
 
+  <section class="picks" id="invites">
+    <h2 class="picks-title">Choose from my fave picks</h2>
+    <div class="invites" id="invites-list"></div>
+  </section>
+
   <section class="casino-block" aria-label="Casino platforms">
     <div class="sec-head"><h2>Every casino</h2><span class="count-pill"><b id="shown">…</b> showing</span></div>
     <div class="controls">
@@ -54,32 +59,6 @@
   <div id="hustle"></div>
   <div id="newweek"></div>
 
-  <section class="jp rv">
-    <div class="jp-main">
-      <span class="jp-label">Free Sweeps Coins on the board</span>
-      <div class="odometer" id="odo" aria-label="Free Sweeps Coins total"></div>
-    </div>
-    <div class="jp-mini">
-      <div><b data-count="max">…</b><small>Biggest bonus (SC)</small></div>
-      <div><b data-count="fast">…</b><small>Instant/fast cashout</small></div>
-      <div><b data-count="tierSA">…</b><small>Tier S &amp; A spots</small></div>
-      <div><b>$0</b><small>To claim them all</small></div>
-    </div>
-  </section>
-
-  <!-- SLOT -->
-  <section class="block">
-    <div class="slot" id="slot">
-      <div class="slot-head"><h2>Can't pick? <span>Pull the lever.</span></h2><p>We'll spin up a free bonus for you.</p></div>
-      <div class="slot-body">
-        <div class="reels"><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div class="payline" aria-hidden="true"></div></div>
-        <button class="lever" aria-label="Spin the slot machine"><span class="lever-stick"></span><span class="lever-ball"></span></button>
-      </div>
-      <button class="spin-btn">SPIN</button>
-      <div class="slot-result" aria-live="polite"></div>
-    </div>
-  </section>
-
   <section class="block final rv">
     <h2>Out of coins? <span>Broke Mode's got you.</span></h2>
     <a class="broke" href="broke.html"><span class="boom">💥</span> ENTER BROKE MODE <span class="arr">›</span></a>
@@ -91,19 +70,19 @@
 <script>
 document.addEventListener('DOMContentLoaded', async () => {
   await CC.ready;
-  const { $, $$, casinos, card, reveal, slot } = CC;
+  const { $, $$, casinos, card, reveal } = CC;
 
-  const m1 = casinos.map((c, i) => `<span class="mq${i % 2 ? ' mq-gold' : ''}">${c.n}</span><span class="mq-star">★</span>`).join('');
-  const m2 = casinos.map(c => `<span class="mq2">${CC.bonus(c)} FREE @ ${c.n.toUpperCase()}</span><span class="mq-star">◆</span>`).join('');
+  const m1 = casinos.map(c => `<span class="mq">${c.n}</span><span class="mq-star">★</span>`).join('');
+  const m2 = casinos.map(c => `<span class="mq2">${c.sc ? CC.bonus(c) + ' FREE @ ' : ''}${c.n.toUpperCase()}</span><span class="mq-star">★</span>`).join('');
   $('#marq1').innerHTML = m1 + m1; $('#marq2').innerHTML = m2 + m2;
 
-  /* odometer */
-  const totalText = CC.fmt(CC.total);
-  const digits = totalText.split('');
-  $('#odo').setAttribute('aria-label', `${totalText} free Sweeps Coins`);
-  $('#odo').innerHTML = digits.map(d => d === '.' ? '<span class="odo-dot">.</span>' :
-    `<span class="odo-d"><span class="odo-strip" data-v="${d}">${[...Array(20)].map((_, i) => `<span>${i % 10}</span>`).join('')}</span></span>`).join('') + '<span class="odo-unit">SC</span>';
-  $$('.odo-strip').forEach(s => { s.style.transform = `translateY(-${(10 + Number(s.dataset.v))}em)`; });
+  const inv = casinos.filter(c => (CC.AFFILIATES[c.id] || '').trim()).map(c => ({ n: c.n, url: CC.AFFILIATES[c.id].trim() }))
+    .concat(CC.AFFILIATES_EXTRA.map(x => ({ n: x.label, url: x.url })));
+  $('#invites-list').innerHTML = inv.map(x => {
+    const dead = CC.urlDead(x.url);
+    const t = CC.tagLink(x.url, { className: 'invite', dead });
+    return `${t.open}<b>${x.n}</b><span>${dead ? 'Link down' : 'Join ↗'}</span>${t.close}`;
+  }).join('');
 
   /* list */
   let mode = 'all';
@@ -124,7 +103,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   $$('.chip').forEach(ch => ch.addEventListener('click', () => { $$('.chip').forEach(x => x.classList.remove('active')); ch.classList.add('active'); mode = ch.dataset.sort; render(); }));
   $('#q').addEventListener('input', render);
   render();
-  slot($('#slot'));
 });
 </script>
 </body>

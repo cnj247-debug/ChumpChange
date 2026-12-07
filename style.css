@@ -1,26 +1,33 @@
 :root{
-  color-scheme:dark;
-  --bg-deep:#071548;
-  --bg:#0b1f6b;
-  --bg-rich:#123a9c;
-  --bg-bright:#1c56d6;
-  --gloss:#6ea2ff;
-  --card:#12357f;
-  --card2:#1b4eae;
-  --surface:#0e2a78;
-  --line:#8ec2ff;
-  --text:#ffffff;
-  --muted:#d4e4ff;
-  --ink:#071433;
-  --gold:#ffc14d;
-  --gold-deep:#c78400;
-  --gold-soft:#fff1c9;
-  --cyan:#3ad7ff;
-  --cyan-deep:#0788b8;
-  --cyan-soft:#e7fbff;
-  --alert:#ffb4c0;
-  --alert-strong:#ff6b80;
-  --shadow:#020818;
+  color-scheme:light;
+  --lime:#7CFF00;
+  --lime-2:#9DFF3A;
+  --pink:#FF1493;
+  --yellow:#FFF200;
+  --blue:#1F51FF;
+  --sky:#00CFFF;
+  --orange:#FF6A00;
+  --ink:#160818;
+  --bg-deep:#7CFF00;
+  --bg:#9DFF3A;
+  --bg-rich:#FFF200;
+  --bg-bright:#00CFFF;
+  --gloss:#ffffff;
+  --card:#ffffff;
+  --card2:#ffffff;
+  --surface:#ffffff;
+  --line:#160818;
+  --text:#160818;
+  --muted:#3a1844;
+  --gold:#FFF200;
+  --gold-deep:#FF6A00;
+  --gold-soft:#FFF7A8;
+  --cyan:#00CFFF;
+  --cyan-deep:#1F51FF;
+  --cyan-soft:#D9FBFF;
+  --alert:#FF1493;
+  --alert-strong:#FF1493;
+  --shadow:#160818;
   --ease:cubic-bezier(.16,1,.3,1);
   --spring:cubic-bezier(.34,1.56,.64,1);
   --display:'Bungee','Outfit',system-ui,sans-serif;
@@ -1044,3 +1051,82 @@ body[data-page="missing"] .g2{opacity:.12}
   .crow .intel{justify-self:end}
   .crow .intel[open]{grid-column:1 / -1;grid-row:3;justify-self:stretch}
 }
+
+/* ===== neon pages: lime, pink, yellow, blue, orange ===== */
+.glow,#rain,body::after{display:none}
+body{color:var(--ink)}
+body[data-page="home"],body[data-page="legal"]{background:var(--lime)}
+body[data-page="casinos"],body[data-page="missing"]{background:var(--pink)}
+body[data-page="broke"]{background:var(--yellow)}
+body[data-page="learn"]{background:var(--sky)}
+body[data-page="profile"]{background:var(--orange)}
+body[data-page="home"]::before,body[data-page="legal"]::before{background:var(--lime)}
+body[data-page="casinos"]::before,body[data-page="missing"]::before{background:var(--pink)}
+body[data-page="broke"]::before{background:var(--yellow)}
+body[data-page="learn"]::before{background:var(--sky)}
+body[data-page="profile"]::before{background:var(--orange)}
+.page-broke::before{background:var(--yellow)}
+.page-learn::before{background:var(--sky)}
+h1,h2,h3,h4,p,li,label,small,a,.muted,.note,.legal p,.legal li,.fp-cols p,.fp-cols h4,.fp-legal,.fp-links a,.cb-say,.back,.intro-lead,.bm-lead,.stat-sub,.sign-sub{
+  color:var(--ink);text-shadow:none}
+.logo .w1,.logo .w2,.w1 .ch,.w2 .ch,.cb-word .w1,.cb-word .w2,.fp-brand .w1,.fp-brand .w2{color:var(--ink);text-shadow:none}
+.hl,.intro-lead .hl,.hl-g,.hl-p{color:var(--ink);-webkit-text-fill-color:var(--ink);background:var(--yellow);padding:0 .2em}
+.chimp-bar{background:#fff;color:var(--ink);border-bottom:4px solid var(--ink);box-shadow:none}
+.cb-chimp{border-color:var(--ink);box-shadow:none;animation:none}
+.ticker{background:var(--blue);color:#fff;border-bottom:4px solid var(--ink)}
+.ticker-track b{background:var(--yellow);color:var(--ink)}
+.tabs{background:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.tabs a{color:var(--ink)}
+.tabs a.active{color:var(--ink)}
+.tab-ind{background:var(--yellow);box-shadow:none}
+.fine-print{background:transparent;border-top:4px solid var(--ink);color:var(--ink)}
+.card,.crow,.reason,.step,.deal,.nw,.stat-card,.hustle,.join,.faq details,.meter,.tracker,.move,.rule,.today,.td-card,.me,.share,.slot,.legal .callout,.win,.board{
+  background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.card h4,.crow h3,.crow-offer,.crow-fine,.card .note,.note,.reward .amt,.reward .lbl,.stat-num,.stat-num small,.proof b,.proof small,.bm-stat b,.bm-stat small,.hustle-lead,.hustle-sub,.hustle-of,.deal p,.deal h3,.nw b,.nw small,.nw-sc,.me-name,.me-sub,.share p,.faq p,.legal h1,.legal h2,.block-head h2,.block-head h2 span,.sec-head h2,.sec-head h3,.final h2,.final h2 span,.slot-head h2,.slot-head h2 span,.slot-head p,.kicker{
+  color:var(--ink);text-shadow:none;background:transparent;box-shadow:none}
+.kicker{background:var(--yellow);border:2px solid var(--ink);box-shadow:none}
+.go,.cta-main,.spin-btn,.broke,.wb-go,.tr-go,.copy-btn,.chip.active,.tier,.b-tier,.sticker,.float-badge{
+  color:var(--ink);background:var(--yellow);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);text-shadow:none}
+body[data-page="home"] .go,body[data-page="home"] .cta-main,body[data-page="home"] .spin-btn,body[data-page="home"] .broke{background:var(--pink)}
+body[data-page="casinos"] .go,body[data-page="missing"] .go,body[data-page="missing"] .cta-main{background:var(--yellow)}
+body[data-page="broke"] .go,body[data-page="broke"] .cta-main,body[data-page="broke"] .tr-go{background:var(--pink)}
+body[data-page="learn"] .go,body[data-page="learn"] .cta-main,body[data-page="learn"] .spin-btn{background:var(--yellow)}
+body[data-page="profile"] .go,body[data-page="profile"] .cta-main,body[data-page="profile"] .copy-btn{background:var(--lime)}
+body[data-page="legal"] .cta-main,body[data-page="legal"] a.legal{background:var(--orange)}
+.strip-kicker{margin:4px 0 8px;text-align:center;font-family:var(--display);font-weight:400;font-size:clamp(42px,11vw,76px);letter-spacing:.02em;text-transform:none;color:var(--ink);text-shadow:none}
+.strip-lead .marq,.strip-lead .marq.rev{transform:none;margin:8px -16px 0;border:3px solid var(--ink);box-shadow:none}
+.strip-lead .marq{background:var(--lime)}
+.strip-lead .marq.rev{background:var(--blue)}
+.marq-track{animation-duration:56s}
+.marq.rev .marq-track{animation-direction:reverse;animation-duration:72s}
+.mq,.mq2,.mq-star{color:var(--ink);text-shadow:none}
+.strip-lead .marq.rev .mq2,.strip-lead .marq.rev .mq-star{color:#fff}
+.picks{margin-top:18px}
+.picks-title{margin:0 0 12px;text-align:center;font-family:var(--display);font-weight:400;font-size:clamp(26px,6vw,40px);color:var(--ink)}
+.invites{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:700px){.invites{grid-template-columns:repeat(3,1fr)}}
+.invite{display:flex;flex-direction:column;gap:4px;align-items:flex-start;padding:12px;border-radius:14px;border:3px solid var(--ink);color:var(--ink);text-decoration:none;box-shadow:3px 3px 0 var(--ink);min-width:0}
+.invite b{font-size:15px;color:var(--ink)}
+.invite span{font-size:13px;font-weight:800;color:var(--ink)}
+.invite:nth-child(5n+1){background:var(--lime)}
+.invite:nth-child(5n+2){background:var(--yellow)}
+.invite:nth-child(5n+3){background:var(--sky)}
+.invite:nth-child(5n+4){background:var(--orange)}
+.invite:nth-child(5n+5){background:#fff}
+.casino-block{margin-top:22px}
+.crow{background:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.crow .intel{background:#fff;border-color:var(--ink)}
+.search{background:#fff;border:3px solid var(--ink);color:var(--ink)}
+.search input{color:var(--ink)}
+.chip{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.chip.active{background:var(--lime);color:var(--ink);border-color:var(--ink);box-shadow:none}
+.aff-note{color:var(--ink)}
+.hustle{background:#fff}
+.snd{background:#fff;color:var(--ink);border:3px solid var(--ink)}
+.wb{background:#fff;color:var(--ink);border-bottom:4px solid var(--ink)}
+.form-err,.state-msg.bad{color:var(--ink);background:var(--yellow)}
+.casino-block .sec-head h2,.sec-head h2,.sec-head h3,.count-pill,.count-pill b{color:var(--ink)}
+.glitch,.glitch.pink,.bm-title,.ln-title,.ln-title .t1,.ln-title .t2,.legal h1,.legal h1 span,.profile .logo{color:var(--ink);text-shadow:3px 3px 0 var(--yellow)}
+body[data-page="broke"] .glitch,body[data-page="broke"] .glitch.pink{text-shadow:3px 3px 0 var(--pink)}
+body[data-page="learn"] .ln-title .t1,body[data-page="learn"] .ln-title .t2{text-shadow:3px 3px 0 var(--yellow)}
+.glitch::before,.glitch::after{content:none}
