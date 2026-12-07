@@ -83,7 +83,7 @@
 
   /* Data from sweepsgrail.com (Nov 29, 2026). Offers change often, check each site. */
   const casinos = [
-    {"id": "stake", "n": "Stake.us", "sc": 0, "w": "Daily bonuses, see site", "t": "S", "daily": "High", "speed": "Instant", "slow": 1, "promo": "Low", "cash": "$50", "gift": "-", "crypto": "$50", "vip": "Yes", "vipGC": true, "parent": "Sweepsteaks Limited", "loc": "Cyprus", "isNew": false, "url": STAKE, "note": ""},
+    {"id": "stake", "n": "Stake.us", "sc": 0, "w": "Daily bonuses, see site", "t": "S", "daily": "High", "speed": "Instant", "slow": 1, "promo": "Low", "cash": "$50", "gift": "-", "crypto": "$50", "vip": "Yes", "vipGC": true, "parent": "Sweepsteaks Limited", "loc": "Cyprus", "isNew": false, "url": STAKE, "note": "Daily bonuses, see site."},
     {"id": "crowncoins", "n": "Crown Coins", "sc": 2.0, "w": "2 SC", "t": "S", "daily": "High", "speed": "Normal", "slow": 9, "promo": "High", "cash": "$50", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": true, "parent": "Sunflower LTD", "loc": "USA - Delaware", "isNew": false, "url": "https://crowncoinscasino.com"},
     {"id": "zula", "note": "Instant free credit on phone & email verify.", "n": "Zula Casino", "sc": 10.0, "w": "10 SC", "t": "A", "daily": "High", "speed": "Normal", "slow": 14, "promo": "Med", "cash": "$50", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": true, "parent": "Priority Play, SCPS LLC", "loc": "USA - Delaware", "isNew": false, "url": "https://www.zulacasino.com"},
     {"id": "acebet", "n": "AceBet", "note": "Free SC on sign-up. Any purchase offer is optional, and you don't need it to play.", "sc": 10.0, "w": "10 SC", "t": "A", "daily": "Med", "speed": "Fast", "slow": 5, "promo": "Med", "cash": "$50", "gift": "-", "crypto": "$50", "vip": "Yes", "vipGC": true, "parent": "Trey Mark Services Ltd", "loc": "Cyprus", "isNew": true, "url": "https://acebet.cc"},
@@ -217,7 +217,9 @@
   }
   function launchHTML(c) {
     if (c.linkDown) return '<span class="go is-down" aria-disabled="true">Link down</span>';
-    return `<a class="go" href="${esc(c.url)}" target="_blank" rel="${rel(c)}">Launch Casino ↗</a>`;
+    const stake = c.url === STAKE;
+    const label = stake ? `Claim ${bonus(c)} ↗` : 'Launch Casino ↗';
+    return `<a class="go ${stake ? 'orange' : ''}" href="${esc(c.url)}" target="_blank" rel="${rel(c)}">${label}</a>`;
   }
   const SPEED = { Instant: 0, Fast: 1, Normal: 2, Slow: 3 };
   const fmt = n => {
@@ -226,7 +228,6 @@
   };
   const sumSc = list => Math.round(list.reduce((s, c) => s + (Number(c.sc) || 0), 0) * 10) / 10;
   const bonus = c => (c.sc ? `${fmt(c.sc)} SC` : c.w);
-  const signupPhrase = c => (c.sc ? `${bonus(c)} free on signup` : (c.w || 'See site'));
   const shortName = n => n.replace(/ Casino$/, '');
   /* Home "top 3" and the casinos podium: the directory order (referral links first). */
   const featured = n => casinos.slice(0, n);
@@ -334,7 +335,7 @@
       ${c.isNew ? `<span class="sticker new${c.aff ? ' s2' : ''}">NEW</span>` : (!c.aff && opts.sticker && c.daily === 'High' ? '<span class="sticker daily">DAILY $</span>' : '')}
       <div class="card-head"><div class="ch-l"><span class="mono" style="--h:${hue(c)}">${mono(c.n)}</span><h4>${c.n}</h4></div><span class="tier ${c.t.toLowerCase()}">TIER ${c.t}</span></div>
       <div class="speed sp-${c.speed.toLowerCase()}">⚡ ${c.speed} redeem</div>
-      <div class="reward"><span class="amt${c.sc ? '' : ' alt'}">${c.sc ? bonus(c) : c.w}</span>${c.sc ? '<span class="lbl">free on signup</span>' : ''}</div>
+      <div class="reward"><span class="amt${c.sc ? '' : ' alt'}">${bonus(c)}</span><span class="lbl">free on signup</span></div>
       <p class="note">${note}</p>
       <div class="bar" aria-hidden="true"><i style="--w:${Math.max(8, (c.sc / (figures().max || 1)) * 100)}%"></i></div>
       <details class="intel"><summary>Full intel</summary>
@@ -387,11 +388,14 @@
       el.textContent = CONTACT_EMAIL;
       if (el.tagName === 'A') el.href = `mailto:${CONTACT_EMAIL}`;
     });
-    const paid = casinos.filter(c => c.sc > 0).sort((a, b) => b.sc - a.sc);
+    const top3 = featured(3);
     const b1 = $('#badge1'), b2 = $('#badge2'), b3 = $('#badge3');
-    if (b1 && paid[0]) b1.innerHTML = `+${fmt(paid[0].sc)} SC<small>${shortName(paid[0].n)}</small>`;
-    if (b2 && paid[1]) b2.innerHTML = `+${fmt(paid[1].sc)} SC<small>${shortName(paid[1].n)}</small>`;
-    if (b3 && paid[0]) b3.textContent = `🔥 Tier ${paid[0].t}`;
+    if (b1 && top3[0]) b1.innerHTML = `+${fmt(top3[0].sc)} SC<small>${shortName(top3[0].n)}</small>`;
+    if (b2 && top3.length > 1) {
+      const rest = top3.slice(1).reduce((best, c) => (c.sc > best.sc ? c : best));
+      b2.innerHTML = `+${fmt(rest.sc)} SC<small>${shortName(rest.n)}</small>`;
+    }
+    if (b3 && top3[0]) b3.textContent = `🔥 Tier ${top3[0].t}`;
   }
 
   /* ---------- shared chrome ---------- */
@@ -408,7 +412,7 @@
         <span class="cb-say" aria-hidden="true">${page === 'broke' ? 'Pockets empty. Hustle full. 😢' : 'Yo, <b data-username="homie">homie</b> 🐵'}</span>
       </header>
       <div class="ticker" aria-label="Featured bonuses"><div class="ticker-track" id="ticker"></div></div>`);
-    const tick = casinos.slice(0, 8).map(c => c.sc ? `<span>🔥 ${c.n} <b>${bonus(c)} FREE</b></span>` : `<span>🔥 ${c.n}</span>`).join('');
+    const tick = casinos.slice(0, 8).map(c => `<span>🔥 ${c.n} <b>${bonus(c)} FREE</b></span>`).join('');
     $('#ticker').innerHTML = tick + tick;
 
     const tabs = [['home', 'index.html', '🏠', 'Home'], ['casinos', 'casinos.html', '🎰', 'Casinos'], ['learn', 'learn.html', '🎓', 'Rookie'], ['profile', 'profile.html', '👤', 'Profile'], ['broke', 'broke.html', '💥', 'Broke']];
@@ -588,11 +592,12 @@
       });
       Promise.all(done).then(() => {
         spinning = false; btn.disabled = false; btn.textContent = 'SPIN AGAIN';
+        const stake = c.url === STAKE && !c.linkDown;
         const go = c.linkDown
           ? '<span class="go is-down" aria-disabled="true">Link down</span>'
-          : `<a class="go" href="${esc(c.url)}" target="_blank" rel="${rel(c)}">Claim at ${esc(c.n)} ↗</a>`;
+          : `<a class="go ${stake ? 'orange' : ''}" href="${esc(c.url)}" target="_blank" rel="${rel(c)}">Claim at ${esc(c.n)} ↗</a>`;
         res.innerHTML = `<div class="win"><div class="w-t">${jackpot ? 'JACKPOT! ' : 'YOUR PICK: '}${esc(c.n)}</div>
-          <div class="w-s">${esc(signupPhrase(c))} · Tier ${c.t} · ${c.speed} redeem</div>
+          <div class="w-s">${bonus(c)} free on signup · Tier ${c.t} · ${c.speed} redeem</div>
           ${go}</div>`;
         res.classList.add('show');
         const r = root.querySelector('.reels').getBoundingClientRect();
@@ -807,7 +812,7 @@
       go.hidden = true;
     } else {
       msg.textContent = 'Back already? Grab your next free coins here.';
-      who.textContent = `${next.n} · ${signupPhrase(next)}`;
+      who.textContent = `${next.n} · ${bonus(next)} free`;
       go.hidden = false;
       go.href = next.url;
       go.target = '_blank';
@@ -942,7 +947,7 @@
 
   paintFigures();
   window.CC = {
-    rel, relTokens, AFFILIATES, AFFILIATES_EXTRA, affFirst, bonus, signupPhrase, SPEED, hue, mono, STAKE, casinos,
+    rel, relTokens, AFFILIATES, AFFILIATES_EXTRA, affFirst, bonus, SPEED, hue, mono, STAKE, casinos,
     ready, urlDead, tagLink,
     tracker, setClaimed, resetToday, isClaimed, paintClaims,
     get count() { return figures().count; },
