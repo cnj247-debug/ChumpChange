@@ -26,38 +26,90 @@
 </head>
 <body data-page="casinos">
 <div class="wrap">
-  <!-- The Strip: the sideways marquees. "New this week" stays further down. -->
-  <section class="strip-lead" aria-label="The Strip">
-    <h1 class="strip-kicker">The Strip</h1>
-    <div class="marq" aria-hidden="true"><div class="marq-track" id="marq1"></div></div>
-    <div class="marq rev" aria-hidden="true"><div class="marq-track" id="marq2"></div></div>
-  </section>
-
-  <section class="picks" id="invites">
-    <h2 class="picks-title">Choose from my fave picks</h2>
-    <div class="invites" id="invites-list"></div>
-  </section>
-
-  <section class="casino-block" aria-label="Casino platforms">
-    <div class="sec-head"><h2>Every casino</h2><span class="count-pill"><b id="shown">…</b> showing</span></div>
-    <div class="controls">
-      <label class="search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Search casinos…" aria-label="Search casinos"></label>
-      <div class="chips" role="group" aria-label="Sort casinos">
-        <button class="chip active" data-sort="all">All</button>
-        <button class="chip" data-sort="free">Most freeplay</button>
-        <button class="chip" data-sort="speed">Fastest cashout</button>
-        <button class="chip" data-sort="new">New</button>
-        <button class="chip" data-sort="tier">Tier S &amp; A</button>
-        <button class="chip" data-sort="daily">High daily</button>
-      </div>
+  <div class="strip-top">
+  <!-- NEON SIGN -->
+  <header class="strip-sign">
+    <div class="sign rv">
+      <span class="sign-top">WELCOME TO</span>
+      <h1 class="logo" aria-label="The Chump Strip"><span class="w1" data-letters="0">THE</span><span class="w2" data-letters="3">STRIP</span></h1>
+      <span class="sign-sub"><span data-n>…</span> casinos · <b data-count="total">…</b> free SC · open 24/7</span>
     </div>
-    <div class="casino-list" id="allList"></div>
-    <p class="empty" id="empty" hidden>No casinos match that. Try another name.</p>
-    <p class="aff-note"><b>Affiliate disclosure:</b> some of these are referral links. If you sign up through one, I may get a bonus or commission from the casino, and it never costs you extra. 18+ (21+ where required). Sweepstakes: no purchase necessary, void where prohibited. Play responsibly, 1-800-GAMBLER.</p>
-  </section>
+  </header>
+  </div>
+
+  <!-- DOUBLE MARQUEE -->
+  <div class="marq" aria-hidden="true"><div class="marq-track" id="marq1"></div></div>
+  <div class="marq rev" aria-hidden="true"><div class="marq-track" id="marq2"></div></div>
 
   <div id="hustle"></div>
   <div id="newweek"></div>
+
+  <!-- JACKPOT BOARD -->
+  <section class="jp rv">
+    <div class="jp-main">
+      <span class="jp-label">🎰 Free Sweeps Coins on the board</span>
+      <div class="odometer" id="odo" aria-label="Free Sweeps Coins total"></div>
+    </div>
+    <div class="jp-mini">
+      <div><b data-count="max">…</b><small>Biggest bonus (SC)</small></div>
+      <div><b data-count="fast">…</b><small>Instant/fast cashout</small></div>
+      <div><b data-count="tierSA">…</b><small>Tier S &amp; A spots</small></div>
+      <div><b>$0</b><small>To claim them all</small></div>
+    </div>
+  </section>
+
+  <!-- PODIUM -->
+  <section class="block podium-wrap">
+    <div class="block-head rv"><span class="kicker">Top of the strip</span><h2>The <span>big three.</span></h2></div>
+    <div class="podium" id="podium"></div>
+  </section>
+
+  <!-- INVITE LINKS -->
+  <section class="block" id="invites">
+    <div class="block-head rv"><span class="kicker">Chump's picks</span><h2>Sign up through <span>my invite links.</span></h2></div>
+    <div class="invites" id="invites-list"></div>
+    <p class="aff-note rv"><b>Affiliate disclosure:</b> these are my referral links. If you sign up through one, I may get a bonus or commission from the casino, and it never costs you extra. 18+ (21+ where required). Sweepstakes: no purchase necessary, void where prohibited. Play responsibly, 1-800-GAMBLER.</p>
+  </section>
+
+  <!-- BONUS BOARD -->
+  <section class="block">
+    <div class="board rv">
+      <div class="board-head"><span class="dot"></span> BONUS BOARD <span class="live">LIVE OFFERS</span></div>
+      <div class="board-row board-cols"><span>#</span><span>Casino</span><span>Signup</span><span>Daily</span><span>Tier</span><span></span></div>
+      <div id="board"></div>
+    </div>
+  </section>
+
+  <!-- CONTROLS + GRID -->
+  <section class="block">
+    <div class="sec-head"><h3>Every casino on the strip</h3><span class="count-pill"><b id="shown">…</b> showing</span></div>
+    <div class="controls">
+      <label class="search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Search casinos…" aria-label="Search casinos"></label>
+      <div class="chips" role="group" aria-label="Sort casinos">
+        <button class="chip active" data-sort="all">👑 All</button>
+        <button class="chip" data-sort="free">💰 Most freeplay</button>
+        <button class="chip" data-sort="speed">⚡ Fastest cashout</button>
+        <button class="chip" data-sort="new">🆕 New</button>
+        <button class="chip" data-sort="tier">🔥 Tier S &amp; A</button>
+        <button class="chip" data-sort="daily">📅 High daily</button>
+      </div>
+    </div>
+    <div class="grid busy" id="allList"></div>
+    <p class="empty" id="empty" hidden>No casinos match that. Try another name.</p>
+  </section>
+
+  <!-- SLOT -->
+  <section class="block">
+    <div class="slot" id="slot">
+      <div class="slot-head"><h2>Can't pick? <span>Pull the lever.</span></h2><p>We'll spin up a free bonus for you.</p></div>
+      <div class="slot-body">
+        <div class="reels"><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div class="payline" aria-hidden="true"></div></div>
+        <button class="lever" aria-label="Spin the slot machine"><span class="lever-stick"></span><span class="lever-ball"></span></button>
+      </div>
+      <button class="spin-btn">SPIN</button>
+      <div class="slot-result" aria-live="polite"></div>
+    </div>
+  </section>
 
   <section class="block final rv">
     <h2>Out of coins? <span>Broke Mode's got you.</span></h2>
@@ -70,12 +122,9 @@
 <script>
 document.addEventListener('DOMContentLoaded', async () => {
   await CC.ready;
-  const { $, $$, casinos, card, reveal } = CC;
+  const { $, $$, casinos, card, reveal, slot, hue, mono } = CC;
 
-  const m1 = casinos.map(c => `<span class="mq">${c.n}</span><span class="mq-star">★</span>`).join('');
-  const m2 = casinos.map(c => `<span class="mq2">${c.sc ? CC.bonus(c) + ' FREE @ ' : ''}${c.n.toUpperCase()}</span><span class="mq-star">★</span>`).join('');
-  $('#marq1').innerHTML = m1 + m1; $('#marq2').innerHTML = m2 + m2;
-
+  /* invite links (every filled-in referral, plus any extra invite codes). A dead URL stays visible and muted. */
   const inv = casinos.filter(c => (CC.AFFILIATES[c.id] || '').trim()).map(c => ({ n: c.n, url: CC.AFFILIATES[c.id].trim() }))
     .concat(CC.AFFILIATES_EXTRA.map(x => ({ n: x.label, url: x.url })));
   $('#invites-list').innerHTML = inv.map(x => {
@@ -84,7 +133,48 @@ document.addEventListener('DOMContentLoaded', async () => {
     return `${t.open}<b>${x.n}</b><span>${dead ? 'Link down' : 'Join ↗'}</span>${t.close}`;
   }).join('');
 
-  /* list */
+  /* marquees */
+  const m1 = casinos.map(c => `<span class="mq" style="--h:${hue(c)}">${c.n}</span><span class="mq-star">★</span>`).join('');
+  const m2 = casinos.map(c => `<span class="mq2">${c.sc ? CC.bonus(c) + ' FREE @ ' : ''}${c.n.toUpperCase()}</span><span class="mq-star">◆</span>`).join('');
+  $('#marq1').innerHTML = m1 + m1; $('#marq2').innerHTML = m2 + m2;
+
+  /* odometer */
+  const totalText = CC.fmt(CC.total);
+  const digits = totalText.split('');
+  $('#odo').setAttribute('aria-label', `${totalText} free Sweeps Coins`);
+  $('#odo').innerHTML = digits.map(d => d === '.' ? '<span class="odo-dot">.</span>' :
+    `<span class="odo-d"><span class="odo-strip" data-v="${d}">${[...Array(20)].map((_, i) => `<span>${i % 10}</span>`).join('')}</span></span>`).join('') + '<span class="odo-unit">SC</span>';
+  $$('.odo-strip').forEach(s => { s.style.transform = `translateY(-${(10 + Number(s.dataset.v))}em)`; });
+
+  /* podium: same three as the home page "start here" list */
+  const top = CC.featured(3), order = [1, 0, 2];
+  $('#podium').innerHTML = order.map(i => {
+    const c = top[i];
+    const t = CC.tagLink(c.url, { className: `pod p${i + 1} rv`, dead: c.linkDown, style: `--d:${[150, 0, 300][i]}ms` });
+    return `${t.open}
+      ${i === 0 ? '<span class="crown">👑</span>' : ''}
+      <span class="mono big" style="--h:${hue(c)}">${mono(c.n)}</span>
+      <b class="pod-n">${c.n}</b>
+      <span class="pod-sc">${CC.bonus(c)}</span>
+      <span class="pod-stand"><em>${i + 1}</em></span>
+    ${t.close}`;
+  }).join('');
+
+  /* bonus board */
+  $('#board').innerHTML = casinos.map((c, i) => {
+    const t = CC.tagLink(c.url, { className: 'board-row flip', dead: c.linkDown, style: `--d:${i * 70}ms` });
+    return `${t.open}
+      <span class="b-rank">${String(i + 1).padStart(2, '0')}</span>
+      <span class="b-name"><span class="mono sm" style="--h:${hue(c)}">${mono(c.n)}</span>${c.n}</span>
+      <span class="b-sc">${CC.bonus(c)}</span>
+      <span class="b-daily ${c.daily === 'High' ? 'hi' : ''}">${c.daily.toUpperCase()}</span>
+      <span class="b-tier t-${c.t.toLowerCase()}">${c.t}</span>
+      <span class="b-go">${c.linkDown ? 'DOWN' : 'GO ›'}</span>
+    ${t.close}`;
+  }).join('');
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { $$('.flip').forEach(r => r.classList.add('on')); o.disconnect(); } }), { threshold: 0.1 }).observe($('#board'));
+
+  /* grid */
   let mode = 'all';
   function render() {
     const q = $('#q').value.trim().toLowerCase();
@@ -95,7 +185,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (mode === 'tier') list = list.filter(c => c.t !== 'B');
     if (mode === 'daily') list = list.filter(c => c.daily === 'High');
     if (q) list = list.filter(c => c.n.toLowerCase().includes(q));
-    $('#allList').innerHTML = list.map((c, i) => card(c, i, { compact: true })).join('');
+    $('#allList').innerHTML = list.map((c, i) => card(c, i, { sticker: true })).join('');
     $('#shown').textContent = list.length;
     $('#empty').hidden = list.length > 0;
     reveal();
@@ -103,6 +193,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   $$('.chip').forEach(ch => ch.addEventListener('click', () => { $$('.chip').forEach(x => x.classList.remove('active')); ch.classList.add('active'); mode = ch.dataset.sort; render(); }));
   $('#q').addEventListener('input', render);
   render();
+  slot($('#slot'));
 });
 </script>
 </body>
