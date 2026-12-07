@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>All Casinos · Chump Change</title>
 <meta name="description" content="Every sweepstakes casino with free Sweeps Coins on signup, ranked by freeplay and rating. No purchase necessary. Prizes aren't guaranteed.">
-<meta name="theme-color" content="#FF1493">
+<meta name="theme-color" content="#14063f">
 <meta property="og:title" content="All Casinos · Chump Change">
 <meta property="og:description" content="Every sweepstakes casino with free Sweeps Coins on signup, ranked by freeplay and rating.">
 <meta property="og:image" content="https://chumpchange.win/assets/mascot1.jpg">
@@ -27,6 +27,10 @@
 <body data-page="casinos">
 <div class="wrap">
   <div class="strip-top">
+  <figure class="jp-art">
+    <img src="assets/art-jackpot-top.jpg" alt="Chump Change chimp celebrating a jackpot" width="464" height="752">
+    <span class="shine" aria-hidden="true"></span>
+  </figure>
   <!-- NEON SIGN -->
   <header class="strip-sign">
     <div class="sign rv">
@@ -135,7 +139,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   /* marquees */
   const m1 = casinos.map(c => `<span class="mq" style="--h:${hue(c)}">${c.n}</span><span class="mq-star">★</span>`).join('');
-  const m2 = casinos.map(c => `<span class="mq2">${c.sc ? CC.bonus(c) + ' FREE @ ' : ''}${c.n.toUpperCase()}</span><span class="mq-star">◆</span>`).join('');
+  const m2 = casinos.map(c => `<span class="mq2">${CC.bonus(c)} FREE @ ${c.n.toUpperCase()}</span><span class="mq-star">◆</span>`).join('');
   $('#marq1').innerHTML = m1 + m1; $('#marq2').innerHTML = m2 + m2;
 
   /* odometer */
