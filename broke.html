@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Broke Mode · Chump Change</title>
 <meta name="description" content="Broke Mode: the $0 game plan for stacking free Sweeps Coins. Signup bonuses, daily drops and a tracker so you never miss free coins. Entertainment only.">
-<meta name="theme-color" content="#0b1f6b">
+<meta name="theme-color" content="#FFF200">
 <meta property="og:title" content="Broke Mode · Chump Change">
 <meta property="og:description" content="Broke Mode: the $0 game plan for stacking free Sweeps Coins. Signup bonuses, daily drops and a tracker. Entertainment only.">
 <meta property="og:image" content="https://chumpchange.win/assets/mascot1.jpg">
@@ -155,7 +155,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       return `${t.open}
         <span class="td-rank">#${i + 1} today</span>
         <b>${c.n}</b>
-        <span class="td-meta">${lvl(c)} · ${CC.bonus(c)} signup</span>
+        <span class="td-meta">${lvl(c)} · ${CC.signupPhrase(c)}</span>
         <span class="td-go">${c.linkDown ? 'Link down' : 'Claim today ↗'}</span>
       ${t.close}`;
     }).join('');
@@ -197,7 +197,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     return `
     <li class="tr-row ${st.done.includes(c.id) ? 'done' : ''}" data-id="${c.id}" style="--d:${i * 30}ms">
       <button class="tr-check" aria-label="Mark ${c.n} claimed" aria-pressed="${st.done.includes(c.id)}"><span>✓</span></button>
-      <div class="tr-name">${c.n}<small>${CC.bonus(c)} signup · ${lvl(c)}</small></div>
+      <div class="tr-name">${c.n}<small>${CC.signupPhrase(c)} · ${lvl(c)}</small></div>
       ${go.open}${c.linkDown ? 'Down' : 'Claim ↗'}${go.close}
     </li>`;
   }).join('');
