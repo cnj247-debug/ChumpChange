@@ -33,8 +33,8 @@
    "status": "blocked"
   },
   "https://coinz.us": {
-   "detail": "HTTP 200",
-   "status": "ok"
+   "detail": "HTTP 403",
+   "status": "blocked"
   },
   "https://crazycoinscasino.com": {
    "detail": "HTTP 200",
@@ -341,5 +341,5 @@
    "status": "unknown"
   }
  },
- "updated": "2026-12-07"
+ "updated": "2026-12-08"
 }
