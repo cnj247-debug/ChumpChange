@@ -261,7 +261,7 @@
   const RESTRICTED = ['CA', 'NY', 'CT', 'MT', 'NJ', 'NV', 'WA', 'ID', 'MI'];
   const WATCH = ['LA', 'WV', 'TN', 'MD', 'AZ', 'MN', 'KY', 'MS', 'DE', 'RI', 'VT', 'PA'];
   const STATES = 'AL,AK,AZ,AR,CA,CO,CT,DE,DC,FL,GA,HI,ID,IL,IN,IA,KS,KY,LA,ME,MD,MA,MI,MN,MS,MO,MT,NE,NV,NH,NJ,NM,NY,NC,ND,OH,OK,OR,PA,RI,SC,SD,TN,TX,UT,VT,VA,WA,WV,WI,WY'.split(',');
-  /* Same inbox the signup form already emails. */
+  /* Public contact address. Signup itself goes to Brevo. */
   const CONTACT_EMAIL = 'chumpchangecasino@gmail.com';
   const listAnd = arr => arr.length < 2 ? (arr[0] || '') : `${arr.slice(0, -1).join(', ')} and ${arr[arr.length - 1]}`;
 
