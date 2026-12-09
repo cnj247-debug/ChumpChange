@@ -240,8 +240,22 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (RESTRICTED.includes(state)) return (err.textContent = `We can't sign up ${state}. Sweepstakes casinos are banned or restricted there.`, sel.focus());
     if (!f.age.checked) return (err.textContent = 'You need to confirm your age to join.', f.age.focus());
     store.set('cc_user', { name, email, state, joined: Date.now() });
+    const welcome = [
+      "You're in. Welcome to Chump Change.",
+      '',
+      "I'm Cassie. You just joined the free directory of social sweepstakes casinos. We round up the free Sweeps Coins signup bonuses so you can play for fun without spending a dime.",
+      '',
+      "Check https://chumpchange.win every damn day. That's where the bonuses, free spins, and deals show up. Casino buttons open in a new tab, so you can bounce right back here and keep stacking.",
+      '',
+      'No purchase necessary. Be 18+ (21+ where required) and play responsibly. A prize is possible. It is never promised.',
+      '',
+      'Go get your free coins.',
+      '',
+      'Cassie',
+      'Chump Change',
+    ].join('\n');
     const fd = new FormData();
-    Object.entries({ name, email, state, age_confirmed: 'yes', daily_emails: 'opted in', page: location.href, signed_up: new Date().toLocaleString(), _subject: `New Chump Change sign-up: ${name} (${state})`, _template: 'table', _captcha: 'false' }).forEach(([k, v]) => fd.append(k, v));
+    Object.entries({ name, email, state, age_confirmed: 'yes', daily_emails: 'opted in', page: location.href, signed_up: new Date().toLocaleString(), _subject: `New Chump Change sign-up: ${name} (${state})`, _template: 'table', _captcha: 'false', _autoresponse: welcome }).forEach(([k, v]) => fd.append(k, v));
     fetch(`https://formsubmit.co/ajax/${CC.CONTACT_EMAIL}`, { method: 'POST', headers: { Accept: 'application/json' }, body: fd }).catch(() => {});
     party();
     toast(`Welcome to the crew, ${name} 🐵`);
