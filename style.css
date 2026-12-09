@@ -951,3 +951,30 @@ body{padding-top:68px}
 .nw.is-down,.td-card.is-down,.invite.is-down,.pod.is-down,.board-row.is-down,.tr-go.is-down{opacity:.55;filter:grayscale(.35);cursor:not-allowed;pointer-events:none}
 .tr-go.is-down{background:#ffffff18;color:var(--mut)}
 @media(prefers-reduced-motion:reduce){.pulse-dot{animation:none}}
+
+/* ===== Telegram buttons ===== */
+.tg-promo{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.tg-btn{display:inline-flex;align-items:center;gap:12px;max-width:100%;padding:10px 20px 10px 10px;border-radius:18px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#229ED9 0%,#2AABEE 45%,#6a3cff 100%);border:2px solid #b6ff2e;box-shadow:0 5px 0 #1a0a5e,0 0 26px #2AABEE88,0 0 0 4px #b6ff2e1f;transition:transform .18s var(--ease),box-shadow .2s}
+.tg-btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 #1a0a5e,0 0 38px #2AABEEcc,0 0 0 4px #b6ff2e33}
+.tg-btn:active{transform:scale(.97)}
+.tg-ico{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#37bbfe,#1e96c8);border:2px solid #ffffffcc;box-shadow:0 0 14px #6fe6ffaa}
+.tg-ico svg{width:26px;height:26px;display:block;transform:translate(-1px,1px)}
+.tg-txt{display:flex;flex-direction:column;line-height:1.15;text-align:left;min-width:0}
+.tg-txt b{font-size:18px;font-weight:900;letter-spacing:.01em;text-shadow:0 2px 0 #0004}
+.tg-txt small{font-size:12.5px;font-weight:700;color:var(--lime);margin-top:3px}
+.tg-sub{display:inline-flex;align-items:center;gap:6px;color:var(--sky);font-weight:800;font-size:14px;text-decoration:underline;text-decoration-color:#6fe6ff66;text-underline-offset:3px;padding:4px 2px}
+.tg-sub:hover{color:var(--lime);text-decoration-color:var(--lime)}
+
+.tg-hero{margin-top:16px}
+.tg-join{grid-column:1/-1;align-items:center;text-align:center;padding-top:18px;border-top:1px dashed #ffffff3a}
+.tg-join-lead{margin:0 0 4px;font-weight:800;font-size:16px;color:#fff}
+.tg-join-lead span{color:var(--gold)}
+.tg-foot{align-items:center;text-align:center;margin:6px 0 22px}
+
+@media(max-width:919px){.tg-hero{align-items:center;text-align:center}}
+@media(max-width:380px){
+  .tg-btn{gap:10px;padding:9px 14px 9px 9px}
+  .tg-ico{width:40px;height:40px}
+  .tg-txt b{font-size:16px}
+  .tg-txt small{font-size:11.5px}
+}
