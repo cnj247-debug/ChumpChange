@@ -122,7 +122,7 @@
         <img class="float join-img" src="assets/mascot2.jpg" alt="Chump Change mascot pointing at bonus buttons" width="640" height="426" loading="lazy">
       </div>
 
-      <form class="join-form" id="joinForm" data-if-guest novalidate>
+      <form class="join-form" id="joinForm" action="https://formsubmit.co/chumpchangecasino@gmail.com" method="POST" data-if-guest novalidate>
         <label>Name or nickname
           <input name="name" required maxlength="24" placeholder="e.g. BigChump" autocomplete="nickname">
         </label>
@@ -137,6 +137,14 @@
         <button class="cta cta-main full" id="joinBtn" type="submit">Create my free account <span>→</span></button>
         <p class="fine">By joining you agree to get our daily free bonus drop emails. Unsubscribe anytime. No spam, no purchase necessary.</p>
         <div class="form-err" id="formErr" role="alert"></div>
+        <input type="hidden" name="age_confirmed" value="yes">
+        <input type="hidden" name="daily_emails" value="opted in">
+        <input type="hidden" name="page" id="joinPage">
+        <input type="hidden" name="signed_up" id="joinSigned">
+        <input type="hidden" name="_subject" id="joinSubject">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_autoresponse" id="joinWelcome">
+        <input type="hidden" name="_next" value="https://chumpchange.win/?joined=1#join">
       </form>
 
       <div class="joined" data-if-user hidden>
@@ -229,7 +237,40 @@ document.addEventListener('DOMContentLoaded', async () => {
   };
   sel.addEventListener('change', syncState);
 
-  $('#joinForm').addEventListener('submit', e => {
+  const WELCOME = [
+    "You're in! Welcome to Chump Change. 🎰",
+    '',
+    'Free Sweeps Coins every day at chumpchange.win. Go get yours.',
+    '',
+    "We're a brand new site with a lot more to come, so bear with us! Got ideas? Send them to chumpchangecasino@gmail.com.",
+    '',
+    'Cassie',
+    '',
+    'No purchase necessary. 18+ (21+ where required). Play responsibly.',
+  ].join('\n');
+  $('#joinWelcome').value = WELCOME;
+
+  const showJoined = u => {
+    if (!u || !u.name) return;
+    document.querySelectorAll('[data-username]').forEach(el => (el.textContent = u.name));
+    document.querySelectorAll('[data-if-user]').forEach(el => (el.hidden = false));
+    document.querySelectorAll('[data-if-guest]').forEach(el => (el.hidden = true));
+  };
+  const justJoined = new URLSearchParams(location.search).get('joined') === '1';
+  const saved = store.get('cc_user', null);
+  if (saved || justJoined) showJoined(saved);
+  if (justJoined && saved) {
+    party();
+    toast(`Welcome to the crew, ${saved.name} 🐵`);
+  }
+  if (justJoined) {
+    const clean = new URL(location.href);
+    clean.searchParams.delete('joined');
+    history.replaceState(null, '', clean.pathname + clean.search + clean.hash);
+  }
+
+  const form = $('#joinForm');
+  form.addEventListener('submit', e => {
     e.preventDefault();
     const f = e.target.elements, err = $('#formErr');
     const name = f.name.value.trim(), email = f.email.value.trim(), state = f.state.value;
@@ -239,29 +280,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!state) return (err.textContent = 'Pick your state.', f.state.focus());
     if (RESTRICTED.includes(state)) return (err.textContent = `We can't sign up ${state}. Sweepstakes casinos are banned or restricted there.`, sel.focus());
     if (!f.age.checked) return (err.textContent = 'You need to confirm your age to join.', f.age.focus());
+    f.name.value = name;
+    f.email.value = email;
     store.set('cc_user', { name, email, state, joined: Date.now() });
-    const welcome = [
-      "You're in. Welcome to Chump Change.",
-      '',
-      "I'm Cassie. You just joined the free directory of social sweepstakes casinos. We round up the free Sweeps Coins signup bonuses so you can play for fun without spending a dime.",
-      '',
-      "Check https://chumpchange.win every damn day. That's where the bonuses, free spins, and deals show up. Casino buttons open in a new tab, so you can bounce right back here and keep stacking.",
-      '',
-      'No purchase necessary. Be 18+ (21+ where required) and play responsibly. A prize is possible. It is never promised.',
-      '',
-      'Go get your free coins.',
-      '',
-      'Cassie',
-      'Chump Change',
-    ].join('\n');
-    const fd = new FormData();
-    Object.entries({ name, email, state, age_confirmed: 'yes', daily_emails: 'opted in', page: location.href, signed_up: new Date().toLocaleString(), _subject: `New Chump Change sign-up: ${name} (${state})`, _template: 'table', _captcha: 'false', _autoresponse: welcome }).forEach(([k, v]) => fd.append(k, v));
-    fetch(`https://formsubmit.co/ajax/${CC.CONTACT_EMAIL}`, { method: 'POST', headers: { Accept: 'application/json' }, body: fd }).catch(() => {});
-    party();
-    toast(`Welcome to the crew, ${name} 🐵`);
-    document.querySelectorAll('[data-username]').forEach(el => (el.textContent = name));
-    document.querySelectorAll('[data-if-user]').forEach(el => (el.hidden = false));
-    document.querySelectorAll('[data-if-guest]').forEach(el => (el.hidden = true));
+    form.action = `https://formsubmit.co/${CC.CONTACT_EMAIL}`;
+    form.method = 'POST';
+    $('#joinPage').value = location.href;
+    $('#joinSigned').value = new Date().toLocaleString();
+    $('#joinSubject').value = `New Chump Change sign-up: ${name} (${state})`;
+    $('#joinWelcome').value = WELCOME;
+    f.age.removeAttribute('name');
+    form.submit();
   });
 });
 </script>
