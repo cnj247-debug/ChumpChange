@@ -969,6 +969,9 @@ body{padding-top:68px}
 .wb-go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border-radius:12px;font-weight:900;font-size:14px;text-decoration:none;color:var(--ink);background:linear-gradient(90deg,var(--sky),var(--lime))}
 .wb-x{flex:0 0 auto;width:44px;height:44px;border:1px solid #ffffff33;border-radius:12px;background:#ffffff14;font-size:18px;line-height:1}
 .fp-updated{margin:0 0 8px;color:var(--mut);font-size:13px;font-weight:700}
+.fp-contact{margin:0 0 10px;font-size:13px;font-weight:700;color:var(--mut)}
+.fp-contact a{color:var(--lime);font-weight:800;text-decoration:none}
+.fp-contact a:hover{text-decoration:underline}
 .fp-updated time{color:#fff}
 .card.link-down{opacity:.78}
 .nw.is-down,.td-card.is-down,.invite.is-down,.pod.is-down,.board-row.is-down,.tr-go.is-down{opacity:.55;filter:grayscale(.35);cursor:not-allowed;pointer-events:none}
