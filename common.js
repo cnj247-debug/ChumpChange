@@ -281,7 +281,7 @@
   const WATCH = ['LA', 'WV', 'TN', 'MD', 'AZ', 'MN', 'KY', 'MS', 'DE', 'RI', 'VT', 'PA'];
   const STATES = 'AL,AK,AZ,AR,CA,CO,CT,DE,DC,FL,GA,HI,ID,IL,IN,IA,KS,KY,LA,ME,MD,MA,MI,MN,MS,MO,MT,NE,NV,NH,NJ,NM,NY,NC,ND,OH,OK,OR,PA,RI,SC,SD,TN,TX,UT,VT,VA,WA,WV,WI,WY'.split(',');
   /* Public contact address. Signup itself goes to Brevo. */
-  const CONTACT_EMAIL = 'chumpchangecasino@gmail.com';
+  const CONTACT_EMAIL = 'cassie@chumpchange.win';
   const listAnd = arr => arr.length < 2 ? (arr[0] || '') : `${arr.slice(0, -1).join(', ')} and ${arr[arr.length - 1]}`;
 
   /* ---------- storage ---------- */
@@ -464,6 +464,7 @@
           <a class="tg-sub" href="https://t.me/ChumpchangeWinbot" target="_blank" rel="noopener">Open Chump Change in Telegram <span aria-hidden="true">→</span></a>
           </div>
           <p class="fp-updated" id="fpUpdated"></p>
+          <p class="fp-contact">Contact: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></p>
           <p class="fp-legal">© <span id="yr"></span> Chump Change · chumpchange.win · All casino names and trademarks belong to their respective owners and are used for identification only. Chump Change is not affiliated with or endorsed by any casino listed unless stated.</p>
         </div>
       </footer>
