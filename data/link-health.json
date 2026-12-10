@@ -65,8 +65,8 @@
    "status": "blocked"
   },
   "https://fortunepurple.com": {
-   "detail": "HTTP 200",
-   "status": "ok"
+   "detail": "HTTP 403",
+   "status": "blocked"
   },
   "https://fortunewins.com": {
    "detail": "HTTP 200",
@@ -81,8 +81,8 @@
    "status": "ok"
   },
   "https://jollysweeps.com": {
-   "detail": "HTTP 200",
-   "status": "ok"
+   "detail": "HTTP 403",
+   "status": "blocked"
   },
   "https://joya.us": {
    "detail": "HTTP 200",
@@ -105,8 +105,8 @@
    "status": "ok"
   },
   "https://luckyhands.com/login?tab=sign-up&code=936ad265-0cf2-4576-b2be-6914487471a0": {
-   "detail": "HTTP 403",
-   "status": "blocked"
+   "detail": "HTTP 200",
+   "status": "ok"
   },
   "https://luckyrush.io": {
    "detail": "HTTP 200",
@@ -137,8 +137,8 @@
    "status": "ok"
   },
   "https://rainbet.us": {
-   "detail": "HTTP 200",
-   "status": "ok"
+   "detail": "HTTP 403",
+   "status": "blocked"
   },
   "https://realprize.com": {
    "detail": "HTTP 200",
@@ -225,16 +225,16 @@
    "status": "blocked"
   },
   "https://www.cardcrush.com": {
-   "detail": "HTTP 200",
-   "status": "ok"
+   "detail": "HTTP 403",
+   "status": "blocked"
   },
   "https://www.cardcrush.com/lp/raf?r=6117fcba%2F118448001": {
-   "detail": "HTTP 200",
-   "status": "ok"
+   "detail": "HTTP 403",
+   "status": "blocked"
   },
   "https://www.cardcrush.com/lp/raf?r=c48a0daa%2F114744153": {
-   "detail": "HTTP 200",
-   "status": "ok"
+   "detail": "HTTP 403",
+   "status": "blocked"
   },
   "https://www.chumbacasino.com": {
    "detail": "HTTP 200",
@@ -253,8 +253,8 @@
    "status": "ok"
   },
   "https://www.hellomillions.com": {
-   "detail": "HTTP 200",
-   "status": "ok"
+   "detail": "HTTP 403",
+   "status": "blocked"
   },
   "https://www.jackpota.com": {
    "detail": "HTTP 200",
@@ -265,8 +265,8 @@
    "status": "ok"
   },
   "https://www.legendz.com": {
-   "detail": "HTTP 200",
-   "status": "ok"
+   "detail": "HTTP 403",
+   "status": "blocked"
   },
   "https://www.lonestarcasino.com/refer/3600478": {
    "detail": "HTTP 200",
@@ -281,16 +281,16 @@
    "status": "ok"
   },
   "https://www.megabonanza.com": {
-   "detail": "HTTP 200",
-   "status": "ok"
+   "detail": "HTTP 403",
+   "status": "blocked"
   },
   "https://www.mojogo.com": {
    "detail": "HTTP 200",
    "status": "ok"
   },
   "https://www.playfame.com": {
-   "detail": "HTTP 200",
-   "status": "ok"
+   "detail": "HTTP 403",
+   "status": "blocked"
   },
   "https://www.pulsz.com": {
    "detail": "HTTP 200",
@@ -309,8 +309,8 @@
    "status": "ok"
   },
   "https://www.spinblitz.com": {
-   "detail": "HTTP 200",
-   "status": "ok"
+   "detail": "HTTP 403",
+   "status": "blocked"
   },
   "https://www.stackrcasino.com": {
    "detail": "HTTP 200",
@@ -341,5 +341,5 @@
    "status": "unknown"
   }
  },
- "updated": "2026-12-09"
+ "updated": "2026-12-10"
 }
