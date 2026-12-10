@@ -76,6 +76,22 @@
   const AFFILIATES_EXTRA = [
     { id: 'cardcrush', label: 'Card Crush (invite #2)', url: 'https://www.cardcrush.com/lp/raf?r=c48a0daa%2F114744153' },
   ];
+  /* CASINO OF THE WEEK
+     To feature a different casino, change `id` to any id in the AFFILIATES map
+     above (the same id used in the casinos array). Set `id` to '' to hide the
+     homepage spotlight. The button does not keep its own URL: it uses that
+     casino's link, which is copied from AFFILIATES, so a new referral is one
+     edit up there. That casino also sorts first among referral listings and
+     gets a small "Casino of the Week" badge. Rewrite lede, headline, sub,
+     disclaimer, and unavailable for the week's offer. */
+  const CASINO_OF_THE_WEEK = {
+    id: 'fortunewins',
+    lede: 'Pockets empty? This week\'s stack showed up anyway.',
+    headline: 'Up to 3M Gold Coins + 7,700 Fortune Coins + 20 free spins in your first week, no purchase needed',
+    sub: 'Day 1: up to 700K GC + 5,700 FC. Redeem from 5,000 FC ($50).',
+    disclaimer: '18+ (21+ where required). No purchase necessary. Not available in all states. Play for fun.',
+    unavailable: ['CA', 'CT', 'DE', 'ID', 'IL', 'IN', 'LA', 'ME', 'MI', 'MT', 'NJ', 'NV', 'NY', 'OK', 'TN', 'WA'],
+  };
   const STAKE = AFFILIATES.stake;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = s => document.querySelector(s);
@@ -142,7 +158,7 @@
     {"id": "cardcrush", "n": "Card Crush", "sc": 0, "w": "2 MC", "t": "B", "daily": "Med", "speed": "Normal", "slow": 12, "promo": "High", "cash": "$75", "gift": "$10", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "Vision NL Limited", "loc": "Isle Of Man", "isNew": true, "url": "https://www.cardcrush.com"},
     {"id": "zumbacards", "n": "Zumba Cards", "sc": 0, "w": "5 Cards", "t": "B", "daily": "Low", "speed": "Normal", "slow": 23, "promo": "Low", "cash": "$100", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "", "loc": "", "isNew": true, "url": "https://www.zumbacards.com"},
     {"id": "luckyhands", "n": "LuckyHands", "sc": 0, "w": "See site", "t": "B", "daily": "Med", "speed": "Instant", "slow": 9, "promo": "Med", "cash": "$50", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "Lucky Hands LLC", "loc": "USA - Delaware", "isNew": false, "url": "https://luckyhands.com"},
-    {"id": "fortunewins", "n": "Fortune Wins", "sc": 0, "w": "3,000 FC", "t": "B", "daily": "High", "speed": "Normal", "slow": 16, "promo": "Med", "cash": "$50", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "Priority Play, Social Gaming LLC", "loc": "USA - Delaware", "isNew": false, "url": "https://fortunewins.com"},
+    {"id": "fortunewins", "n": "Fortune Wins", "sc": 0, "w": "Up to 7,700 FC", "t": "B", "daily": "High", "speed": "Normal", "slow": 16, "promo": "Med", "cash": "$50", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "Priority Play, Social Gaming LLC", "loc": "USA - Delaware", "isNew": false, "url": "https://fortunewins.com", "note": "First week: up to 3M Gold Coins + 7,700 Fortune Coins + 20 free spins, no purchase needed. Day 1: up to 700K GC + 5,700 FC. Redeem from 5,000 FC ($50)."},
     {"id": "fortunepurple", "n": "FortunePurple", "sc": 0, "w": "See site", "t": "B", "daily": "Low", "speed": "Normal", "slow": 15, "promo": "Med", "cash": "$50", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": true, "parent": "Pearl Studio LTD", "loc": "Hong Kong", "isNew": true, "url": "https://fortunepurple.com"},
     {"id": "courtside", "n": "Courtside", "sc": 0, "w": "1,000 Courtside Coins on signup", "t": "B", "daily": "None", "speed": "Fast", "slow": 5, "promo": "Med", "cash": "$50", "gift": "-", "crypto": "-", "vip": "No", "vipGC": false, "parent": "Courtside Games Inc", "loc": "USA - New York", "isNew": true, "url": "https://www.courtside.app"},
     {"id": "chipnwin", "n": "ChipNWin", "sc": 0, "w": "30 Crystals", "t": "B", "daily": "Low", "speed": "Normal", "slow": 16, "promo": "Med", "cash": "$100", "gift": "$50", "crypto": "-", "vip": "Yes", "vipGC": false, "parent": "Games United B.V.", "loc": "USA - Delaware", "isNew": false, "url": "https://chipnwin.com"},
@@ -189,9 +205,12 @@
     c.dateAdded = ORIGINAL_ADDED;
     if (VERIFIED_REDEEM[c.id]) c.redeem = VERIFIED_REDEEM[c.id];
   });
-  /* Referral casinos lead every generated list. `listed` keeps the old order inside each group, even when a page sorts again. */
+  /* Referral casinos lead every generated list. Casino of the Week leads that
+     group, so changing CASINO_OF_THE_WEEK.id also moves that listing to the top.
+     `listed` keeps the old order inside each group, even when a page sorts again. */
   const listed = new Map(casinos.map((c, i) => [c.id, i]));
-  const affFirst = (cmp = () => 0) => (a, b) => (Number(b.aff) - Number(a.aff)) || cmp(a, b) || (listed.get(a.id) - listed.get(b.id));
+  const weekFirst = c => (CASINO_OF_THE_WEEK.id && c.id === CASINO_OF_THE_WEEK.id) ? 0 : 1;
+  const affFirst = (cmp = () => 0) => (a, b) => (Number(b.aff) - Number(a.aff)) || (weekFirst(a) - weekFirst(b)) || cmp(a, b) || (listed.get(a.id) - listed.get(b.id));
   casinos.sort(affFirst());
   /* noopener + sponsored, then any extra tokens already on the link (nofollow, noreferrer). */
   const relTokens = extra => {
@@ -327,14 +346,16 @@
   const hue = c => (casinos.indexOf(c) * 47 + 280) % 360;
   const mono = n => { const w = n.replace(/\.us|Casino|Slots/g, '').trim().split(/\s+/); return w.length > 1 ? (w[0][0] + w[1][0]).toUpperCase() : w[0][0].toUpperCase() + w[0][1].toLowerCase(); };
   function card(c, i, opts = {}) {
-    const note = opts.note && c.note ? c.note : `${c.daily === 'None' ? 'No' : c.daily} daily freebie · Official site`;
+    const week = !!(CASINO_OF_THE_WEEK.id && c.id === CASINO_OF_THE_WEEK.id);
+    const note = (opts.note || week) && c.note ? c.note : `${c.daily === 'None' ? 'No' : c.daily} daily freebie · Official site`;
     const v = x => (x && x !== '-' ? x : '—');
-    return `<article class="card${c.t === 'S' ? ' tier-s' : ''}${c.linkDown ? ' link-down' : ''}" style="--d:${Math.min(i, 8) * 60}ms">
+    return `<article class="card${c.t === 'S' ? ' tier-s' : ''}${c.linkDown ? ' link-down' : ''}${week ? ' card-week' : ''}" style="--d:${Math.min(i, 8) * 60}ms">
       ${opts.rank ? `<span class="rank">${i + 1}</span>` : ''}
       ${c.aff ? '<span class="sticker hot">HOT</span>' : ''}
       ${c.isNew ? `<span class="sticker new${c.aff ? ' s2' : ''}">NEW</span>` : (!c.aff && opts.sticker && c.daily === 'High' ? '<span class="sticker daily">DAILY $</span>' : '')}
       <div class="card-head"><div class="ch-l"><span class="mono" style="--h:${hue(c)}">${mono(c.n)}</span><h4>${c.n}</h4></div><span class="tier ${c.t.toLowerCase()}">TIER ${c.t}</span></div>
       <div class="speed sp-${c.speed.toLowerCase()}">⚡ ${c.speed} redeem</div>
+      ${week ? '<span class="cotw-badge">Casino of the Week</span>' : ''}
       <div class="reward"><span class="amt${c.sc ? '' : ' alt'}">${bonus(c)}</span><span class="lbl">free on signup</span></div>
       <p class="note">${note}</p>
       <div class="bar" aria-hidden="true"><i style="--w:${Math.max(8, (c.sc / (figures().max || 1)) * 100)}%"></i></div>
@@ -723,6 +744,34 @@
     </section>`;
     dressRoot(root);
   }
+  /* Homepage spotlight. The button href is c.url, already replaced by AFFILIATES[id]. */
+  function paintCasinoOfTheWeek() {
+    const root = document.getElementById('cotw');
+    if (!root) return;
+    const cfg = CASINO_OF_THE_WEEK || {};
+    const id = String(cfg.id || '').trim();
+    const c = id && casinos.find(x => x.id === id);
+    if (!c) { root.innerHTML = ''; return; }
+    const states = Array.isArray(cfg.unavailable) ? cfg.unavailable.map(s => String(s).trim()).filter(Boolean) : [];
+    const t = tagLink(c.url, { className: 'cta cta-main cotw-cta', dead: c.linkDown });
+    const label = c.linkDown ? 'Link down' : `Claim ${esc(c.n)} <span>→</span>`;
+    const where = states.length ? `<p class="cotw-where"><b>Not available in</b> ${esc(states.join(', '))}.</p>` : '';
+    root.innerHTML = `<section class="cotw" aria-label="Casino of the Week">
+      <div class="cotw-main">
+        <div class="cotw-copy">
+          <p class="cotw-flag">Casino of the Week</p>
+          ${cfg.lede ? `<p class="cotw-lede">${esc(cfg.lede)}</p>` : ''}
+          <h2 class="cotw-name">${esc(c.n)}</h2>
+          <p class="cotw-bonus">${esc(cfg.headline || c.w || '')}</p>
+          ${cfg.sub ? `<p class="cotw-sub">${esc(cfg.sub)}</p>` : ''}
+        </div>
+        ${t.open}${label}${t.close}
+      </div>
+      ${cfg.disclaimer ? `<p class="cotw-fine">${esc(cfg.disclaimer)}</p>` : ''}
+      ${where}
+    </section>`;
+    dressRoot(root);
+  }
   const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
   /* data/deals.json is an array of
      {casino, title, details, link, expires, added, source}.
@@ -929,6 +978,7 @@
     paintHustle();
     paintNewWeek();
     paintDeals();
+    paintCasinoOfTheWeek();
     paintFigures();
     initReturn();
     document.addEventListener('change', e => {
