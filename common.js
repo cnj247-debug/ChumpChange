@@ -109,7 +109,7 @@
     { id: 'spinquest', theme: 'sq', kicker: 'SpinQuest', headline: '2 free SC + 100K GC at signup', sub: 'Free coins just for joining. No purchase needed.' },
     { id: 'newluck', theme: 'nl', kicker: 'NewLuck', headline: 'Today: 150,000 GC + 2 SC', sub: 'Tomorrow: +1 SC. Free coins just for joining. No purchase necessary.',
       img: 'assets/ads/newluck-mascot.jpg', imgW: 110, imgH: 104, alt: 'NewLuck fox king mascot: join today for 150,000 GC plus 2 SC, and 1 more SC tomorrow.' },
-    { id: 'zula', theme: 'zu', kicker: 'Zula Casino', headline: 'Up to 120,000 GC + 10 SC', sub: 'Free to join, plus a daily login bonus and free-spin promos. No purchase necessary.' },
+    { id: 'zula', theme: 'zu', kicker: 'Priority Play · Zula Casino', headline: 'Up to 120,000 GC + 10 SC', sub: 'Free to join, plus a daily login bonus and free-spin promos. No purchase necessary.' },
   ];
   /* CLOSED TO NEW SIGNUPS: ids listed here are removed from every list, ad, spin, and count on the site.
      Stake.us stopped taking new people (Dec 10, 2026). To bring one back, delete its id here and restore its
