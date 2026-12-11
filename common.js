@@ -63,7 +63,7 @@
     "cardcrush": 'https://www.cardcrush.com/lp/raf?r=6117fcba%2F118448001', // Card Crush
     "zumbacards": '', // Zumba Cards
     "luckyhands": 'https://luckyhands.com/login?tab=sign-up&code=936ad265-0cf2-4576-b2be-6914487471a0', // LuckyHands
-    "fortunewins": 'https://fortunewins.com/signup/85d938ed-d83d-42fe-8c00-3fc2d6a6cabc', // Fortune Wins
+    "fortunewins": 'https://track.fortunecoins.fun/click?o=1&a=102659&c=16', // Fortune Wins (affiliate)
     "fortunepurple": '', // FortunePurple
     "courtside": '', // Courtside
     "chipnwin": '', // ChipNWin
@@ -75,6 +75,7 @@
   /* Extra referral links for a casino that has a second invite code (shown in "Chump's invite links" on the Casinos page). */
   const AFFILIATES_EXTRA = [
     { id: 'cardcrush', label: 'Card Crush (invite #2)', url: 'https://www.cardcrush.com/lp/raf?r=c48a0daa%2F114744153' },
+    { id: 'fortunewins', label: 'Fortune Wins (invite #2)', url: 'https://fortunewins.com/signup/85d938ed-d83d-42fe-8c00-3fc2d6a6cabc' },
   ];
   /* CASINO OF THE WEEK
      To feature a different casino, change `id` to any id in the AFFILIATES map
