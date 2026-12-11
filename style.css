@@ -849,9 +849,9 @@ body{padding-top:68px}
 .cotw-badge{display:inline-flex;align-items:center;margin-top:8px;font-size:10px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);background:var(--gold);padding:3px 8px;border-radius:999px;box-shadow:0 0 12px #ffc93a77}
 .card-week{border-color:var(--gold);box-shadow:0 8px 24px #0005,0 0 22px #ffc93a33}
 .strip-top{display:grid;gap:4px;justify-items:center;padding-top:16px}
-.jp-art{position:relative;margin:0;width:min(100%,420px);border-radius:24px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 0 0 4px #ffc93a22,0 0 50px #ffc93a66;animation:heroIn 1s var(--ease) both}
-.jp-art img{width:100%;height:auto;max-height:440px;object-fit:cover;object-position:top;display:block;animation:breathe 7s ease-in-out infinite}
-@media(min-width:880px){.strip-top{grid-template-columns:auto 1fr;align-items:center;gap:30px}.jp-art{width:340px}.jp-art img{max-height:none}}
+.jp-art{position:relative;margin:0;width:min(78vw,300px);aspect-ratio:1/1;border-radius:50%;overflow:hidden;border:3px solid var(--gold);box-shadow:0 0 0 4px #ffc93a22,0 0 50px #ffc93a66;animation:heroIn 1s var(--ease) both}
+.jp-art img{width:100%;height:100%;object-fit:cover;display:block;animation:breathe 7s ease-in-out infinite}
+@media(min-width:880px){.strip-top{grid-template-columns:auto 1fr;align-items:center;gap:30px}.jp-art{width:300px}}
 /* speed badge + full intel (sweepsgrail data) */
 .speed{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;margin-top:6px;background:#ffffff14;color:var(--mut)}
 .speed.sp-instant{background:#b6ff2e22;color:var(--lime)}
