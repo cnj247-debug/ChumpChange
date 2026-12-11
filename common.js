@@ -6,7 +6,7 @@
   const AFFILIATES = {
     /* "stake": 'https://stake.us/?c=Chump', // Stake.us: closed to new signups as of Dec 10, 2026 (see CLOSED_TO_NEW). Uncomment to restore. */
     "crowncoins": '', // Crown Coins
-    "zula": '', // Zula Casino
+    "zula": 'https://www.zulacasino.com/signup/0b0b5410-6b88-4a01-bf59-7e5f019ef0ed', // Zula Casino
     "acebet": 'https://acebet.cc/welcome/r/chumpchange', // AceBet
     "sportzino": '', // Sportzino
     "luckylandcasino": '', // LuckyLand Casino
@@ -101,7 +101,7 @@
      Offers: Fortune Wins = site data; Yay = Yay's own affiliate banner; SpinQuest = 2 SC from site data (100K GC per
      SpinQuest reviews); NewLuck = Cassie's own invite card (150,000 GC + 2 SC today, +1 SC tomorrow);
      Zula = zulacasino.com homepage (up to 120,000 GC + 10 SC; 20 free spins was NOT confirmed as a current Zula offer, so it is not claimed).
-     Zula has no referral link yet: set AFFILIATES.zula and this ad uses it automatically. If an offer changes, edit the text here. */
+     Zula uses AFFILIATES.zula (Cassie's Priority Play signup link). If an offer changes, edit the text here. */
   const ADS = [
     { id: 'fortunewins', theme: 'fw', kicker: 'Priority Play · Fortune Wins', headline: 'Up to 7,700 FC + 3M GC + 20 free spins', sub: 'First week: up to 3M Gold Coins + 7,700 Fortune Coins + 20 free spins. No purchase needed.' },
     { id: 'yaycasino', theme: 'yay', kicker: 'Yay Casino', headline: 'Up to 120,000 GC + 12 SC + 20 free spins', sub: 'Free to join. No purchase necessary.',
