@@ -72,7 +72,7 @@
     "newluck": 'https://luck.newluck.net/signup?ref=GCSRM96A', // NewLuck
     "farmspins": 'https://farmspins.com/?referral_code=e1b45772a6257783', // FarmSpins
   };
-  /* Extra referral links for a casino that has a second invite code (shown in "Chump's invite links" on the Casinos page). */
+  /* Extra referral links for a casino that has a second invite code (shown as a small "Invite #2" link inside that casino's card). */
   const AFFILIATES_EXTRA = [
     { id: 'cardcrush', label: 'Card Crush (invite #2)', url: 'https://www.cardcrush.com/lp/raf?r=c48a0daa%2F114744153' },
     { id: 'fortunewins', label: 'Fortune Wins (invite #2)', url: 'https://fortunewins.com/signup/85d938ed-d83d-42fe-8c00-3fc2d6a6cabc' },
@@ -343,6 +343,14 @@
     return `<p class="redeem-v">Redeem: ${bits.join(' · ')}</p>`;
   }
 
+  /* Second invite code for a casino, from AFFILIATES_EXTRA. */
+  function extraInviteHTML(c) {
+    return AFFILIATES_EXTRA.filter(x => x.id === c.id && (x.url || '').trim()).map(x => {
+      const t = tagLink(x.url.trim(), { className: 'invite-2' });
+      return `${t.open}🤝 ${esc(x.label || c.n + ' invite #2')} ↗${t.close}`;
+    }).join('');
+  }
+
   /* ---------- card ---------- */
   const hue = c => (casinos.indexOf(c) * 47 + 280) % 360;
   const mono = n => { const w = n.replace(/\.us|Casino|Slots/g, '').trim().split(/\s+/); return w.length > 1 ? (w[0][0] + w[1][0]).toUpperCase() : w[0][0].toUpperCase() + w[0][1].toLowerCase(); };
@@ -379,6 +387,7 @@
       ${redeemLine(c)}
       <label class="claim"><input type="checkbox" data-claim="${c.id}" ${isClaimed(c.id) ? 'checked' : ''}><span>Claimed today</span></label>
       ${launchHTML(c)}
+      ${extraInviteHTML(c)}
     </article>`;
   }
 

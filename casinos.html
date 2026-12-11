@@ -507,31 +507,9 @@
     </div>
   </section>
 
-  <!-- PODIUM -->
-  <section class="block podium-wrap">
-    <div class="block-head rv"><span class="kicker">Top of the strip</span><h2>The <span>big three.</span></h2></div>
-    <div class="podium" id="podium"></div>
-  </section>
-
-  <!-- INVITE LINKS -->
-  <section class="block" id="invites">
-    <div class="block-head rv"><span class="kicker">Chump's picks</span><h2>Sign up through <span>my invite links.</span></h2></div>
-    <div class="invites" id="invites-list"></div>
-    <p class="aff-note rv"><b>Affiliate disclosure:</b> these are my referral links. If you sign up through one, I may get a bonus or commission from the casino, and it never costs you extra. 18+ (21+ where required). Sweepstakes: no purchase necessary, void where prohibited. Play responsibly, 1-800-GAMBLER.</p>
-  </section>
-
-  <!-- BONUS BOARD -->
-  <section class="block">
-    <div class="board rv">
-      <div class="board-head"><span class="dot"></span> BONUS BOARD <span class="live">LIVE OFFERS</span></div>
-      <div class="board-row board-cols"><span>#</span><span>Casino</span><span>Signup</span><span>Daily</span><span>Tier</span><span></span></div>
-      <div id="board"></div>
-    </div>
-  </section>
-
-  <!-- CONTROLS + GRID -->
-  <section class="block">
-    <div class="sec-head"><h3>Every casino on the strip</h3><span class="count-pill"><b id="shown">…</b> showing</span></div>
+  <!-- ONE CASINO LIST: signup bonuses, filters, referral links -->
+  <section class="block" id="list">
+    <div class="sec-head"><h3>Every casino &amp; signup bonus</h3><span class="count-pill"><b id="shown">…</b> showing</span></div>
     <div class="controls">
       <label class="search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Search casinos…" aria-label="Search casinos"></label>
       <div class="chips" role="group" aria-label="Sort casinos">
@@ -545,6 +523,7 @@
     </div>
     <div class="grid busy" id="allList"></div>
     <p class="empty" id="empty" hidden>No casinos match that. Try another name.</p>
+    <p class="aff-note rv"><b>Affiliate disclosure:</b> cards marked &ldquo;Chump invite link&rdquo; use my referral links. If you sign up through one, I may get a bonus or commission from the casino, and it never costs you extra. 18+ (21+ where required). Sweepstakes: no purchase necessary, void where prohibited. Play responsibly, 1-800-GAMBLER.</p>
   </section>
 
   <!-- SLOT -->
@@ -571,16 +550,7 @@
 <script>
 document.addEventListener('DOMContentLoaded', async () => {
   await CC.ready;
-  const { $, $$, casinos, card, reveal, slot, hue, mono } = CC;
-
-  /* invite links (every filled-in referral, plus any extra invite codes). A dead URL stays visible and muted. */
-  const inv = casinos.filter(c => (CC.AFFILIATES[c.id] || '').trim()).map(c => ({ n: c.n, url: CC.AFFILIATES[c.id].trim() }))
-    .concat(CC.AFFILIATES_EXTRA.map(x => ({ n: x.label, url: x.url })));
-  $('#invites-list').innerHTML = inv.map(x => {
-    const dead = CC.urlDead(x.url);
-    const t = CC.tagLink(x.url, { className: 'invite', dead });
-    return `${t.open}<b>${x.n}</b><span>${dead ? 'Link down' : 'Join ↗'}</span>${t.close}`;
-  }).join('');
+  const { $, $$, casinos, card, reveal, slot, hue } = CC;
 
   /* marquees */
   const m1 = casinos.map(c => `<span class="mq" style="--h:${hue(c)}">${c.n}</span><span class="mq-star">★</span>`).join('');
@@ -594,34 +564,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('#odo').innerHTML = digits.map(d => d === '.' ? '<span class="odo-dot">.</span>' :
     `<span class="odo-d"><span class="odo-strip" data-v="${d}">${[...Array(20)].map((_, i) => `<span>${i % 10}</span>`).join('')}</span></span>`).join('') + '<span class="odo-unit">SC</span>';
   $$('.odo-strip').forEach(s => { s.style.transform = `translateY(-${(10 + Number(s.dataset.v))}em)`; });
-
-  /* podium: same three as the home page "start here" list */
-  const top = CC.featured(3), order = [1, 0, 2];
-  $('#podium').innerHTML = order.map(i => {
-    const c = top[i];
-    const t = CC.tagLink(c.url, { className: `pod p${i + 1} rv`, dead: c.linkDown, style: `--d:${[150, 0, 300][i]}ms` });
-    return `${t.open}
-      ${i === 0 ? '<span class="crown">👑</span>' : ''}
-      <span class="mono big" style="--h:${hue(c)}">${mono(c.n)}</span>
-      <b class="pod-n">${c.n}</b>
-      <span class="pod-sc">${CC.bonus(c)}</span>
-      <span class="pod-stand"><em>${i + 1}</em></span>
-    ${t.close}`;
-  }).join('');
-
-  /* bonus board */
-  $('#board').innerHTML = casinos.map((c, i) => {
-    const t = CC.tagLink(c.url, { className: 'board-row flip', dead: c.linkDown, style: `--d:${i * 70}ms` });
-    return `${t.open}
-      <span class="b-rank">${String(i + 1).padStart(2, '0')}</span>
-      <span class="b-name"><span class="mono sm" style="--h:${hue(c)}">${mono(c.n)}</span>${c.n}</span>
-      <span class="b-sc">${CC.bonus(c)}</span>
-      <span class="b-daily ${c.daily === 'High' ? 'hi' : ''}">${c.daily.toUpperCase()}</span>
-      <span class="b-tier t-${c.t.toLowerCase()}">${c.t}</span>
-      <span class="b-go">${c.linkDown ? 'DOWN' : 'GO ›'}</span>
-    ${t.close}`;
-  }).join('');
-  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { $$('.flip').forEach(r => r.classList.add('on')); o.disconnect(); } }), { threshold: 0.1 }).observe($('#board'));
 
   /* grid */
   let mode = 'all';
