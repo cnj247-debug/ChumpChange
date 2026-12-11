@@ -70,6 +70,9 @@
   <!-- Casino of the Week. Featured id and copy live in CASINO_OF_THE_WEEK in common.js. -->
   <div id="cotw"></div>
 
+  <!-- 5 ads (fortunewins, yaycasino, spinquest, newluck, zula). Edit the ADS block in common.js. -->
+  <div id="ads"></div>
+
   <!-- HERO -->
   <section class="intro">
     <div class="intro-copy">
@@ -214,11 +217,8 @@
     </div>
   </section>
 
-  <!-- TOP 3 -->
-  <section class="block">
-    <div class="sec-head"><h3>Start here: top 3</h3><a class="link" href="casinos.html">See all <span data-n>…</span> →</a></div>
-    <div class="grid" id="homeList"></div>
-  </section>
+  <!-- TODAY'S DAILY BONUSES (changes every day, built in common.js from data/daily.json) -->
+  <div id="daily-list" class="block"></div>
 
   <!-- FAQ -->
   <section class="block">
@@ -245,7 +245,6 @@
 document.addEventListener('DOMContentLoaded', async () => {
   await CC.ready;
   const { $, card, reveal, slot, STATES, RESTRICTED, WATCH, store, party, toast } = CC;
-  $('#homeList').innerHTML = CC.featured(3).map((c, i) => card(c, i, { rank: true, note: true })).join('');
   reveal();
   slot($('#slot'));
 

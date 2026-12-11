@@ -123,13 +123,14 @@ class DirectoryTests(unittest.TestCase):
     def test_parses_referrals_official_and_extra(self):
         casinos, links = maintain.parse_directory()
         ids = {c['id'] for c in casinos}
-        self.assertIn('stake', ids)
+        self.assertNotIn('stake', ids)  # closed to new signups (CLOSED_TO_NEW)
         self.assertIn('farmspins', ids)
         self.assertIn('acebet', ids)
-        self.assertIn('https://stake.us/?c=Chump', links)
+        self.assertNotIn('https://stake.us/?c=Chump', links)
+        self.assertIn('https://acebet.cc/welcome/r/chumpchange', links)
         self.assertIn('https://farmspins.com', links)
         self.assertIn('https://www.cardcrush.com/lp/raf?r=c48a0daa%2F114744153', links)
-        self.assertTrue(any('referral' in label for label in links['https://stake.us/?c=Chump']))
+        self.assertTrue(any('referral' in label for label in links['https://acebet.cc/welcome/r/chumpchange']))
 
     def test_git_dates_match_the_old_manual_list(self):
         casinos, _ = maintain.parse_directory()

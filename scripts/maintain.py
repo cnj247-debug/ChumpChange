@@ -97,6 +97,12 @@ def parse_directory(js=None):
             'welcome': welcome.group(1) if welcome else '',
             'official': url.group(1) if url else '',
         })
+    # Casinos closed to new signups (CLOSED_TO_NEW in common.js) are not tracked, listed, or link-checked.
+    closed = set()
+    m_closed = re.search(r"CLOSED_TO_NEW = new Set\(\[([^\]]*)\]\)", js)
+    if m_closed:
+        closed = set(re.findall(r"'([^']+)'", m_closed.group(1)))
+    casinos = [c for c in casinos if c['id'] not in closed]
     by_id = {c['id']: c for c in casinos}
     links = {}
 

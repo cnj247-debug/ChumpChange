@@ -9,8 +9,11 @@ norm = lambda s: re.sub(r'(casino|social|sweeps|\.us|\.com|\.cc|[^a-z0-9])', '',
 
 def our_casinos():
     js = (ROOT / 'common.js').read_text()
-    return re.findall(r'\{"id": "([^"]+)"[^\n]*?"n": "([^"]+)"', js) + \
-           [(i, n) for n, i in re.findall(r'"n": "([^"]+)"[^\n]*?"id": "([^"]+)"', js)]
+    m = re.search(r"CLOSED_TO_NEW = new Set\(\[([^\]]*)\]\)", js)
+    closed = set(re.findall(r"'([^']+)'", m.group(1))) if m else set()
+    found = re.findall(r'\{"id": "([^"]+)"[^\n]*?"n": "([^"]+)"', js) + \
+            [(i, n) for n, i in re.findall(r'"n": "([^"]+)"[^\n]*?"id": "([^"]+)"', js)]
+    return [(i, n) for i, n in found if i not in closed]
 
 def level(v):
     v = v.strip().upper()

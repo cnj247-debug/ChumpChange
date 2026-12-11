@@ -4,7 +4,7 @@
      Filled-in links replace the normal casino link everywhere on the site.
      Every outbound casino link opens in a new tab with rel="noopener sponsored". */
   const AFFILIATES = {
-    "stake": 'https://stake.us/?c=Chump', // Stake.us
+    /* "stake": 'https://stake.us/?c=Chump', // Stake.us: closed to new signups as of Dec 10, 2026 (see CLOSED_TO_NEW). Uncomment to restore. */
     "crowncoins": '', // Crown Coins
     "zula": '', // Zula Casino
     "acebet": 'https://acebet.cc/welcome/r/chumpchange', // AceBet
@@ -93,14 +93,35 @@
     disclaimer: '18+ (21+ where required). No purchase necessary. Not available in all states. Play for fun.',
     unavailable: ['CA', 'CT', 'DE', 'ID', 'IL', 'IN', 'LA', 'ME', 'MI', 'MT', 'NJ', 'NV', 'NY', 'OK', 'TN', 'WA'],
   };
-  const STAKE = AFFILIATES.stake;
+  /* ADS (homepage row + compact row on the Casinos page). Exactly these 5 casinos, in this order.
+     To change an ad, edit its entry. To add or swap one, add an entry whose `id` is in AFFILIATES.
+     The button link is NEVER typed here: it always comes from AFFILIATES[id] (your referral link).
+     kicker = small top label, headline = the offer, sub = one line under it, theme = color (fw | yay | sq).
+     img/imgW/imgH/alt = optional banner picture (put the file in assets/ads/). Show it at its real size, never stretched.
+     Offers: Fortune Wins = site data; Yay = Yay's own affiliate banner; SpinQuest = 2 SC from site data (100K GC per
+     SpinQuest reviews); NewLuck = Cassie's own invite card (150,000 GC + 2 SC today, +1 SC tomorrow);
+     Zula = zulacasino.com homepage (up to 120,000 GC + 10 SC; 20 free spins was NOT confirmed as a current Zula offer, so it is not claimed).
+     Zula has no referral link yet: set AFFILIATES.zula and this ad uses it automatically. If an offer changes, edit the text here. */
+  const ADS = [
+    { id: 'fortunewins', theme: 'fw', kicker: 'Priority Play · Fortune Wins', headline: 'Up to 7,700 FC + 3M GC + 20 free spins', sub: 'First week: up to 3M Gold Coins + 7,700 Fortune Coins + 20 free spins. No purchase needed.' },
+    { id: 'yaycasino', theme: 'yay', kicker: 'Yay Casino', headline: 'Up to 120,000 GC + 12 SC + 20 free spins', sub: 'Free to join. No purchase necessary.',
+      img: 'assets/ads/yay-banner-120x600.jpg', imgW: 120, imgH: 600, alt: 'Yay Casino: up to 120,000 GC plus 12 SC plus 20 free spins. Free to join, no purchase necessary.' },
+    { id: 'spinquest', theme: 'sq', kicker: 'SpinQuest', headline: '2 free SC + 100K GC at signup', sub: 'Free coins just for joining. No purchase needed.' },
+    { id: 'newluck', theme: 'nl', kicker: 'NewLuck', headline: 'Today: 150,000 GC + 2 SC', sub: 'Tomorrow: +1 SC. Free coins just for joining. No purchase necessary.',
+      img: 'assets/ads/newluck-mascot.jpg', imgW: 110, imgH: 104, alt: 'NewLuck fox king mascot: join today for 150,000 GC plus 2 SC, and 1 more SC tomorrow.' },
+    { id: 'zula', theme: 'zu', kicker: 'Zula Casino', headline: 'Up to 120,000 GC + 10 SC', sub: 'Free to join, plus a daily login bonus and free-spin promos. No purchase necessary.' },
+  ];
+  /* CLOSED TO NEW SIGNUPS: ids listed here are removed from every list, ad, spin, and count on the site.
+     Stake.us stopped taking new people (Dec 10, 2026). To bring one back, delete its id here and restore its
+     AFFILIATES line above. Its row stays in the casinos array below so nothing else needs rebuilding. */
+  const CLOSED_TO_NEW = new Set(['stake']);
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
 
   /* Data from sweepsgrail.com (Nov 29, 2026). Offers change often, check each site. */
   const casinos = [
-    {"id": "stake", "n": "Stake.us", "sc": 0, "w": "Daily bonuses, see site", "t": "S", "daily": "High", "speed": "Instant", "slow": 1, "promo": "Low", "cash": "$50", "gift": "-", "crypto": "$50", "vip": "Yes", "vipGC": true, "parent": "Sweepsteaks Limited", "loc": "Cyprus", "isNew": false, "url": STAKE, "note": "Daily bonuses, see site."},
+    {"id": "stake", "n": "Stake.us", "sc": 0, "w": "Daily bonuses, see site", "t": "S", "daily": "High", "speed": "Instant", "slow": 1, "promo": "Low", "cash": "$50", "gift": "-", "crypto": "$50", "vip": "Yes", "vipGC": true, "parent": "Sweepsteaks Limited", "loc": "Cyprus", "isNew": false, "url": "https://stake.us", "note": "Daily bonuses, see site."},
     {"id": "crowncoins", "n": "Crown Coins", "sc": 2.0, "w": "2 SC", "t": "S", "daily": "High", "speed": "Normal", "slow": 9, "promo": "High", "cash": "$50", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": true, "parent": "Sunflower LTD", "loc": "USA - Delaware", "isNew": false, "url": "https://crowncoinscasino.com"},
     {"id": "zula", "note": "Instant free credit on phone & email verify.", "n": "Zula Casino", "sc": 10.0, "w": "10 SC", "t": "A", "daily": "High", "speed": "Normal", "slow": 14, "promo": "Med", "cash": "$50", "gift": "-", "crypto": "-", "vip": "Yes", "vipGC": true, "parent": "Priority Play, SCPS LLC", "loc": "USA - Delaware", "isNew": false, "url": "https://www.zulacasino.com"},
     {"id": "acebet", "n": "AceBet", "note": "Free SC on sign-up. Any purchase offer is optional, and you don't need it to play.", "sc": 10.0, "w": "10 SC", "t": "A", "daily": "Med", "speed": "Fast", "slow": 5, "promo": "Med", "cash": "$50", "gift": "-", "crypto": "$50", "vip": "Yes", "vipGC": true, "parent": "Trey Mark Services Ltd", "loc": "Cyprus", "isNew": true, "url": "https://acebet.cc"},
@@ -196,6 +217,7 @@
       speedSource: 'https://support.modo.us/en_us/how-long-does-it-take-to-redeem-sc-HJqtAiElzg',
     },
   };
+  for (let i = casinos.length - 1; i >= 0; i--) if (CLOSED_TO_NEW.has(casinos[i].id)) casinos.splice(i, 1);
   casinos.forEach(c => {
     c.officialUrl = c.url;
     const a = (AFFILIATES[c.id] || '').trim();
@@ -237,9 +259,7 @@
   }
   function launchHTML(c) {
     if (c.linkDown) return '<span class="go is-down" aria-disabled="true">Link down</span>';
-    const stake = c.url === STAKE;
-    const label = stake ? `Claim ${bonus(c)} ↗` : 'Launch Casino ↗';
-    return `<a class="go ${stake ? 'orange' : ''}" href="${esc(c.url)}" target="_blank" rel="${rel(c)}">${label}</a>`;
+    return `<a class="go" href="${esc(c.url)}" target="_blank" rel="${rel(c)}">Launch Casino ↗</a>`;
   }
   const SPEED = { Instant: 0, Fast: 1, Normal: 2, Slow: 3 };
   const fmt = n => {
@@ -631,10 +651,9 @@
       });
       Promise.all(done).then(() => {
         spinning = false; btn.disabled = false; btn.textContent = 'SPIN AGAIN';
-        const stake = c.url === STAKE && !c.linkDown;
         const go = c.linkDown
           ? '<span class="go is-down" aria-disabled="true">Link down</span>'
-          : `<a class="go ${stake ? 'orange' : ''}" href="${esc(c.url)}" target="_blank" rel="${rel(c)}">Claim at ${esc(c.n)} ↗</a>`;
+          : `<a class="go" href="${esc(c.url)}" target="_blank" rel="${rel(c)}">Claim at ${esc(c.n)} ↗</a>`;
         res.innerHTML = `<div class="win"><div class="w-t">${jackpot ? 'JACKPOT! ' : 'YOUR PICK: '}${esc(c.n)}</div>
           <div class="w-s">${bonus(c)} free on signup · Tier ${c.t} · ${c.speed} redeem</div>
           ${go}</div>`;
@@ -782,6 +801,92 @@
       ${where}
     </section>`;
     dressRoot(root);
+  }
+  /* ---------- ads ---------- */
+  function paintAds() {
+    ['ads', 'ads-compact'].forEach(rootId => {
+      const root = document.getElementById(rootId);
+      if (!root) return;
+      const compact = rootId === 'ads-compact';
+      const items = ADS.map(a => ({ a, c: casinos.find(x => x.id === a.id) })).filter(x => x.c);
+      root.innerHTML = `<section class="ads${compact ? ' ads-compact' : ''}" aria-label="Sponsored casino offers">
+        <p class="ads-label">Sponsored · my invite links</p>
+        <div class="ads-row">${items.map(({ a, c }) => {
+          const t = tagLink(c.url, { className: 'cta cta-main ad-cta', dead: c.linkDown });
+          const label = c.linkDown ? 'Link down' : `Join ${esc(shortName(c.n))} free <span>→</span>`;
+          const img = !compact && a.img ? `<img class="ad-img" src="${esc(a.img)}" width="${a.imgW}" height="${a.imgH}" alt="${esc(a.alt || c.n)}" loading="lazy" decoding="async">` : '';
+          return `<article class="ad ad-${esc(a.theme)}${img ? ' has-img' : ''}">
+            ${img}
+            <div class="ad-body">
+              <p class="ad-kicker">${esc(a.kicker)}</p>
+              <h3 class="ad-head">${esc(a.headline)}</h3>
+              ${compact ? '' : `<p class="ad-sub">${esc(a.sub)}</p>`}
+              ${t.open}${label}${t.close}
+              <p class="ad-fine">18+ (21+ where required). No purchase necessary. Not available in all states. Sponsored.</p>
+            </div>
+          </article>`;
+        }).join('')}</div>
+      </section>`;
+      dressRoot(root);
+    });
+  }
+
+  /* ---------- today's daily bonuses (homepage) ----------
+     data/daily.json only has each casino's daily-freebie RATING (High/Med/Low) and its signup bonus. It does not have
+     daily login amounts, so none are shown. The list changes every day: 3 "featured today" picks and the order inside
+     each rating tier are shuffled with the calendar date as the seed. Casinos with no daily data are skipped. */
+  const DAILY_MAX = 12;
+  const DAILY_RANK = { High: 0, Med: 1, Low: 2 };
+  function seededRand(seedStr) {
+    let h = 2166136261;
+    for (let i = 0; i < seedStr.length; i++) { h ^= seedStr.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  function shuffleSeeded(list, seed) {
+    const r = seededRand(seed), a = [...list];
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+  /* Pure, so it can be tested: returns [{c, featured}] for a given day string. */
+  function pickDaily(list, dayKey) {
+    const ok = list.filter(c => DAILY_RANK[c.daily] !== undefined && !c.linkDown);
+    const tier = n => shuffleSeeded(ok.filter(c => DAILY_RANK[c.daily] === n), dayKey + ':t' + n);
+    /* my invite links go first inside each tier, then the rest, each group shuffled by the day */
+    const ordered = n => { const t = tier(n); return [...t.filter(c => c.aff), ...t.filter(c => !c.aff)]; };
+    const high = ordered(0), med = ordered(1), low = ordered(2);
+    /* featured today = 3 of my invite-link casinos with a High daily rating, picked by the date (fills from other High ones if fewer than 3) */
+    const featPool = shuffleSeeded(high.filter(c => c.aff), dayKey + ':feat').concat(shuffleSeeded(high.filter(c => !c.aff), dayKey + ':feat2'));
+    const featured = featPool.slice(0, 3);
+    const rest = [...high, ...med, ...low].filter(c => !featured.includes(c));
+    return [...featured.map(c => ({ c, featured: true })), ...rest.map(c => ({ c, featured: false }))].slice(0, DAILY_MAX);
+  }
+  async function paintDailyList() {
+    const root = document.getElementById('daily-list');
+    if (!root) return;
+    const daily = await fetchJSON('data/daily.json');
+    if (daily && daily.casinos) casinos.forEach(c => { const d = daily.casinos[c.id]; if (d && d.daily) c.daily = d.daily; });
+    const picks = pickDaily(casinos.filter(c => !(daily && daily.casinos) || (daily.casinos[c.id] && daily.casinos[c.id].daily)), dayISO());
+    const today = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
+    const upd = daily && /^\d{4}-\d{2}-\d{2}$/.test(daily.updated || '') ? new Date(daily.updated + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
+    if (!picks.length) { root.innerHTML = ''; return; }
+    root.innerHTML = `<section class="dl-sec" aria-label="Today's daily bonuses">
+      <div class="sec-head"><h3>Today's daily bonuses</h3><a class="link" href="broke.html#today">Broke Mode →</a></div>
+      <p class="dl-sub"><b>${esc(today)}</b>${upd ? ` · Updated ${esc(upd)}` : ''} · Top picks change every day. Log in to these for free daily coins.</p>
+      <ol class="dl-list">${picks.map(({ c, featured }, i) => {
+        const t = tagLink(c.url, { className: `dl-row${featured ? ' feat' : ''}`, dead: c.linkDown });
+        const lvl = String(c.daily || '').toLowerCase();
+        return `${t.open}
+          <span class="dl-n">${i + 1}</span>
+          <span class="dl-main"><b>${esc(c.n)}</b>${featured ? '<em class="dl-feat">Featured today</em>' : ''}${c.aff ? '<em class="dl-inv">Chump invite</em>' : ''}<small>Signup: ${esc(bonus(c))}</small></span>
+          <span class="dl-lvl dl-${lvl}">${esc(c.daily)} daily</span>
+          <span class="dl-go">Go ›</span>
+        ${t.close}`;
+      }).join('')}</ol>
+      <p class="aff-note">Daily freebie ratings come from our daily check, not exact amounts. See each casino for today's reward. 18+ (21+ where required). No purchase necessary. Not available in all states.</p>
+      <a class="link dl-all" href="casinos.html">See all <span data-n>…</span> casinos →</a>
+    </section>`;
+    dressRoot(root);
+    paintFigures();
   }
   const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
   /* data/deals.json is an array of
@@ -990,6 +1095,8 @@
     paintNewWeek();
     paintDeals();
     paintCasinoOfTheWeek();
+    paintAds();
+    paintDailyList();
     paintFigures();
     initReturn();
     document.addEventListener('change', e => {
@@ -1015,8 +1122,8 @@
 
   paintFigures();
   window.CC = {
-    rel, relTokens, AFFILIATES, AFFILIATES_EXTRA, affFirst, bonus, SPEED, hue, mono, STAKE, casinos,
-    ready, urlDead, tagLink,
+    rel, relTokens, AFFILIATES, AFFILIATES_EXTRA, affFirst, bonus, SPEED, hue, mono, CLOSED_TO_NEW, casinos,
+    ready, urlDead, tagLink, ADS, pickDaily,
     tracker, setClaimed, resetToday, isClaimed, paintClaims,
     get count() { return figures().count; },
     get total() { return figures().total; },

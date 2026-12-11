@@ -1011,3 +1011,55 @@ body{padding-top:68px}
 /* Second invite link inside a casino card */
 .invite-2{display:block;margin:8px 0 0;text-align:center;font-size:12px;font-weight:800;color:var(--mut);text-decoration:underline;text-underline-offset:3px}
 .invite-2.is-down{opacity:.55;text-decoration:none}
+
+/* ---------- ads ---------- */
+.ads{margin:18px 0 0}
+.ads-label{margin:0 0 8px;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.ads-row{display:grid;gap:12px}
+.ad{position:relative;display:flex;gap:14px;align-items:stretch;padding:16px;border-radius:22px;overflow:hidden;border:2px solid var(--ad-c,var(--gold));box-shadow:0 12px 30px #0007,0 0 28px var(--ad-g,#ffc93a33);background:radial-gradient(260px 160px at 100% -10%,var(--ad-g,#ffc93a44),transparent 70%),linear-gradient(165deg,var(--ad-a,#3a1498),var(--ad-b,#160852))}
+.ad-fw{--ad-c:var(--gold);--ad-g:#ffc93a44;--ad-a:#4a1aa8;--ad-b:#1a0858}
+.ad-yay{--ad-c:#ffe14a;--ad-g:#ffe14a33;--ad-a:#0f2a6b;--ad-b:#070a2e}
+.ad-sq{--ad-c:var(--pink);--ad-g:#ff3bdc44;--ad-a:#5a1496;--ad-b:#1b0650}
+.ad-zu{--ad-c:#3ef0b0;--ad-g:#3ef0b033;--ad-a:#0b4a52;--ad-b:#06202e}
+.ad-nl{--ad-c:#ffb81c;--ad-g:#ffb81c33;--ad-a:#2e2216;--ad-b:#120c06}
+.ad-nl .ad-img{align-self:center}
+.ad-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.ad-kicker{margin:0;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--ad-c)}
+.ad-head{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(20px,5.6vw,26px);line-height:1.08;color:#fff;text-wrap:balance}
+.ad-sub{margin:0;font-weight:700;font-size:14px;line-height:1.35;color:var(--sky)}
+.ad .ad-cta{width:100%;margin-top:6px;min-height:50px;padding:13px 14px;font-size:16px}
+.ad .ad-cta.is-down{background:#ffffff18;color:var(--mut);box-shadow:none;cursor:not-allowed;animation:none}
+.ad .ad-cta.is-down::after{display:none}
+.ad-fine{margin:4px 0 0;font-size:11px;line-height:1.4;font-weight:600;color:var(--mut)}
+.ad-img{flex:none;max-width:none;height:auto;border-radius:12px;align-self:flex-start;box-shadow:0 6px 18px #0009}
+.ad.has-img{align-items:flex-start}
+.ad.has-img .ad-body{align-self:center}
+@media(max-width:380px){.ad-yay .ad-img{width:96px}}
+@media(min-width:760px){.ads-row{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.ads-compact .ads-row{grid-template-columns:repeat(5,1fr)}}
+.ads-compact{margin-top:14px}
+.ads-compact .ad{padding:12px 14px}
+.ads-compact .ad-head{font-size:clamp(17px,4.8vw,20px)}
+.ads-compact .ad-cta{min-height:44px;padding:10px 12px;font-size:15px}
+.ads-compact .ad-fine{font-size:10.5px}
+/* ---------- today's daily bonuses ---------- */
+.dl-sec{margin:0}
+.dl-sub{margin:-4px 0 12px;font-size:13px;font-weight:700;color:var(--mut)}
+.dl-sub b{color:var(--lime)}
+.dl-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dl-row{display:grid;grid-template-columns:30px 1fr auto auto;gap:8px;align-items:center;padding:11px 12px;border-radius:16px;text-decoration:none;color:#fff;background:#ffffff10;border:1px solid #ffffff26;font-weight:700}
+.dl-row.feat{border-color:var(--gold);background:linear-gradient(90deg,#ffc93a22,#ffffff10)}
+.dl-row.is-down{opacity:.55;filter:grayscale(.35);pointer-events:none}
+a.dl-row:hover{border-color:var(--pink)}
+.dl-n{font-family:var(--display);font-size:15px;color:var(--gold);text-align:center}
+.dl-main{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center;min-width:0}
+.dl-main b{font-size:16px;font-weight:900}
+.dl-main small{flex-basis:100%;font-size:12px;font-weight:700;color:var(--mut)}
+.dl-feat,.dl-inv{font-style:normal;font-size:10px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:999px}
+.dl-feat{color:var(--ink);background:var(--gold)}
+.dl-inv{color:var(--ink);background:var(--lime)}
+.dl-lvl{font-size:12px;font-weight:900;white-space:nowrap}
+.dl-lvl.dl-high{color:var(--lime)}.dl-lvl.dl-med{color:var(--gold)}.dl-lvl.dl-low{color:#ff9aa8}
+.dl-go{font-size:13px;font-weight:900;color:var(--sky)}
+.dl-all{display:inline-block;margin-top:10px}
+@media(max-width:440px){.dl-row{grid-template-columns:26px 1fr auto}.dl-go{display:none}}
