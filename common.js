@@ -608,7 +608,7 @@
       <header class="site-head">
         <a class="cb-home" href="index.html" aria-label="Chump Change home">
           <span class="cb-chimp"><img src="assets/${page === 'broke' ? 'chimp-head-broke.jpg' : 'chimp-head.jpg'}" alt="" width="240" height="240"></span>
-          <span class="cb-brand"><span class="cb-word"><span class="w1">CHUMP</span><span class="w2">CHANGE</span></span><span class="cb-tag">Turning chump change into dollar bills</span></span>
+          <span class="cb-brand"><span class="cb-word"><span class="w1">Chump</span><span class="w2">Change</span></span><span class="cb-tag">Turning chump change into dollar bills</span></span>
         </a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
         <nav class="site-menu" id="site-menu" aria-label="Main">
@@ -644,7 +644,7 @@
       <footer class="fine-print">
         <div class="wrap">
           <div class="fp-top">
-            <div class="fp-brand"><span class="w1">CHUMP</span><span class="w2">CHANGE</span><p>Turning chump change into dollar bills.</p></div>
+            <div class="fp-brand"><span class="w1">Chump</span><span class="w2">Change</span><p>Turning chump change into dollar bills.</p></div>
             <nav class="fp-links" aria-label="Footer">
               <a href="index.html">Home</a><a href="learn.html">Rookie School</a><a href="casinos.html">Casinos</a><a href="broke.html">Broke Mode</a><a href="partner.html">Partner With Us</a><a href="feed.html">Feed</a><a href="profile.html">Profile</a><a href="drops.html">Daily Free Drops</a><a href="scores.html">Chump Scores</a><a href="${page === 'home' ? '#join' : 'index.html#join'}">Bonus Alerts</a><a href="privacy.html">Privacy</a>
             </nav>
