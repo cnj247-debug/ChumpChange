@@ -1337,9 +1337,8 @@ img,svg,video{max-width:100%;height:auto}
 .partner-card h2{margin:0 0 6px;font-size:1.25rem}
 .partner-card p{margin:0 0 10px}
 .partner-card .menu-orange{width:100%}
-.talk-card{display:grid;gap:8px}
-.talk-card p{margin:0}
-.talk-card p a{color:var(--gold);font-weight:800}
+.partner-contact{margin:8px 0 0;font-size:12px;font-weight:650;line-height:1.45;color:var(--mut)}
+.partner-contact a{color:var(--mut);font-weight:700;text-decoration:underline}
 .next-up{margin:22px 0 8px}
 .page-app .tabs{bottom:10px}
 .app-hero-sm{padding-bottom:0}
