@@ -37,7 +37,7 @@ Open the casino and edit **Signup bonus** (the words on the row) and **Free Swee
 
 **RTP** and **Volatility** are the same. Type them only when you copied them from that casino's own page. If you don't have a number, leave them blank. The site will say RTP varies by game and point people to Rookie School. Do not guess.
 
-Daily ratings that visitors see in Today's haul are under **Bonuses → Daily bonuses**.
+Daily ratings are under **Bonuses → Daily bonuses**. **Daily free play** is the amount on the row, like `0.3 SC`. Leave it blank when you only have High, Med, or Low. The site then says Daily bonus. Do not guess a number.
 
 ## Deals
 

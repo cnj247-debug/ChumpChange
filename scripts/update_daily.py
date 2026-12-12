@@ -29,8 +29,30 @@ def our_casinos():
     return [(c['id'], c['name']) for c in casinos]
 
 
+RATING_WORDS = {'HIGH', 'MED', 'MEDIUM', 'LOW', 'NONE', '-', '—', '–', 'N/A', 'NA'}
+
+
+def daily_amount_text(*parts):
+    """A daily login amount, only when the cell actually states one.
+
+    SweepsGrail's Daily Freebie column is usually just High, Med, or Low.
+    That rating is not an amount and is not returned here.
+    """
+    for part in parts:
+        text = re.sub(r'\s+', ' ', part or '').replace('\xa0', ' ').strip()
+        if not text:
+            continue
+        cleaned = re.sub(r'^(high|medium|med|low|none)\b[:\s\-]*', '', text, flags=re.I).strip()
+        if not cleaned or cleaned.upper() in RATING_WORDS:
+            continue
+        if not re.search(r'\d', cleaned):
+            continue
+        return cleaned
+    return ''
+
+
 def parse_sweepsgrail_html(html):
-    """Return {normalized name: {name, daily, w}} or None if the table is unusable."""
+    """Return {normalized name: {name, daily, w, dailyAmt}} or None if the table is unusable."""
     table = BeautifulSoup(html or '', 'html.parser').find('table')
     if not table:
         return None
@@ -43,13 +65,17 @@ def parse_sweepsgrail_html(html):
         return None
     src = {}
     for r in rows[1:]:
-        cells = [c.get_text(' ', strip=True) for c in r.find_all(['td', 'th'])]
-        if len(cells) < len(hdr) or not cells[0]:
+        cells = r.find_all(['td', 'th'])
+        if len(cells) < len(hdr) or not cells[0].get_text(' ', strip=True):
             continue
-        src[norm(cells[0])] = {
-            'name': cells[0],
-            'daily': level(cells[col['Daily Freebie']]),
-            'w': cells[col['Welcome Bonus']] or '',
+        name = cells[0].get_text(' ', strip=True)
+        welcome = cells[col['Welcome Bonus']]
+        freebie = cells[col['Daily Freebie']]
+        src[norm(name)] = {
+            'name': name,
+            'daily': level(freebie.get_text(' ', strip=True)),
+            'w': welcome.get_text(' ', strip=True) or '',
+            'dailyAmt': daily_amount_text(freebie.get_text(' ', strip=True), freebie.get('title') or ''),
         }
     if len(src) < 30:
         return None
@@ -90,12 +116,16 @@ def fetch_sweepsgrail():
         if not a or not b:
             row = a or b
         else:
-            row = {'name': a.get('name') or b.get('name'), 'daily': None, 'w': ''}
+            row = {'name': a.get('name') or b.get('name'), 'daily': None, 'w': '', 'dailyAmt': ''}
             if a.get('daily') == b.get('daily'):
                 row['daily'] = a.get('daily')
             if (a.get('w') or '').strip() == (b.get('w') or '').strip():
                 row['w'] = a.get('w') or ''
-        if row and (row.get('daily') or (row.get('w') or '').strip()):
+            amt_a = (a.get('dailyAmt') or '').strip()
+            amt_b = (b.get('dailyAmt') or '').strip()
+            if amt_a and amt_a == amt_b:
+                row['dailyAmt'] = amt_a
+        if row and (row.get('daily') or (row.get('w') or '').strip() or (row.get('dailyAmt') or '').strip()):
             agreed[key] = row
     if len(agreed) < 30:
         print('::warning::The two sweepsgrail reads disagreed too much. No bonus proposal.')
@@ -134,12 +164,17 @@ def main():
             continue
         welcome = (d.get('w') or '').strip()
         rating = d.get('daily') if d.get('daily') in ('High', 'Med', 'Low', 'None') else None
-        row = {'daily': rating or (old_map.get(cid) or {}).get('daily') or '-', 'w': welcome or 'See site', 'sc': sc_amount(welcome) or 0}
-        prev = old_map.get(cid)
+        prev = old_map.get(cid) or {}
+        row = {'daily': rating or prev.get('daily') or '-', 'w': welcome or 'See site', 'sc': sc_amount(welcome) or 0}
+        amt = (d.get('dailyAmt') or '').strip()
+        if amt:
+            row['dailyAmt'] = amt
+        elif prev.get('dailyAmt'):
+            row['dailyAmt'] = prev.get('dailyAmt')
         if prev:
-            for key, label in (('daily', 'daily'), ('w', 'signup')):
-                if prev.get(key) != row[key]:
-                    changes.append({'id': cid, 'n': name, 'field': label, 'from': prev.get(key), 'to': row[key]})
+            for key, label in (('daily', 'daily'), ('w', 'signup'), ('dailyAmt', 'daily free play')):
+                if prev.get(key) != row.get(key) and (prev.get(key) or row.get(key)):
+                    changes.append({'id': cid, 'n': name, 'field': label, 'from': prev.get(key), 'to': row.get(key)})
         out[cid] = row
     keep = changes or [c for c in old.get('changes', []) if isinstance(c, dict) and c.get('day') and c['day'] >= (central_today() - datetime.timedelta(days=3)).isoformat()]
     for c in changes:

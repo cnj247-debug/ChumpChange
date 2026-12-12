@@ -184,7 +184,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const d = byId[c.id];
     if (!d) return;
     if (d.daily) c.daily = d.daily;
-    const amt = [d.dailyAmount, d.dailyPlay, d.login].map(v => String(v || '').trim()).find(v => v && v !== '-' && v !== '—');
+    const amt = [d.dailyAmt, d.dailyAmount, d.dailyPlay, d.login].map(v => String(v || '').trim()).find(v => v && v !== '-' && v !== '—');
     if (amt) c.dailyAmount = amt;
   });
   const rank = { High: 0, Med: 1, Low: 2 };

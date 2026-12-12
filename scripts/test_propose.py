@@ -21,6 +21,24 @@ class ParseTests(unittest.TestCase):
         html += '</table>'
         self.assertIsNone(update_daily.parse_sweepsgrail_html(html))
 
+    def test_rating_is_not_a_daily_amount(self):
+        self.assertEqual(update_daily.daily_amount_text('HIGH'), '')
+        self.assertEqual(update_daily.daily_amount_text('MED', 'Low'), '')
+        self.assertEqual(update_daily.daily_amount_text('HIGH 0.3 SC'), '0.3 SC')
+        self.assertEqual(update_daily.daily_amount_text('1 SC + 5K GC'), '1 SC + 5K GC')
+
+    def test_table_keeps_an_amount_and_ignores_a_rating(self):
+        html = '<table><tr><th>Name</th><th>Welcome Bonus</th><th>Daily Freebie</th></tr>'
+        html += ''.join(
+            f'<tr><td>Place {i}</td><td>1 SC</td><td>{"0.3 SC" if i == 0 else "MED"}</td></tr>'
+            for i in range(32)
+        )
+        html += '</table>'
+        parsed = update_daily.parse_sweepsgrail_html(html)
+        self.assertEqual(parsed[update_daily.norm('Place 0')]['dailyAmt'], '0.3 SC')
+        self.assertEqual(parsed[update_daily.norm('Place 1')]['dailyAmt'], '')
+        self.assertEqual(parsed[update_daily.norm('Place 1')]['daily'], 'Med')
+
     def test_dash_welcome_is_not_verified(self):
         self.assertIsNone(propose_bonuses.verified_welcome('-'))
         self.assertIsNone(propose_bonuses.verified_welcome('See site'))
@@ -35,6 +53,18 @@ class ProposalTests(unittest.TestCase):
         src = {update_daily.norm('Zula Casino'): {'name': 'Zula Casino', 'daily': 'Med', 'w': '10 SC'}}
         items, _records, _daily = propose_bonuses.build_proposal(records, daily, src, TODAY)
         self.assertEqual(items, [])
+
+    def test_daily_amount_is_saved_and_a_blank_does_not_wipe_it(self):
+        records = [casino('zula', 'Zula Casino')]
+        daily = {'casinos': [{'id': 'zula', 'daily': 'Med', 'w': '10 SC', 'sc': 10}], 'changes': []}
+        src = {update_daily.norm('Zula Casino'): {'name': 'Zula Casino', 'daily': 'Med', 'w': '10 SC', 'dailyAmt': '0.3 SC'}}
+        items, _records, new_daily = propose_bonuses.build_proposal(records, daily, src, TODAY)
+        self.assertIn('0.3 SC', items[0]['lines'][0])
+        saved = {row['id']: row for row in new_daily['casinos']}
+        self.assertEqual(saved['zula']['dailyAmt'], '0.3 SC')
+        kept = propose_bonuses.build_proposal(records, new_daily, {update_daily.norm('Zula Casino'): {'name': 'Zula Casino', 'daily': 'Med', 'w': '10 SC', 'dailyAmt': ''}}, TODAY)
+        self.assertEqual(kept[0], [])
+        self.assertEqual(kept[2]['casinos'][0]['dailyAmt'], '0.3 SC')
 
     def test_rating_change_is_described_with_a_source(self):
         records = [casino('zula', 'Zula Casino')]

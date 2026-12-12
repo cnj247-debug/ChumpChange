@@ -169,7 +169,7 @@ content:
             list:
               collapsible:
                 collapsed: true
-                summary: "{id} · {daily} · {w}"
+                summary: "{id} · {daily} · {dailyAmt} · {w}"
             fields:
               - name: id
                 label: Casino id
@@ -184,6 +184,10 @@ content:
                     - {value: Med, label: Medium}
                     - {value: Low, label: Low}
                     - {value: None, label: None}
+              - name: dailyAmt
+                label: Daily free play
+                type: string
+                description: The daily login amount, like 0.3 SC or 1 SC + 5K GC. Leave this blank when the source only says High, Med, or Low.
               - name: w
                 label: Signup bonus on the source
                 type: string

@@ -359,12 +359,13 @@
   function dailyPlayLabel(c) {
     const text = String(c.dailyAmount || '').trim();
     if (!text || text === '-' || text === '—') return 'Daily bonus';
-    return /daily\s*$/i.test(text) ? text : `${text} daily`;
+    if (/daily/i.test(text) || /\+/.test(text) || /\bGC\b/i.test(text)) return text;
+    return `${text} daily`;
   }
   function applyDailyRow(c, d) {
     if (!c || !d) return;
     if (d.daily) c.daily = d.daily;
-    const amt = [d.dailyAmount, d.dailyPlay, d.login].map(v => String(v || '').trim()).find(v => v && v !== '-' && v !== '—');
+    const amt = [d.dailyAmt, d.dailyAmount, d.dailyPlay, d.login].map(v => String(v || '').trim()).find(v => v && v !== '-' && v !== '—');
     if (amt) c.dailyAmount = amt;
   }
   function signupNote(c) {
@@ -387,7 +388,7 @@
       <div class="srow-line">
         <button type="button" class="srow-main" aria-expanded="false" aria-controls="${panelId}">
           <span class="srow-logo" style="--h:${hue(c)}" aria-hidden="true">${esc(mono(c.n))}</span>
-          <span class="srow-name"><span class="srow-label">${esc(c.n)}</span>${c.isNew ? '<em class="srow-new">New</em>' : ''}${c.aff ? '<em class="srow-spon">Sponsored</em>' : ''}</span>
+          <span class="srow-name"><span class="srow-label">${esc(c.n)}</span>${c.isNew ? '<em class="srow-new">New</em>' : ''}</span>
           <span class="srow-amt">${esc(dailyPlayLabel(c))}</span>
         </button>
         ${grab}
@@ -399,9 +400,16 @@
     </li>`;
   }
   function casinoList(list, group) {
-    const rows = floatSponsored(list || []);
+    const rows = list || [];
     if (!rows.length) return '';
-    return `<ol class="srows">${rows.map(c => casinoRow(c, group || 'list')).join('')}</ol>`;
+    const sponsored = [];
+    const rest = [];
+    rows.forEach(c => ((c.aff && !c.linkDown) ? sponsored : rest).push(c));
+    const ol = items => `<ol class="srows">${items.map(c => casinoRow(c, group || 'list')).join('')}</ol>`;
+    let html = '';
+    if (sponsored.length) html += `<p class="srow-group">Sponsored picks</p>${ol(sponsored)}`;
+    if (rest.length) html += ol(rest);
+    return html;
   }
   function bindAccordions() {
     document.addEventListener('click', e => {
@@ -855,9 +863,9 @@
     if (!root) return;
     const s = claimStats();
     const pct = s.all ? Math.round((s.n / s.all) * 100) : 0;
-    root.innerHTML = `<section class="hustle" aria-label="Free SC today">
-      <p class="hustle-lead">You could claim <b>${fmt(s.total)}</b> free SC today</p>
-      <p class="hustle-sub"><b>${fmt(s.claimedSc)}</b> claimed · <b>${fmt(s.left)}</b> still up for grabs</p>
+    root.innerHTML = `<section class="hustle" aria-label="Free signup SC">
+      <p class="hustle-lead">You could claim <b>${fmt(s.total)}</b> free signup SC</p>
+      <p class="hustle-sub"><b>${fmt(s.claimedSc)}</b> claimed · <b>${fmt(s.left)}</b> signup SC still open</p>
       <div class="hustle-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${s.all}" aria-valuenow="${s.n}" aria-label="${s.n} of ${s.all} claimed today"><i style="width:${pct}%"></i></div>
       <p class="hustle-of"><b>${s.n}</b> of <b>${s.all}</b> claimed today</p>
     </section>`;
