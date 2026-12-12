@@ -70,23 +70,27 @@
   <div class="me rv">
     <div class="avatar">🐵</div>
     <div>
-      <div class="me-name"><span data-username="Guest">Guest</span> <span class="me-tag" data-if-user hidden>(Pro Chump)</span></div>
-      <div class="me-sub" id="meSub">No account yet</div>
+      <div class="me-name"><span data-username="Guest">Guest</span> <span class="me-tag" data-if-user hidden>(on the list)</span></div>
+      <div class="me-sub" id="meSub">Browsing as a guest</div>
     </div>
   </div>
+  <section class="panel guest-guide" data-if-guest>
+    <p class="chimp-say">No account needed, homie.</p>
+    <div class="sticker-row"><span>Directory</span><span>Daily Drops</span><span>Scores</span><span>Wallet</span><span>School</span></div>
+    <p class="chimp-say">No casino password. Ever.</p>
+    <details class="tell-more"><summary>Tell me more</summary><p>Guests get the same list, scores, checklist, and wallet. An account is only the Bonus Alerts email. Empty facts stay tucked away. The wallet never leaves this device.</p></details>
+    <a class="cta cta-main" href="index.html#join">Bonus Alerts <span>→</span></a>
+  </section>
+  <div id="wallet"></div>
   <div class="stat-card big-stat rv" data-if-user hidden>
     <div class="stat-label">Claimed in Broke Mode today</div>
     <div class="stat-num"><span id="claimed">0</span><small> / <span data-n>…</span> casinos</small></div>
     <div class="stat-sub">Streak: <b id="pStreak">0</b> 🔥 · <a class="link" href="broke.html#tracker">Open tracker →</a></div>
   </div>
-  <div class="join small rv" data-if-guest>
-    <div class="join-copy"><h2>Make a free account <span>in 10 seconds.</span></h2><p class="muted">Get the Broke Mode tracker, state check and first dibs on new drops.</p></div>
-    <a class="cta cta-main full" href="index.html#join">Create my free account <span>→</span></a>
-  </div>
   <div class="stat-card big-stat rv">
-    <div class="stat-label">Total freeplay available</div>
-    <div class="stat-num"><span data-count="total">…</span><small> SC free</small></div>
-    <div class="stat-sub">Across all <span data-n>…</span> free social sweepstakes platforms. No purchase required. Prizes aren't guaranteed.</div>
+    <div class="stat-label">Free SC on the board</div>
+    <div class="stat-num"><span data-count="total">…</span><small> SC</small></div>
+    <div class="stat-sub">No-deposit only. Prizes ain't guaranteed.</div>
   </div>
   <div class="share rv">
     <div class="share-title">Put your friends on</div>
@@ -106,7 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const since = new Date(u.joined).toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
     $('#meSub').textContent = `${u.state} · member since ${since}` + (RESTRICTED.includes(u.state) ? ' · ⚠️ restricted state' : '');
     const st = store.get('cc_tracker', { day: '', done: [], streak: 0 });
-    $('#claimed').textContent = st.day === new Date().toDateString() ? st.done.length : 0;
+    $('#claimed').textContent = st.day === CC.dayISO() ? st.done.length : 0;
     $('#pStreak').textContent = st.streak || 0;
   }
   $('#copyBtn').addEventListener('click', e => {

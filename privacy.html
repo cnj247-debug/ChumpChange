@@ -78,12 +78,13 @@
       <li>A confirmation that you are 18+ (21+ where required)</li>
     </ul>
     <p>Submitting that form is also how you opt in to daily free-bonus emails. The signup posts your name and email to Brevo, which sends the welcome email. Your state and the age confirmation stay on this device. They are not included in that post.</p>
-    <p>Broke Mode can save which casinos you checked off today, plus a streak count, on this device. The sound button can save whether audio is on. That is a yes/no, not your name.</p>
+    <p>Broke Mode and Daily Free Drops share a checklist of casinos you mark claimed today, plus a streak count, on this device. The sound control in the footer can save whether audio is on. That is a yes/no, not your name.</p>
+    <p>My Chump Wallet can save a casino you pick from the directory, a balance note you type, and a short reminder. That stays in this browser under the key <code>cc_wallet</code>. The wallet never asks for a casino username, password, or email, and it is not sent to us or to Brevo.</p>
 
     <h2>Where it is stored</h2>
     <p>There is no Chump Change account database. Two things happen when you sign up:</p>
     <ul>
-      <li><b>On this device.</b> Your name, email, state, and signup time are saved in this browser's localStorage (the key is <code>cc_user</code>), through the site's own script. The Broke Mode tracker (<code>cc_tracker</code>) and the sound setting (<code>cc_sound</code>) stay in localStorage too. That data stays in the browser unless you sign out, clear site data, or we remove it. Signing out deletes the account copy on this device. It does not delete the tracker, and it does not unsend anything already emailed.</li>
+      <li><b>On this device.</b> Your name, email, state, and signup time are saved in this browser's localStorage (the key is <code>cc_user</code>), through the site's own script. The checklist (<code>cc_tracker</code>), the sound setting (<code>cc_sound</code>), and My Chump Wallet (<code>cc_wallet</code>) stay in localStorage too. That data stays in the browser unless you sign out, clear site data, or we remove it. Signing out deletes the account copy on this device. It does not delete the tracker or the wallet, and it does not unsend anything already emailed.</li>
       <li><b>On the list, through Brevo.</b> Your name and email are posted to Brevo (<a href="https://www.brevo.com" target="_blank" rel="noopener">brevo.com</a>), which stores them and sends the welcome email. Brevo processes that signup on its servers under its own privacy policy. We do not run a separate user server.</li>
     </ul>
 

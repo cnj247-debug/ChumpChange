@@ -94,9 +94,15 @@
   btn.className = 'snd'; btn.type = 'button'; btn.setAttribute('aria-pressed', 'false'); btn.setAttribute('aria-label', 'Toggle music and sound effects');
   btn.innerHTML = '<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="snd-ico" aria-hidden="true">🎵</span><span class="snd-lab">Sound off</span>';
   btn.addEventListener('click', e => { e.stopPropagation(); setOn(!on); });
+  const place = () => {
+    const dock = document.getElementById('soundDock');
+    if (!dock) return false;
+    btn.classList.add('in-dock');
+    dock.appendChild(btn);
+    return true;
+  };
   const mount = () => {
-    document.body.appendChild(btn);
-    if (!store.get('cc_sound', false)) setTimeout(() => btn.classList.add('nudge'), 2500);
+    if (!place()) document.addEventListener('cc-chrome', () => place(), { once: true });
     // Returning visitors who left sound on: resume on first tap (browsers block autoplay).
     if (store.get('cc_sound', false)) {
       const go = () => { if (!on) setOn(true, false); removeEventListener('pointerdown', go, true); };
