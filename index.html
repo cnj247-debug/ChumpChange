@@ -58,104 +58,71 @@
 <body data-page="home">
 <div class="wrap">
 
-  <!-- TOP ART -->
-  <figure class="top-art">
-    <picture>
-      <source media="(min-width:700px)" srcset="assets/art-banner.jpg">
-      <img src="assets/art-poster-top.jpg" alt="Chump Change chimp holding cash: Turn Chump Change Into Dollar Bills" width="459" height="496">
-    </picture>
-    <span class="shine" aria-hidden="true"></span>
-  </figure>
-
-  <!-- Casino of the Week. Featured id and copy live in CASINO_OF_THE_WEEK in common.js. -->
-  <div id="cotw"></div>
-
-  <!-- 5 ads (fortunewins, yaycasino, spinquest, newluck, zula). Edit the ADS block in common.js. -->
-  <div id="ads"></div>
-
-  <!-- HERO -->
   <section class="intro">
     <div class="intro-copy">
-      <span class="eyebrow rv">🐵 Welcome to the hustle, <b data-username="homie">homie</b></span>
-      <h1 class="sr-only">Free Sweeps Coins: Every Sweepstakes Casino No Deposit Bonus</h1>
-      <div class="logo intro-logo" aria-label="Chump Change">
-        <span class="w1" data-letters="0">CHUMP</span><span class="w2" data-letters="5">CHANGE</span>
-      </div>
-      <p class="intro-lead">Your pockets are light. We get it. Chump Change rounds up <b>every free Sweeps Coin bonus</b> at the top sweepstakes casinos so you can play for fun <span class="hl">without spending a dime.</span> A prize is possible. It is never promised.</p>
+      <span class="eyebrow rv">🐵 Hey, <b data-username="homie">homie</b></span>
+      <h1>Sweepstakes bonuses, labeled honestly.</h1>
+      <p class="intro-lead">Your pockets are light. We get it. Chump Change is Cassie’s directory of social casinos. Free no-deposit welcomes are marked free. A price on the welcome is marked a purchase offer. A prize is possible. It is never promised.</p>
       <div class="intro-ctas">
-        <a class="cta cta-main" href="#join" data-if-guest>Create free account <span>→</span></a>
-        <a class="cta cta-main" href="casinos.html" data-if-user hidden>Claim my free coins <span>→</span></a>
-        <a class="cta cta-ghost" href="learn.html">🎓 New here? Start here</a>
-      </div>
-      <div class="tg-promo tg-hero">
-        <a class="tg-btn" href="https://t.me/chumpchange_win" target="_blank" rel="noopener">
-          <span class="tg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" focusable="false"><path fill="#fff" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></span>
-          <span class="tg-txt"><b>Join our Telegram</b><small>Free coins drop daily on Telegram 💸</small></span>
-        </a>
-        <a class="tg-sub" href="https://t.me/ChumpchangeWinbot" target="_blank" rel="noopener">Open Chump Change in Telegram <span aria-hidden="true">→</span></a>
+        <a class="cta cta-main" href="casinos.html">Casino Directory <span>→</span></a>
+        <a class="cta cta-ghost" href="#join">Bonus Alerts</a>
       </div>
       <div class="proof">
-        <div><b data-count="total">…</b><small>SC free to claim</small></div>
+        <div><b data-count="total">…</b><small>free SC on file</small></div>
         <div><b data-count="n">…</b><small>casinos tracked</small></div>
-        <div><b>$0</b><small>needed to start</small></div>
+        <div><b>$0</b><small>to use this site</small></div>
       </div>
       <p class="updated-line" id="updatedLine"><span class="pulse-dot" aria-hidden="true"></span> <span id="updatedText">Daily bonus check</span></p>
     </div>
     <div class="intro-art">
       <div class="hero-art tilt">
-        <img src="assets/art-buttons.jpg" alt="Chump Change chimp pointing at Free Spins, Top Casinos and No Deposit Bonuses" width="763" height="508">
-        <span class="shine" aria-hidden="true"></span>
+        <img src="assets/mascot1.jpg" alt="Chump Change chimp mascot" width="720" height="478">
       </div>
-      <div class="float-badge b1" id="badge1">Free SC<small>top signup</small></div>
-      <div class="float-badge b2" id="badge2">Free SC<small>also up top</small></div>
-      <div class="float-badge b3" id="badge3">Tier list</div>
     </div>
   </section>
 
-  <div id="deals"></div>
-  <div id="hustle"></div>
-  <div id="newweek"></div>
+  <div id="cotw"></div>
+  <div id="daily-list" class="block"></div>
+  <div id="categories" class="block"></div>
+  <div id="stateFinder" class="block"></div>
+  <div id="dropPreview" class="block"></div>
 
-  <!-- REASONS -->
-  <section class="block">
-    <div class="block-head rv">
-      <span class="kicker">Why Chump Change?</span>
-      <h2>Six reasons you <span>need this.</span></h2>
+  <section class="block" id="rookie">
+    <div class="block-head">
+      <span class="kicker">Rookie School</span>
+      <h2>Learn the coins before you chase them.</h2>
     </div>
-    <div class="reasons">
-      <article class="reason rv" style="--d:0ms"><div class="r-ico">🆓</div><h3>$0 to start. Ever.</h3><p>Every casino here hands out free Sweeps Coins just for signing up. No deposit, no card, no catch.</p></article>
-      <article class="reason rv" style="--d:80ms"><div class="r-ico">🗺️</div><h3>Every bonus, one spot</h3><p>Stop digging through <span data-n>…</span> sites. We track the signup freeplay so you see who's dropping the biggest free stack, fast.</p></article>
-      <article class="reason rv" style="--d:160ms"><div class="r-ico">🏆</div><h3>Ranked S, A, B</h3><p>Our tier list tells you where to go first, so your first free coins land at the best spots.</p></article>
-      <article class="reason rv" style="--d:240ms"><div class="r-ico">💥</div><h3>Broke Mode</h3><p>A whole game plan for when you're down to lint. Daily drops, free entries and a tracker to stack coins.</p></article>
-      <article class="reason rv" style="--d:320ms"><div class="r-ico">🎁</div><h3>Real prizes</h3><p>Sweeps Coins you win can be redeemed for real prizes at each casino, under their rules. Gold Coins are just for fun.</p></article>
-      <article class="reason rv" style="--d:400ms"><div class="r-ico">🔒</div><h3>Official links only</h3><p>Every button goes straight to the casino's real site. No sketchy mirrors, no spam, no fake promos. Some are my referral links, flagged as sponsored.</p></article>
+    <div class="tease-grid">
+      <article class="reason"><h3>Two coins</h3><p>Gold Coins are for fun. Sweeps Coins are the ones a casino may redeem, under that casino’s rules.</p></article>
+      <article class="reason"><h3>Volatility</h3><p>Low pays often and small. Medium mixes it up. High goes quiet, then swings. The school lets you run the rides.</p></article>
+      <article class="reason"><h3>Keep it playful</h3><p>The RTP calculator, the spin simulator, and the quiz are still in class. No purchase necessary to study.</p></article>
     </div>
+    <a class="cta cta-ghost" href="learn.html">Open Rookie School <span>→</span></a>
   </section>
 
-  <!-- HOW IT WORKS -->
-  <section class="block">
-    <div class="block-head rv">
-      <span class="kicker">How it works</span>
-      <h2>Three steps. <span>Zero dollars.</span></h2>
+  <section class="block" id="brokeTease">
+    <div class="block-head">
+      <span class="kicker">Broke Mode</span>
+      <h2>Pocket lint is a valid budget.</h2>
     </div>
-    <ol class="steps">
-      <li class="step rv" style="--d:0ms"><span class="s-num">1</span><h3>Make your account</h3><p>Takes 10 seconds. Tell us your name and state. Restricted states can't sign up, and we'll flag states where the rules are shifting.</p></li>
-      <li class="step rv" style="--d:120ms"><span class="s-num">2</span><h3>Pick a casino</h3><p>Start with Tier S. Hit the button, sign up on their site and the free coins drop in.</p></li>
-      <li class="step rv" style="--d:240ms"><span class="s-num">3</span><h3>Stack &amp; come back</h3><p>Claim your daily logins and stack Sweeps Coins. Redeem only if you reach that casino's minimum.</p></li>
-    </ol>
+    <p class="section-lead">Broke Mode keeps the meter and the daily tracker. <span data-tier-copy></span> The starter stack counts free no-deposit Sweeps Coins only.</p>
+    <a class="cta cta-main" href="broke.html">Open Broke Mode <span>→</span></a>
   </section>
+
+  <div id="latestNotes" class="block"></div>
+  <div id="deals" class="block"></div>
 
   <!-- ACCOUNT -->
   <section class="block" id="join">
     <div class="join rv">
       <div class="join-copy">
-        <span class="kicker">Free forever</span>
-        <h2 data-if-guest>Create your <span>Chump Change</span> account</h2>
+        <span class="kicker">Bonus Alerts</span>
+        <h2 data-if-guest>Get the <span>email list</span></h2>
         <h2 data-if-user hidden>You're in, <span data-username>homie</span>.</h2>
         <ul class="perks">
-          <li>✅ Personal daily free-coin tracker</li>
-          <li>✅ State check that blocks restricted states</li>
-          <li>✅ First dibs on new bonus drops</li>
+          <li>Daily bonus emails through Brevo</li>
+          <li>18+ check, and restricted states are blocked</li>
+          <li>The Daily Drop checklist still works without an account</li>
         </ul>
         <img class="float join-img" src="assets/mascot2.jpg" alt="Chump Change mascot pointing at bonus buttons" width="640" height="426" loading="lazy">
       </div>
@@ -185,49 +152,16 @@
         <a class="cta cta-main full" href="casinos.html">See all <span data-n>…</span> casinos <span>→</span></a>
         <a class="cta cta-ghost full" href="broke.html">Open Broke Mode</a>
       </div>
-      <div class="tg-promo tg-join">
-        <p class="tg-join-lead">Don't wanna wait for an email? <span>Free coins drop daily on Telegram.</span></p>
-        <a class="tg-btn" href="https://t.me/chumpchange_win" target="_blank" rel="noopener">
-          <span class="tg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" focusable="false"><path fill="#fff" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></span>
-          <span class="tg-txt"><b>Join our Telegram</b><small>Free coins drop daily on Telegram 💸</small></span>
-        </a>
-        <a class="tg-sub" href="https://t.me/ChumpchangeWinbot" target="_blank" rel="noopener">Open Chump Change in Telegram <span aria-hidden="true">→</span></a>
-      </div>
     </div>
   </section>
 
-  <!-- SLOT -->
   <section class="block">
-    <div class="slot" id="slot">
-      <div class="slot-head">
-        <h2>Can't pick? <span>Pull the lever.</span></h2>
-        <p>We'll spin up a free bonus for you.</p>
-      </div>
-      <div class="slot-body">
-        <div class="reels">
-          <div class="reel"><div class="strip"></div></div>
-          <div class="reel"><div class="strip"></div></div>
-          <div class="reel"><div class="strip"></div></div>
-          <div class="payline" aria-hidden="true"></div>
-        </div>
-        <button class="lever" aria-label="Spin the slot machine"><span class="lever-stick"></span><span class="lever-ball"></span></button>
-      </div>
-      <button class="spin-btn">SPIN</button>
-      <div class="slot-result" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <!-- TODAY'S DAILY BONUSES (changes every day, built in common.js from data/daily.json) -->
-  <div id="daily-list" class="block"></div>
-
-  <!-- FAQ -->
-  <section class="block">
-    <div class="block-head rv"><span class="kicker">Real talk</span><h2>Questions, <span>answered.</span></h2></div>
+    <div class="block-head"><span class="kicker">Real talk</span><h2>Questions, answered.</h2></div>
     <div class="faq">
-      <details class="rv"><summary>Is it really free?</summary><p>Yes. Chump Change is free, and every casino listed gives free Sweeps Coins on signup with no purchase necessary. Buying Gold Coin packages is always optional.</p></details>
-      <details class="rv"><summary>What are Sweeps Coins (SC)?</summary><p>Sweeps Coins are the promotional currency at sweepstakes casinos. Winnings in SC can be redeemed for prizes once you meet each casino's minimum and verify your identity. Gold Coins (GC) are for fun only.</p></details>
-      <details class="rv"><summary>Can I play in my state?</summary><p>Most states, yes. Sweepstakes casinos are banned or restricted in <span data-restricted>several states</span>, and rules are shifting in <span data-watch>others</span>. Pick your state when you sign up. Restricted states can't create an account here. Always double-check each casino's terms.</p></details>
-      <details class="rv"><summary>How do you make money?</summary><p>Some casino links are affiliate links. If you sign up through them, the casino may pay us a commission. It never costs you anything.</p></details>
+      <details><summary>Is every offer free?</summary><p>This website is free. A listing marked Free no-deposit has Sweeps Coins on signup with no price in the welcome on file. A listing marked Purchase offer costs money. We do not call that free. Sweepstakes sites also offer a free mail-in path. Buying does not improve your odds.</p></details>
+      <details><summary>What are Sweeps Coins (SC)?</summary><p>Sweeps Coins are the promotional currency at sweepstakes casinos. Winnings in SC can be redeemed for prizes once you meet that casino’s minimum and verify your identity. Gold Coins are for fun only. Other currencies on a card are shown as written. We do not convert them into SC.</p></details>
+      <details><summary>Can I play in my state?</summary><p>Sweepstakes casinos are banned or restricted in <span data-restricted>several states</span>, and rules are shifting in <span data-watch>others</span>. Restricted states can’t join Bonus Alerts. Most casinos do not have a verified state list here yet. Always check the casino’s terms.</p></details>
+      <details><summary>How do you make money?</summary><p>Some casino links are affiliate links, marked sponsored. If you sign up through them, the casino may pay us a commission. It does not change your bonus, and it does not change the Chump Score.</p></details>
     </div>
   </section>
 
@@ -244,9 +178,8 @@
 <script>
 document.addEventListener('DOMContentLoaded', async () => {
   await CC.ready;
-  const { $, card, reveal, slot, STATES, RESTRICTED, WATCH, store, party, toast } = CC;
+  const { $, reveal, STATES, RESTRICTED, WATCH, store, party, toast } = CC;
   reveal();
-  slot($('#slot'));
 
   const sel = $('#stateSel'), joinBtn = $('#joinBtn');
   sel.insertAdjacentHTML('beforeend', STATES.map(s => {
@@ -261,7 +194,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!s) { msg.textContent = ''; return; }
     if (RESTRICTED.includes(s)) { msg.classList.add('bad'); msg.textContent = `${s} is restricted. Sweepstakes casinos are banned or limited there, so Chump Change won't create an account for ${s}.`; }
     else if (WATCH.includes(s)) { msg.classList.add('warn'); msg.textContent = `${s} has new rules or restrictions for some casinos. You can still make an account, but check each site's terms before signing up.`; }
-    else { msg.classList.add('good'); msg.textContent = `Nice, most casinos on Chump Change are open in ${s}.`; }
+    else { msg.classList.add('good'); msg.textContent = `${s} is not on our restricted list. Each casino's own state rules are still mostly unverified.`; }
   };
   sel.addEventListener('change', syncState);
 

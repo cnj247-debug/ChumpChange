@@ -1,7 +1,18 @@
 """Refresh Broke Mode daily bonus data from sweepsgrail.com.
 Writes data/daily.json. Run by .github/workflows/daily-bonuses.yml every day."""
 import json, re, sys, datetime, pathlib, urllib.request
+from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
+
+CENTRAL = ZoneInfo('America/Chicago')
+
+def central_today(now=None):
+    """Calendar date in America/Chicago. UTC evening is still the previous Central day."""
+    if now is None:
+        now = datetime.datetime.now(CENTRAL)
+    elif now.tzinfo is None:
+        now = now.replace(tzinfo=datetime.timezone.utc)
+    return now.astimezone(CENTRAL).date()
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / 'data' / 'daily.json'
@@ -49,7 +60,7 @@ def main():
         print(f'::warning::Only parsed {len(src)} rows, layout may have changed. Keeping old data.'); return
 
     old = json.loads(OUT.read_text()) if OUT.exists() else {'casinos': {}}
-    today = datetime.date.today().isoformat()
+    today = central_today().isoformat()
     out, changes = {}, []
     for cid, name in {i: n for i, n in our_casinos()}.items():
         d = src.get(norm(name))
@@ -62,7 +73,7 @@ def main():
                 if prev.get(k) != d[k]:
                     changes.append({'id': cid, 'n': name, 'field': label, 'from': prev.get(k), 'to': d[k]})
         out[cid] = d
-    keep = changes or [c for c in old.get('changes', []) if c.get('day') and c['day'] >= (datetime.date.today() - datetime.timedelta(days=3)).isoformat()]
+    keep = changes or [c for c in old.get('changes', []) if c.get('day') and c['day'] >= (central_today() - datetime.timedelta(days=3)).isoformat()]
     for c in changes: c['day'] = today
     OUT.write_text(json.dumps({'updated': today, 'source': 'sweepsgrail.com', 'casinos': out, 'changes': keep}, indent=1) + '\n')
     print(f'{len(out)} casinos, {len(changes)} changes')

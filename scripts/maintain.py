@@ -37,6 +37,8 @@ SITEMAP_PAGES = [
     f'{SITE}/learn.html',
     f'{SITE}/profile.html',
     f'{SITE}/broke.html',
+    f'{SITE}/drops.html',
+    f'{SITE}/scores.html',
     f'{SITE}/privacy.html',
 ]
 ROBOTS = 'User-agent: *\nAllow: /\n\nSitemap: https://chumpchange.win/sitemap.xml\n'

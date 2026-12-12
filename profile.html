@@ -70,10 +70,23 @@
   <div class="me rv">
     <div class="avatar">🐵</div>
     <div>
-      <div class="me-name"><span data-username="Guest">Guest</span> <span class="me-tag" data-if-user hidden>(Pro Chump)</span></div>
-      <div class="me-sub" id="meSub">No account yet</div>
+      <div class="me-name"><span data-username="Guest">Guest</span> <span class="me-tag" data-if-user hidden>(on the list)</span></div>
+      <div class="me-sub" id="meSub">Browsing as a guest</div>
     </div>
   </div>
+  <section class="panel guest-guide" data-if-guest>
+    <h2>You can use the good parts without an account.</h2>
+    <p>Chump Change is a directory, not a casino. Guests get the same listings, the same Chump Scores, and the same on-device tools. An account is only the Bonus Alerts email.</p>
+    <ul class="guest-points">
+      <li><b>Casino Directory.</b> Name, welcome, daily rating, affiliate status, redemption minimum, verified cashout, and state eligibility. Missing facts stay blank.</li>
+      <li><b>Daily Free Drops.</b> A checklist of daily freebie ratings. It resets at midnight Central and lives on this device.</li>
+      <li><b>Chump Scores.</b> A published formula. Sponsored links do not buy a higher score.</li>
+      <li><b>My Chump Wallet.</b> Notes you type yourself. We never ask for a casino username or password.</li>
+      <li><b>Rookie School and Broke Mode.</b> The lesson tools, the meter, and the tracker stay open.</li>
+    </ul>
+    <a class="cta cta-main" href="index.html#join">Get Bonus Alerts <span>→</span></a>
+  </section>
+  <div id="wallet"></div>
   <div class="stat-card big-stat rv" data-if-user hidden>
     <div class="stat-label">Claimed in Broke Mode today</div>
     <div class="stat-num"><span id="claimed">0</span><small> / <span data-n>…</span> casinos</small></div>
@@ -106,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const since = new Date(u.joined).toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
     $('#meSub').textContent = `${u.state} · member since ${since}` + (RESTRICTED.includes(u.state) ? ' · ⚠️ restricted state' : '');
     const st = store.get('cc_tracker', { day: '', done: [], streak: 0 });
-    $('#claimed').textContent = st.day === new Date().toDateString() ? st.done.length : 0;
+    $('#claimed').textContent = st.day === CC.dayISO() ? st.done.length : 0;
     $('#pStreak').textContent = st.streak || 0;
   }
   $('#copyBtn').addEventListener('click', e => {

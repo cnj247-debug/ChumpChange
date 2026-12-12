@@ -480,10 +480,6 @@
   </header>
   </div>
 
-  <!-- DOUBLE MARQUEE -->
-  <div class="marq" aria-hidden="true"><div class="marq-track" id="marq1"></div></div>
-  <div class="marq rev" aria-hidden="true"><div class="marq-track" id="marq2"></div></div>
-
   <div id="hustle"></div>
   <div id="newweek"></div>
 
@@ -506,7 +502,8 @@
 
   <!-- ONE CASINO LIST: signup bonuses, filters, referral links -->
   <section class="block" id="list">
-    <div class="sec-head"><h3>Every casino &amp; signup bonus</h3><span class="count-pill"><b id="shown">…</b> showing</span></div>
+    <div class="sec-head"><h3>Casino Directory</h3><span class="count-pill"><b id="shown">…</b> showing</span></div>
+    <p class="section-lead">Sorted by Chump Score. A sponsored link does not move a casino up. Empty fields say “Not verified yet.” Purchase offers are not labeled free.</p>
     <div class="controls">
       <label class="search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Search casinos…" aria-label="Search casinos"></label>
       <div class="chips" role="group" aria-label="Sort casinos">
@@ -523,10 +520,10 @@
     <p class="aff-note rv"><b>Affiliate disclosure:</b> cards marked &ldquo;Chump invite link&rdquo; use my referral links. If you sign up through one, I may get a bonus or commission from the casino, and it never costs you extra. 18+ (21+ where required). Sweepstakes: no purchase necessary, void where prohibited. Play responsibly, 1-800-GAMBLER.</p>
   </section>
 
-  <!-- SLOT -->
-  <section class="block">
+  <details class="tucked block">
+    <summary>Need a suggestion? Open the tucked-away spinner</summary>
     <div class="slot" id="slot">
-      <div class="slot-head"><h2>Can't pick? <span>Pull the lever.</span></h2><p>We'll spin up a free bonus for you.</p></div>
+      <div class="slot-head"><h2>A suggestion, not a ranking.</h2><p>The spinner picks a live link. It does not mean that casino scored highest.</p></div>
       <div class="slot-body">
         <div class="reels"><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div class="payline" aria-hidden="true"></div></div>
         <button class="lever" aria-label="Spin the slot machine"><span class="lever-stick"></span><span class="lever-ball"></span></button>
@@ -534,7 +531,7 @@
       <button class="spin-btn">SPIN</button>
       <div class="slot-result" aria-live="polite"></div>
     </div>
-  </section>
+  </details>
 
   <section class="block final rv">
     <h2>Out of coins? <span>Broke Mode's got you.</span></h2>
@@ -547,12 +544,7 @@
 <script>
 document.addEventListener('DOMContentLoaded', async () => {
   await CC.ready;
-  const { $, $$, casinos, card, reveal, slot, hue } = CC;
-
-  /* marquees */
-  const m1 = casinos.map(c => `<span class="mq" style="--h:${hue(c)}">${c.n}</span><span class="mq-star">★</span>`).join('');
-  const m2 = casinos.map(c => `<span class="mq2">${CC.bonus(c)} FREE @ ${c.n.toUpperCase()}</span><span class="mq-star">◆</span>`).join('');
-  $('#marq1').innerHTML = m1 + m1; $('#marq2').innerHTML = m2 + m2;
+  const { $, $$, casinos, card, reveal, slot } = CC;
 
   /* odometer */
   const totalText = CC.fmt(CC.total);
@@ -564,13 +556,16 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   /* grid */
   let mode = 'all';
+  const asked = new URLSearchParams(location.search).get('sort');
+  if (asked && ['free', 'speed', 'new', 'tier', 'daily', 'all'].includes(asked)) mode = asked;
   function render() {
     const q = $('#q').value.trim().toLowerCase();
     let list = [...casinos];
-    if (mode === 'free') list.sort((a, b) => b.sc - a.sc);
-    if (mode === 'speed') list.sort((a, b) => CC.SPEED[a.speed] - CC.SPEED[b.speed] || a.slow - b.slow);
+    if (mode === 'all') list.sort(CC.byScore);
+    if (mode === 'free') list.sort((a, b) => (CC.offerKind(b) === 'free' ? b.sc : -1) - (CC.offerKind(a) === 'free' ? a.sc : -1));
+    if (mode === 'speed') list.sort((a, b) => CC.SPEED[a.speed] - CC.SPEED[b.speed] || ((a.slow ?? 999) - (b.slow ?? 999)));
     if (mode === 'new') list = list.filter(c => c.isNew);
-    if (mode === 'tier') list = list.filter(c => c.t !== 'B');
+    if (mode === 'tier') list = list.filter(c => c.t === 'S' || c.t === 'A');
     if (mode === 'daily') list = list.filter(c => c.daily === 'High');
     if (q) list = list.filter(c => c.n.toLowerCase().includes(q));
     $('#allList').innerHTML = list.map((c, i) => card(c, i, { sticker: true })).join('');
@@ -578,9 +573,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     $('#empty').hidden = list.length > 0;
     reveal();
   }
-  $$('.chip').forEach(ch => ch.addEventListener('click', () => { $$('.chip').forEach(x => x.classList.remove('active')); ch.classList.add('active'); mode = ch.dataset.sort; render(); }));
+  $$('.chip').forEach(ch => {
+    ch.classList.toggle('active', ch.dataset.sort === mode);
+    ch.addEventListener('click', () => { $$('.chip').forEach(x => x.classList.remove('active')); ch.classList.add('active'); mode = ch.dataset.sort; render(); });
+  });
   $('#q').addEventListener('input', render);
   render();
+  document.addEventListener('cc-data', render);
   slot($('#slot'));
 });
 </script>

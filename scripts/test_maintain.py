@@ -225,5 +225,16 @@ class SitemapTests(unittest.TestCase):
         self.assertIn('Sitemap: https://chumpchange.win/sitemap.xml', maintain.ROBOTS)
 
 
+class CentralDateTests(unittest.TestCase):
+    def test_daily_stamp_uses_chicago(self):
+        import update_daily
+        utc = datetime.timezone.utc
+        # 3:00 UTC is still the previous evening in Central (UTC-6 in December).
+        evening = datetime.datetime(2026, 12, 12, 3, 0, tzinfo=utc)
+        self.assertEqual(update_daily.central_today(evening), datetime.date(2026, 12, 11))
+        morning = datetime.datetime(2026, 12, 12, 7, 30, tzinfo=utc)
+        self.assertEqual(update_daily.central_today(morning), datetime.date(2026, 12, 12))
+
+
 if __name__ == '__main__':
     unittest.main()

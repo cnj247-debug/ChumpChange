@@ -107,7 +107,7 @@
   <section class="block">
     <div class="block-head rv"><span class="kicker">The $0 game plan</span><h2>Five moves to <span>stack coins.</span></h2></div>
     <div class="plan">
-      <article class="move rv" style="--d:0ms"><span class="m-n">01</span><h3>Claim every signup bonus</h3><p>Hit all <span data-n>…</span> casinos once. That's <span data-total>…</span> free Sweeps Coins before you do anything else. Start with Tier S. Offers change, and nothing here is a guaranteed win.</p></article>
+      <article class="move rv" style="--d:0ms"><span class="m-n">01</span><h3>Claim the free signup bonuses</h3><p>The <span data-total>…</span> Sweeps Coins in the count are free no-deposit welcomes only. <span data-tier-copy></span> Offers change, and nothing here is a guaranteed win.</p></article>
       <article class="move rv" style="--d:80ms"><span class="m-n">02</span><h3>Log in every day</h3><p>Most sites drop free coins daily just for logging in. Use the tracker below so you never miss one.</p></article>
       <article class="move rv" style="--d:160ms"><span class="m-n">03</span><h3>Use free mail-in entries</h3><p>Sweepstakes casinos offer a free way to get Sweeps Coins, often by mailing a request. Check each site's sweepstakes rules.</p></article>
       <article class="move rv" style="--d:240ms"><span class="m-n">04</span><h3>Follow for giveaways</h3><p>Casinos run social giveaways and bonus codes. Follow the ones you like and check in when you claim.</p></article>
@@ -180,22 +180,19 @@ document.addEventListener('DOMContentLoaded', async () => {
   const rank = { High: 0, Med: 1, Low: 2 };
   const lvl = c => `<span class="dl dl-${(c.daily || '-').toLowerCase()}">${c.daily === '-' ? 'No' : c.daily} daily</span>`;
   {
-    const now = new Date(), key = now.getFullYear() * 1000 + Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5);
-    let seed = key; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-    const hot = casinos.filter(c => c.daily === 'High'), pool = hot.length >= 3 ? hot : casinos.filter(c => c.daily !== 'Low');
+    const key = CC.dayISO().replace(/-/g, '');
+    let seed = Number(key); const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    const hot = casinos.filter(c => c.daily === 'High'), pool = hot.length >= 3 ? hot : casinos.filter(c => c.daily === 'High' || c.daily === 'Med');
     const picks = [...pool].sort(() => rnd() - 0.5).slice(0, 3);
-    const affAll = casinos.filter(c => c.aff && !picks.includes(c)), affGood = affAll.filter(c => c.daily !== 'Low' && c.daily !== '-'), aff = affGood.length ? affGood : affAll;
-    if (aff.length && !picks.some(c => c.aff)) picks[2] = aff[key % aff.length];
-    picks.sort((a, b) => Number(b.aff) - Number(a.aff));
-    $('#tdKicker').textContent = now.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
-    if (daily && daily.updated) $('#tdSub').textContent = `New picks every day. Daily bonus ratings last refreshed ${new Date(daily.updated + 'T12:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}.`;
+    $('#tdKicker').textContent = CC.chicagoLabel({ weekday: 'long', month: 'short', day: 'numeric' });
+    if (daily && daily.updated) $('#tdSub').textContent = `New picks every day. Daily bonus ratings last refreshed ${CC.formatISO(daily.updated, { month: 'short', day: 'numeric' })} Central.`;
     $('#tdSpot').innerHTML = picks.map((c, i) => {
       const t = CC.tagLink(c.url, { className: 'td-card', dead: c.linkDown, style: `--d:${i * 90}ms` });
       return `${t.open}
-        <span class="td-rank">#${i + 1} today</span>
+        <span class="td-rank">Daily rating</span>
         <b>${c.n}</b>
-        <span class="td-meta">${lvl(c)} · ${CC.bonus(c)} signup</span>
-        <span class="td-go">${c.linkDown ? 'Link down' : 'Claim today ↗'}</span>
+        <span class="td-meta">${lvl(c)} · ${CC.offerPhrase(c)}</span>
+        <span class="td-go">${c.linkDown ? 'Link down' : 'Open ↗'}</span>
       ${t.close}`;
     }).join('');
     const ch = (daily && daily.changes) || [];
@@ -204,7 +201,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       box.innerHTML = `<h3>What changed</h3><ul>${ch.slice(0, 8).map(x => `<li><b>${x.n}</b> ${x.field}: ${x.from || '-'} → <span>${x.to}</span></li>`).join('')}</ul>`;
     }
   }
-  casinos.sort(CC.affFirst((a, b) => (rank[a.daily] ?? 3) - (rank[b.daily] ?? 3)));
+  casinos.sort((a, b) => (rank[a.daily] ?? 3) - (rank[b.daily] ?? 3) || CC.byScore(a, b));
   const drops = CC.topDrops(4);
   $('#brokeList').innerHTML = drops.map((c, i) => card(c, i, { note: true })).join('');
   CC.paintFigures();
@@ -229,14 +226,14 @@ document.addEventListener('DOMContentLoaded', async () => {
   m.addEventListener('input', () => { setM(); const r = $('#meterFace').getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 10); });
   setM();
 
-  /* tracker — same claimed-today list as the cards (resets at local midnight) */
+  /* tracker — same claimed-today list as the cards (resets at midnight Central) */
   const st = CC.tracker();
   $('#trList').innerHTML = casinos.map((c, i) => {
     const go = CC.tagLink(c.url, { className: 'tr-go', dead: c.linkDown });
     return `
     <li class="tr-row ${st.done.includes(c.id) ? 'done' : ''}" data-id="${c.id}" style="--d:${i * 30}ms">
       <button class="tr-check" aria-label="Mark ${c.n} claimed" aria-pressed="${st.done.includes(c.id)}"><span>✓</span></button>
-      <div class="tr-name">${c.n}<small>${CC.bonus(c)} signup · ${lvl(c)}</small></div>
+      <div class="tr-name">${c.n}<small>${CC.offerPhrase(c)} · ${lvl(c)}</small></div>
       ${go.open}${c.linkDown ? 'Down' : 'Claim ↗'}${go.close}
     </li>`;
   }).join('');
