@@ -1327,6 +1327,18 @@ img,svg,video{max-width:100%;height:auto}
 .page-app .tabs a.tab-chimp{margin-top:-28px;background:transparent}
 .page-app .tabs a.tab-chimp img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid #ff9a1f;box-shadow:0 0 16px #ff8a1dcc;background:#2a1468}
 .page-app .fine{font-size:12px;color:var(--mut);font-weight:700}
+.crew{margin:8px 0 18px;padding:14px;border-radius:18px;background:linear-gradient(180deg,#34186f,#1c0b4a);border:1.5px solid #b388ff;box-shadow:0 0 18px #7a4dff66}
+.crew h2{margin:0 0 8px;font-size:1.45rem;line-height:1.1}
+.crew-perks{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+.crew-perks li{font-weight:800;padding-left:1.1em;position:relative}
+.crew-perks li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.crew .menu-orange{width:100%;margin-top:4px}
+.partner-card{margin:0 0 12px;padding:14px;border-radius:18px;background:linear-gradient(180deg,#34186f,#1c0b4a);border:1px solid #ffffff28;box-shadow:0 8px 20px #0006}
+.partner-card h2{margin:0 0 6px;font-size:1.25rem}
+.partner-card p{margin:0 0 10px}
+.partner-card .menu-orange{width:100%}
+.next-up{margin:22px 0 8px}
+.page-app .tabs{bottom:10px}
 .app-hero-sm{padding-bottom:0}
 .app-chimp{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #ffc93a;box-shadow:0 0 24px #ffc93aaa}
 .app-chimp.sm{width:56px;height:56px}

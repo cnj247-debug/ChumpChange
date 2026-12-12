@@ -592,10 +592,13 @@
     const page = document.body.dataset.page;
     const nav = [
       ['home', 'index.html', 'Home'],
-      ['casinos', 'casinos.html', 'Casino Directory'],
-      ['drops', 'drops.html', 'Daily Free Drops'],
       ['learn', 'learn.html', 'Rookie School'],
+      ['casinos', 'casinos.html', 'Casinos'],
       ['broke', 'broke.html', 'Broke Mode'],
+      ['partner', 'partner.html', 'Partner With Us'],
+      ['feed', 'feed.html', 'Feed'],
+      ['profile', 'profile.html', 'Profile'],
+      ['drops', 'drops.html', 'Daily Free Drops'],
       ['scores', 'scores.html', 'Chump Scores'],
       ['alerts', page === 'home' ? '#join' : 'index.html#join', 'Bonus Alerts'],
     ];
@@ -631,10 +634,10 @@
     document.body.insertAdjacentHTML('beforeend', `
       <nav class="tabs" style="--n:5" aria-label="Sections">
         ${(() => {
-          const tabs = [['home', 'index.html', '🏠', 'Home'], ['casinos', 'casinos.html', '🎰', 'Casinos'], ['feed', 'feed.html', '', 'Feed'], ['drops', 'drops.html', '🎁', 'Bonuses'], ['profile', 'profile.html', '👤', 'Profile']];
+          const tabs = [['home', 'index.html', '🏠', 'Home'], ['learn', 'learn.html', '🎓', 'School'], ['casinos', 'casinos.html', '', 'Casinos'], ['broke', 'broke.html', '💥', 'Broke'], ['partner', 'partner.html', '🤝', 'Partner']];
           const idx = tabs.findIndex(t => t[0] === page);
-          return `${idx >= 0 ? `<span class="tab-ind" style="transform:translateX(${idx * 100}%)" aria-hidden="true"></span>` : ''}${tabs.map(([k, href, ico, label]) => k === 'feed'
-            ? `<a href="${href}" class="tab-chimp${k === page ? ' active' : ''}" ${k === page ? 'aria-current="page"' : ''} aria-label="Feed"><img src="assets/chimp-head.jpg" alt="" width="64" height="64"></a>`
+          return `${idx >= 0 ? `<span class="tab-ind" style="transform:translateX(${idx * 100}%)" aria-hidden="true"></span>` : ''}${tabs.map(([k, href, ico, label]) => k === 'casinos'
+            ? `<a href="${href}" class="tab-chimp${k === page ? ' active' : ''}" ${k === page ? 'aria-current="page"' : ''} aria-label="Casinos"><img src="assets/chimp-head.jpg" alt="" width="64" height="64"></a>`
             : `<a href="${href}" class="${k === page ? 'active' : ''}" ${k === page ? 'aria-current="page"' : ''}><span class="ti" aria-hidden="true">${ico}</span><span>${label}</span></a>`).join('')}`;
         })()}
       </nav>
@@ -643,7 +646,7 @@
           <div class="fp-top">
             <div class="fp-brand"><span class="w1">CHUMP</span><span class="w2">CHANGE</span><p>Turning chump change into dollar bills.</p></div>
             <nav class="fp-links" aria-label="Footer">
-              <a href="index.html">Home</a><a href="casinos.html">Casino Directory</a><a href="drops.html">Daily Free Drops</a><a href="learn.html">Rookie School</a><a href="broke.html">Broke Mode</a><a href="scores.html">Chump Scores</a><a href="profile.html">My Chump Wallet</a><a href="${page === 'home' ? '#join' : 'index.html#join'}">Bonus Alerts</a><a href="privacy.html">Privacy</a>
+              <a href="index.html">Home</a><a href="learn.html">Rookie School</a><a href="casinos.html">Casinos</a><a href="broke.html">Broke Mode</a><a href="partner.html">Partner With Us</a><a href="feed.html">Feed</a><a href="profile.html">Profile</a><a href="drops.html">Daily Free Drops</a><a href="scores.html">Chump Scores</a><a href="${page === 'home' ? '#join' : 'index.html#join'}">Bonus Alerts</a><a href="privacy.html">Privacy</a>
             </nav>
             <div class="fp-badges"><span>18+ / 21+</span><span>No purchase necessary</span><span>Play responsibly</span></div>
           </div>
@@ -686,7 +689,20 @@
     // personalize
     const u = user();
     const welcome = document.getElementById('welcomeLine');
-    if (welcome) welcome.textContent = u && u.name ? `Welcome back ${u.name}` : 'Welcome, chump';
+    if (welcome) {
+      if (u && u.name) {
+        welcome.textContent = `Welcome back ${u.name}`;
+        welcome.href = 'profile.html';
+      } else {
+        welcome.textContent = 'Welcome, chump';
+        welcome.href = '#join';
+      }
+    }
+    const nextUp = { home: ['learn.html', 'Rookie School'], learn: ['casinos.html', 'Casinos'], casinos: ['broke.html', 'Broke Mode'], broke: ['partner.html', 'Partner With Us'], partner: ['index.html', 'Home'] }[page];
+    const wrap = document.querySelector('.wrap');
+    if (nextUp && wrap && !document.querySelector('.next-up')) {
+      wrap.insertAdjacentHTML('beforeend', `<a class="menu-btn menu-orange next-up" href="${nextUp[0]}">Next up: ${nextUp[1]} →</a>`);
+    }
     $$('[data-username]').forEach(el => { el.textContent = u ? u.name : (el.dataset.username || 'chump'); });
     $$('[data-if-user]').forEach(el => { el.hidden = !u; });
     $$('[data-if-guest]').forEach(el => { el.hidden = !!u; });
