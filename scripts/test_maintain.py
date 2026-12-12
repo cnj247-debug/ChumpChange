@@ -217,6 +217,19 @@ class IssueTests(unittest.TestCase):
         self.assertEqual(maintain.issue_action({'state': 'closed', 'body': ''}, []), 'skip')
 
 
+class SiteStampTests(unittest.TestCase):
+    def test_goatcounter_code_survives_the_daily_stamp(self):
+        payload = maintain.site_payload(datetime.date(2026, 12, 12), {
+            'goatcounter': 'chumpchange',
+            'updated': '2020-01-01',
+        })
+        self.assertEqual(payload['goatcounter'], 'chumpchange')
+        self.assertEqual(payload['updated'], '2026-12-12')
+        self.assertEqual(payload['timezone'], 'America/Chicago')
+        bad = maintain.site_payload(datetime.date(2026, 12, 12), {'goatcounter': 'Not A Code!'})
+        self.assertEqual(bad['goatcounter'], 'chumpchange')
+
+
 class SitemapTests(unittest.TestCase):
     def test_pages_and_robots(self):
         xml = maintain.render_sitemap(datetime.date(2026, 12, 6))

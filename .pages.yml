@@ -333,6 +333,26 @@ content:
               - name: reason
                 label: Why
                 type: string
+      - name: settings
+        label: Site settings
+        type: file
+        path: data/site.json
+        fields:
+          - name: goatcounter
+            label: GoatCounter site code
+            type: string
+            pattern:
+              regex: '^[a-z0-9-]+$'
+              message: Lowercase letters, numbers, and dashes. Example chumpchange.
+            description: Free, cookie-free visit stats. The dashboard is https://this-code.goatcounter.com. Leave it as chumpchange unless that name is taken.
+          - name: timezone
+            label: Timezone
+            type: string
+            readonly: true
+          - name: updated
+            label: Last updated
+            type: string
+            readonly: true
       - name: states
         label: States and contact
         type: file

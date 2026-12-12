@@ -19,6 +19,6 @@ The job commits only when a generated file changed. If a step fails, that file i
 - `data/deals.json` — deals you add by hand. The job removes a row once its `expires` date has passed (`YYYY-MM-DD` is still live on that day). It does not pull or invent deals. Shape: `{"casino","title","details","link","expires","added","source"}`.
 - `data/casinos-meta.json` — `dateAdded` from the first git commit that contains each casino id. New this week reads this file, so `common.js` does not need a hand-kept date list.
 - `data/link-health.json` — HTTP 404, HTTP 410, a missing DNS name, or a refused connection mutes that link. HTTP 403 and other bot-blocks stay clickable. A dead referral falls back to the casino's own URL when that URL still answers. One GitHub issue, "Broken links on chumpchange.win", is opened or updated when the dead set changes.
-- `data/site.json` — the date behind the homepage "Updated today" line.
+- `data/site.json` — the date behind the homepage "Updated today" line, and the GoatCounter site code (`goatcounter`). The nightly job keeps that code when it refreshes the date.
 - `feed.xml` — RSS 2.0 at https://chumpchange.win/feed.xml, one item per Central-time day, for Mailchimp RSS-to-email. Item links point at https://chumpchange.win/.
 - `sitemap.xml` and `robots.txt` — sitemap lastmod follows the same Central date. `robots.txt` is already present and is only created if it is missing.
