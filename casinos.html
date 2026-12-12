@@ -532,7 +532,7 @@
 <script>
 document.addEventListener('DOMContentLoaded', async () => {
   await CC.ready;
-  const { $, $$, casinos, card, reveal, slot } = CC;
+  const { $, $$, casinos, casinoList, reveal, slot } = CC;
 
   /* odometer */
   const totalText = CC.fmt(CC.total);
@@ -556,7 +556,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (mode === 'tier') list = list.filter(c => c.t === 'S' || c.t === 'A');
     if (mode === 'daily') list = list.filter(c => c.daily === 'High');
     if (q) list = list.filter(c => c.n.toLowerCase().includes(q));
-    $('#allList').innerHTML = list.map((c, i) => card(c, i, { sticker: true })).join('');
+    $('#allList').innerHTML = casinoList(list, 'dir');
     $('#shown').textContent = list.length;
     $('#empty').hidden = list.length > 0;
     reveal();

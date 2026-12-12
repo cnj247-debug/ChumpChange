@@ -183,6 +183,8 @@
     if (key === 'max') return f.max;
     if (key === 'tierSA') return f.tierSA;
     if (key === 'fast') return f.fast;
+    if (key === 'drops') return casinos.filter(c => c.daily === 'High' || c.daily === 'Med' || c.daily === 'Low').length;
+    if (key === 'streak') return (tracker().streak || 0);
     const n = parseFloat(key);
     return Number.isFinite(n) ? n : 0;
   }
@@ -353,58 +355,61 @@
     if (c.affDown) return 'Invite link down · official site shown';
     return 'No affiliate link on file';
   }
-  function guideOr(value, fallback) {
-    const text = String(value || '').trim();
-    return text ? esc(text) : fallback;
+  /* Daily login amount only. Signup text in daily.json (`w` / `sc`) is not this. */
+  function dailyPlayLabel(c) {
+    const text = String(c.dailyAmount || '').trim();
+    if (!text || text === '-' || text === '—') return 'Daily bonus';
+    return /daily\s*$/i.test(text) ? text : `${text} daily`;
   }
-  /* One line per casino. The row is a button. The panel has RTP, volatility, and the sponsored link. */
-  function card(c, i, opts = {}) {
-    const kind = offerKind(c);
-    const amt = offerAmount(c);
-    const parts = scoreParts(c);
-    const official = c.officialUrl || '';
-    const showOfficial = official && official !== c.url;
-    const panelId = `acc-${c.id}`;
-    const tags = [];
-    if (kind === 'purchase') tags.push('<span class="acc-tag buy">Purchase</span>');
-    if (c.aff) tags.push('<span class="acc-tag spon">Sponsored</span>');
-    const facts = [
-      `<div><dt>Bonus</dt><dd>${esc(offerPhrase(c) || 'Signup bonus not verified yet')}</dd></div>`,
-      c.note ? `<div><dt>Details</dt><dd>${esc(c.note)}</dd></div>` : '',
-      `<div><dt>RTP</dt><dd>${guideOr(c.rtp, 'RTP varies by game. <a href="learn.html">What RTP means</a>.')}</dd></div>`,
-      `<div><dt>Volatility</dt><dd>${guideOr(c.volatility, 'Not on file. <a href="learn.html">What volatility means</a>.')}</dd></div>`,
-      presentField('Daily', dailyText(c)),
-      presentField('Redeem min', redeemMinText(c)),
-      presentField('Verified cashout', cashoutText(c)),
-      presentField('States', stateText(c)),
-      !missing(c.speed) ? `<div><dt>Speed</dt><dd>${esc(c.speed)}${c.slow == null ? '' : ` <small>(${c.slow}% say slow)</small>`}</dd></div>` : '',
-      `<div><dt>Chump Score</dt><dd><a href="scores.html">${parts.total}</a></dd></div>`,
-      showOfficial ? `<p><a class="official" href="${esc(official)}" target="_blank" rel="noopener">Official site ↗</a></p>` : '',
-      extraInviteHTML(c),
-    ].filter(Boolean).join('');
-    return `<article class="acc${c.linkDown ? ' link-down' : ''}" data-acc="${esc(c.id)}">
-      <h3 class="acc-h">
-        <button type="button" class="acc-btn" aria-expanded="false" aria-controls="${panelId}">
-          <span class="acc-name">${esc(c.n)}</span>
-          <span class="acc-amt">${amt ? esc(amt) : 'See site'}</span>
-          ${tags.length ? `<span class="acc-tags">${tags.join('')}</span>` : ''}
-          <span class="acc-chev" aria-hidden="true"></span>
+  function applyDailyRow(c, d) {
+    if (!c || !d) return;
+    if (d.daily) c.daily = d.daily;
+    const amt = [d.dailyAmount, d.dailyPlay, d.login].map(v => String(v || '').trim()).find(v => v && v !== '-' && v !== '—');
+    if (amt) c.dailyAmount = amt;
+  }
+  function signupNote(c) {
+    const phrase = offerPhrase(c);
+    if (!phrase || /not verified/i.test(phrase)) return '';
+    return `Signup: ${phrase}`;
+  }
+  function floatSponsored(list) {
+    const top = [], rest = [];
+    list.forEach(c => ((c.aff && !c.linkDown) ? top : rest).push(c));
+    return [...top, ...rest];
+  }
+  /* One shared row: logo, name, daily amount, Grab it. The row folds one signup line. */
+  function casinoRow(c, group) {
+    const panelId = `srow-${group}-${c.id}`;
+    const note = signupNote(c);
+    const go = tagLink(c.url, { className: 'srow-go', dead: c.linkDown });
+    const grab = c.linkDown ? '<span class="srow-go is-down">Down</span>' : `${go.open}Grab it${go.close}`;
+    return `<li class="srow${c.linkDown ? ' is-down' : ''}" data-id="${esc(c.id)}">
+      <div class="srow-line">
+        <button type="button" class="srow-main" aria-expanded="false" aria-controls="${panelId}">
+          <span class="srow-logo" style="--h:${hue(c)}" aria-hidden="true">${esc(mono(c.n))}</span>
+          <span class="srow-name"><span class="srow-label">${esc(c.n)}</span>${c.isNew ? '<em class="srow-new">New</em>' : ''}${c.aff ? '<em class="srow-spon">Sponsored</em>' : ''}</span>
+          <span class="srow-amt">${esc(dailyPlayLabel(c))}</span>
         </button>
-      </h3>
-      <div class="acc-panel" id="${panelId}" hidden>
-        ${launchHTML(c)}
-        <dl class="acc-facts">${facts}</dl>
+        ${grab}
+      </div>
+      <div class="srow-more" id="${panelId}" hidden>
+        ${note ? `<p class="srow-note">${esc(note)}</p>` : ''}
         <label class="claim"><input type="checkbox" data-claim="${esc(c.id)}" ${isClaimed(c.id) ? 'checked' : ''}><span>Got it today</span></label>
       </div>
-    </article>`;
+    </li>`;
+  }
+  function casinoList(list, group) {
+    const rows = floatSponsored(list || []);
+    if (!rows.length) return '';
+    return `<ol class="srows">${rows.map(c => casinoRow(c, group || 'list')).join('')}</ol>`;
   }
   function bindAccordions() {
     document.addEventListener('click', e => {
-      const btn = e.target.closest && e.target.closest('.acc-btn');
+      const btn = e.target.closest && e.target.closest('.srow-main');
       if (!btn) return;
       const panel = document.getElementById(btn.getAttribute('aria-controls'));
       const willOpen = btn.getAttribute('aria-expanded') !== 'true';
-      document.querySelectorAll('.acc-btn[aria-expanded="true"]').forEach(other => {
+      document.querySelectorAll('.srow-main[aria-expanded="true"]').forEach(other => {
         other.setAttribute('aria-expanded', 'false');
         const otherPanel = document.getElementById(other.getAttribute('aria-controls'));
         if (otherPanel) otherPanel.hidden = true;
@@ -422,20 +427,32 @@
   }
 
   /* ---------- stats ---------- */
-  /* Show the real number immediately. A pop plays on top; the digits never sit at 0 or count through a fake value. */
+  /* Count up to the real number. Reduced motion jumps straight to the final value. */
   function countUp(el, to) {
     if (!el) return;
-    el.textContent = fmt(to == null ? figures().total : to);
-    if (!reduce) el.classList.add('num-pop');
+    const target = Number(to == null ? figures().total : to);
+    if (!Number.isFinite(target)) return;
+    if (el.dataset.counted === String(target)) return;
+    el.dataset.counted = String(target);
+    if (reduce) { el.textContent = fmt(target); return; }
+    const start = performance.now();
+    const tick = now => {
+      const t = Math.min(1, (now - start) / 700);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = fmt(target * eased);
+      if (t < 1) requestAnimationFrame(tick);
+      else el.textContent = fmt(target);
+    };
+    requestAnimationFrame(tick);
   }
   function countOnView() {
     $$('[data-count]').forEach(el => countUp(el, statNumber(el.dataset.count)));
   }
   function paintFigures() {
     const f = figures();
-    $$('[data-n]').forEach(el => { el.textContent = f.count; });
+    $$('[data-n]').forEach(el => countUp(el, f.count));
     $$('[data-total]').forEach(el => { el.textContent = fmt(f.total); });
-    $$('[data-count]').forEach(el => { el.textContent = fmt(statNumber(el.dataset.count)); });
+    $$('[data-count]').forEach(el => countUp(el, statNumber(el.dataset.count)));
     $$('[data-restricted]').forEach(el => { el.textContent = listAnd(RESTRICTED); });
     $$('[data-watch]').forEach(el => { el.textContent = listAnd(WATCH); });
     $$('[data-email]').forEach(el => {
@@ -750,6 +767,21 @@
   /* Where an outbound casino link sits, so the stats dashboard can tell them apart. */
   function clickPlace(a) {
     if (!a || !a.classList) return 'outbound';
+    if (a.classList.contains('hot-go')) return 'hot';
+    if (a.classList.contains('srow-go')) {
+      if (a.closest('#today-picks')) return 'hero';
+      if (a.closest('#daily-list')) return 'daily';
+      if (a.closest('#brokeList')) return 'broke';
+      if (a.closest('#tdSpot')) return 'broke-daily';
+      if (a.closest('#trList')) return 'tracker';
+      if (a.closest('#dropPage, #dropPreview')) return 'drops';
+      if (a.closest('#allList')) return 'directory';
+      if (a.closest('#newweek')) return 'new';
+      if (a.closest('#categories')) return 'category';
+      if (a.closest('#scorePage')) return 'scores';
+      return 'list';
+    }
+    if (a.classList.contains('hero-row')) return 'hero';
     if (a.classList.contains('cotw-cta')) return 'spotlight';
     if (a.classList.contains('ad-cta')) return a.closest('#ads-compact') ? 'ad-casinos' : 'ad';
     if (a.classList.contains('dl-row')) return 'daily';
@@ -845,14 +877,7 @@
     if (!fresh.length) { root.innerHTML = ''; return; }
     root.innerHTML = `<section class="newweek" aria-label="New this week">
       <div class="sec-head"><h3>New this week</h3><span class="count-pill"><b>${fresh.length}</b> added</span></div>
-      <div class="newweek-row">${fresh.map(c => {
-        const when = formatISO(c.dateAdded, { month: 'short', day: 'numeric' });
-        const t = tagLink(c.url, { className: 'nw', dead: c.linkDown });
-        const phrase = offerPhrase(c);
-        return `${t.open}
-          <b>${esc(c.n)}</b>${phrase ? `<span class="nw-sc">${esc(phrase)}</span>` : ''}<small>${c.linkDown ? 'Link down' : 'Added ' + when}</small>
-        ${t.close}`;
-      }).join('')}</div>
+      ${casinoList(fresh, 'new')}
     </section>`;
     dressRoot(root);
   }
@@ -956,8 +981,9 @@
     const root = document.getElementById('daily-list');
     const daily = await fetchJSON('data/daily.json');
     const byId = dailyById(daily);
-    if (byId) casinos.forEach(c => { const d = byId[c.id]; if (d && d.daily) c.daily = d.daily; });
+    if (byId) casinos.forEach(c => applyDailyRow(c, byId[c.id]));
     casinos.sort(byScore);
+    paintHeroPicks();
     if (!root) { paintTicker(); document.dispatchEvent(new Event('cc-data')); return; }
     const picks = pickDaily(casinos.filter(c => !byId || (byId[c.id] && byId[c.id].daily)), dayISO());
     const today = chicagoLabel({ weekday: 'long', month: 'short', day: 'numeric' });
@@ -965,25 +991,22 @@
     if (!picks.length) { root.innerHTML = ''; document.dispatchEvent(new Event('cc-data')); return; }
     root.innerHTML = `<section class="dl-sec" aria-label="Today's verified bonuses">
       <div class="sec-head"><h3>Today's haul</h3><a class="link" href="drops.html">Daily Drop →</a></div>
-      <p class="chimp-say"><b>${esc(today)}</b>${upd ? ` · refreshed ${esc(upd)}` : ''}. Ratings only. Coin counts live on their site.</p>
-      <ol class="dl-list">${picks.map(({ c }, i) => {
-        const t = tagLink(c.url, { className: 'dl-row', dead: c.linkDown });
-        const lvl = String(c.daily || '').toLowerCase();
-        const phrase = offerPhrase(c);
-        return `${t.open}
-          <span class="dl-n">${i + 1}</span>
-          <span class="dl-main"><b>${esc(c.n)}</b>${c.aff ? '<em class="dl-inv">Sponsored</em>' : ''}${phrase ? `<small>${esc(phrase)}</small>` : '<small>Signup bonus not verified yet</small>'}</span>
-          <span class="dl-lvl dl-${lvl}">${esc(c.daily)} daily rating</span>
-          <span class="dl-go">Go ›</span>
-        ${t.close}`;
-      }).join('')}</ol>
-      <p class="aff-note">18+ · Purchase badges ain't free · Not every state.</p>
+      <p class="chimp-say"><b>${esc(today)}</b>${upd ? ` · refreshed ${esc(upd)}` : ''}. Tap a row. Grab it if you want it.</p>
+      ${casinoList(picks.map(p => p.c), 'haul')}
       <a class="link dl-all" href="casinos.html">See the full directory →</a>
     </section>`;
     dressRoot(root);
     paintFigures();
     paintTicker();
     document.dispatchEvent(new Event('cc-data'));
+  }
+  function paintHeroPicks() {
+    const root = document.getElementById('today-picks');
+    if (!root) return;
+    const picks = pickDaily(casinos.filter(c => DAILY_RANK[c.daily] !== undefined && !c.linkDown), dayISO()).slice(0, 5).map(p => p.c);
+    if (!picks.length) { root.innerHTML = ''; return; }
+    root.innerHTML = `<h2>Today's free play</h2>${casinoList(picks, 'picks')}`;
+    dressRoot(root);
   }
   const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
   /* data/deals.json is an array of
@@ -1192,15 +1215,7 @@
     </div>`;
   }
   function dropRows(list) {
-    return list.map(c => {
-      const go = tagLink(c.url, { className: 'go slim', dead: c.linkDown });
-      const phrase = offerPhrase(c);
-      return `<li class="drop-row">
-        <label class="claim"><input type="checkbox" data-claim="${esc(c.id)}" ${isClaimed(c.id) ? 'checked' : ''}><span>${esc(c.n)}</span></label>
-        <span class="drop-meta">${esc(c.daily)} daily rating${phrase ? ` · ${esc(phrase)}` : ''}</span>
-        ${go.open}${c.linkDown ? 'Link down' : 'Open'} ${go.close}
-      </li>`;
-    }).join('');
+    return casinoList(list, 'drops');
   }
   function paintDropPage() {
     const full = document.getElementById('dropPage');
@@ -1234,17 +1249,12 @@
     const free = [...casinos].filter(c => offerKind(c) === 'free').sort((a, b) => b.sc - a.sc).slice(0, 3);
     const daily = [...casinos].filter(c => c.daily === 'High').slice(0, 3);
     const fast = [...casinos].filter(c => c.speed === 'Instant' || c.speed === 'Fast').sort((a, b) => SPEED[a.speed] - SPEED[b.speed] || ((a.slow ?? 999) - (b.slow ?? 999))).slice(0, 3);
-    const row = (c, extra) => {
-      const t = tagLink(c.url, { className: 'cat-row', dead: c.linkDown });
-      return `${t.open}<b>${esc(c.n)}</b><small>${esc(extra)}</small>${t.close}`;
-    };
     root.innerHTML = `<section class="panel" aria-label="Best offers by category">
       <div class="sec-head"><h2>Best of the bunch</h2></div>
-      <p class="chimp-say" data-tier-copy></p>
       <div class="cat-grid">
-        <article><h3>💰 Biggest free drop</h3>${free.map(c => row(c, offerPhrase(c))).join('') || '<p class="unverified">None on file.</p>'}<a class="link" href="casinos.html?sort=free">More →</a></article>
-        <article><h3>📅 High daily</h3>${daily.map(c => row(c, `${c.daily} daily`)).join('') || '<p class="unverified">None on file.</p>'}<a class="link" href="casinos.html?sort=daily">More →</a></article>
-        <article><h3>⚡ Fast label</h3>${fast.map(c => row(c, c.speed)).join('') || '<p class="unverified">None on file.</p>'}<a class="link" href="casinos.html?sort=speed">More →</a></article>
+        <article><h3>Biggest free drop</h3>${casinoList(free, 'free') || '<p class="unverified">None on file.</p>'}</article>
+        <article><h3>High daily</h3>${casinoList(daily, 'high') || '<p class="unverified">None on file.</p>'}</article>
+        <article><h3>Fast label</h3>${casinoList(fast, 'fast') || '<p class="unverified">None on file.</p>'}</article>
       </div>
     </section>`;
     dressRoot(root);
@@ -1310,14 +1320,8 @@
       </ul>
     </details>
     <section class="panel" aria-label="Chump Scores">
-      <ol class="score-list">${rows.map(c => {
-        const p = scoreParts(c);
-        return `<li class="score-row">
-          <div class="score-top"><b>${esc(c.n)}</b><span class="score-num">${p.total}</span></div>
-          <p class="score-bits">${esc(offerPhrase(c))}</p>
-          <details class="tell-more"><summary>Why ${p.total}</summary><p class="score-bits">Tier ${p.tierPts} · Daily ${p.dailyPts} · Free SC ${p.signupPts} · Speed ${p.speedPts} · Promo ${p.promoPts} · Cashout ${p.verifiedPts} · Slow ${p.slowPts}</p></details>
-        </li>`;
-      }).join('')}</ol>
+      <h2>Current scores, simple list</h2>
+      ${casinoList(rows, 'scores')}
     </section>`;
   }
   function readWallet() {
@@ -1390,6 +1394,106 @@
     if (health && health.links && typeof health.links === 'object') applyHealth(health);
   }).catch(() => {});
 
+  const CHIMP_LINES = [
+    "Ain't nothin' wrong with free money, sugar.",
+    "Pockets empty? These drops ain't.",
+    "Come get your coins, darlin'.",
+    "Free play, fresh today. That's the deal.",
+    "I don't charge a dime. Scout's honor.",
+    "Stack it slow. That's how dollars happen.",
+    "Your move, sugar. The list is hot.",
+    "No purchase. No foolin'. Just the drops.",
+  ];
+  function paintChimpLine() {
+    const el = document.getElementById('chimpLine');
+    if (!el) return;
+    const s = dayISO();
+    let h = 0;
+    for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) >>> 0;
+    el.textContent = CHIMP_LINES[h % CHIMP_LINES.length];
+  }
+  function hotSlides() {
+    const slides = [];
+    const seen = new Set();
+    (ADS || []).forEach(ad => {
+      const c = casinos.find(x => x.id === ad.id);
+      if (!c || c.linkDown) return;
+      seen.add(c.id);
+      slides.push({ c, kicker: ad.kicker || c.n, headline: ad.headline || c.n, sub: ad.sub || '' });
+    });
+    const cfg = CASINO_OF_THE_WEEK || {};
+    const id = String(cfg.id || '').trim();
+    if (id && !seen.has(id)) {
+      const c = casinos.find(x => x.id === id);
+      if (c && !c.linkDown) slides.push({ c, kicker: 'Featured', headline: cfg.headline || c.n, sub: cfg.sub || '' });
+    }
+    return slides;
+  }
+  function paintHot() {
+    const root = document.getElementById('hot-now');
+    if (!root) return;
+    const slides = hotSlides();
+    if (!slides.length) { root.innerHTML = ''; return; }
+    root.innerHTML = `<div class="hot-head"><h2>Hot right now</h2><span class="srow-spon">Sponsored</span></div>
+      <div class="hot-viewport">
+        <div class="hot-track">${slides.map(s => {
+          const t = tagLink(s.c.url, { className: 'cta cta-main hot-go', dead: s.c.linkDown });
+          return `<article class="hot-card">
+            <p class="hot-kicker">${esc(s.kicker)}</p>
+            <p class="hot-line">${esc(s.headline)}</p>
+            ${s.sub ? `<p class="hot-sub">${esc(s.sub)}</p>` : ''}
+            ${t.open}${s.c.linkDown ? 'Link down' : `Grab ${esc(shortName(s.c.n))}`}${t.close}
+          </article>`;
+        }).join('')}</div>
+      </div>
+      <div class="hot-dots" role="tablist">${slides.map((_, i) => `<button type="button" class="hot-dot${i === 0 ? ' on' : ''}" aria-label="Offer ${i + 1}"></button>`).join('')}</div>`;
+    dressRoot(root);
+    const track = root.querySelector('.hot-track');
+    const dots = [...root.querySelectorAll('.hot-dot')];
+    let i = 0;
+    const go = n => {
+      i = (n + slides.length) % slides.length;
+      track.style.transform = `translateX(${-i * 100}%)`;
+      dots.forEach((d, j) => d.classList.toggle('on', j === i));
+    };
+    dots.forEach((d, j) => d.addEventListener('click', () => go(j)));
+    let x0 = null;
+    root.addEventListener('touchstart', e => { x0 = e.changedTouches[0].clientX; }, { passive: true });
+    root.addEventListener('touchend', e => {
+      if (x0 == null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1));
+      x0 = null;
+    }, { passive: true });
+    if (!reduce && slides.length > 1) {
+      let timer = setInterval(() => go(i + 1), 6500);
+      root.addEventListener('pointerdown', () => { clearInterval(timer); timer = null; });
+    }
+  }
+  function maybeCheckin() {
+    if (document.body.dataset.page !== 'home' || document.getElementById('checkin')) return;
+    const today = dayISO();
+    const seen = store.get('cc_seen', '');
+    const shown = store.get('cc_checkin', '');
+    store.set('cc_seen', today);
+    if (!seen || seen === today || shown === today) return;
+    const n = tracker().streak || 0;
+    const line = n > 0 ? `Day ${n} streak! Grab today's drops.` : `Grab today's drops.`;
+    const close = () => {
+      store.set('cc_checkin', today);
+      const el = document.getElementById('checkin');
+      if (el) el.remove();
+    };
+    document.body.insertAdjacentHTML('beforeend', `<div class="checkin" id="checkin" role="dialog" aria-label="Daily check-in">
+      <button type="button" class="checkin-x" aria-label="Dismiss">✕</button>
+      <p class="checkin-flame" aria-hidden="true">🔥</p>
+      <p class="checkin-line">${esc(line)}</p>
+      <a class="cta cta-main" href="#today-picks">Let's go</a>
+    </div>`);
+    const el = document.getElementById('checkin');
+    el.querySelector('.checkin-x').addEventListener('click', close);
+    el.querySelector('a').addEventListener('click', close);
+  }
   function paintCasinoSchema() {
     const node = document.getElementById('casino-schema');
     if (!node) return;
@@ -1434,6 +1538,9 @@
     paintWallet();
     paintLatest();
     paintFigures();
+    paintHot();
+    paintChimpLine();
+    maybeCheckin();
     mountGoatCounter();
     initReturn();
     document.addEventListener('change', e => {
@@ -1441,7 +1548,7 @@
       if (!box) return;
       setClaimed(box.dataset.claim, box.checked);
       if (box.checked) {
-        const row = box.closest('.drop-row, .card, .acc, .tr-row');
+        const row = box.closest('.srow, .drop-row, .tr-row');
         if (row) { row.classList.remove('pop-check'); void row.offsetWidth; row.classList.add('pop-check'); }
         const x = e.clientX || innerWidth / 2, y = e.clientY || innerHeight / 2;
         burst(x, y, 40, true);
@@ -1476,7 +1583,7 @@
     get total() { return figures().total; },
     figures, featured, topDrops, statNumber, sumSc, fmt, shortName, listAnd, dailyById,
     get CONTACT_EMAIL() { return CONTACT_EMAIL; },
-    card, reveal, countUp, paintFigures, toast, burst, party, slot, store, user, RESTRICTED, WATCH, STATES, reduce, $, $$,
+    casinoList, reveal, countUp, paintFigures, toast, burst, party, slot, store, user, RESTRICTED, WATCH, STATES, reduce, $, $$,
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

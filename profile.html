@@ -109,7 +109,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   const u = user();
   if (u) {
     const since = new Date(u.joined).toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
-    $('#meSub').textContent = `${u.state} · member since ${since}` + (RESTRICTED.includes(u.state) ? ' · ⚠️ restricted state' : '');
+    const where = u.state ? `${u.state} · ` : '';
+    $('#meSub').textContent = `${where}member since ${since}` + (u.state && RESTRICTED.includes(u.state) ? ' · ⚠️ restricted state' : '');
     const st = store.get('cc_tracker', { day: '', done: [], streak: 0 });
     $('#claimed').textContent = st.day === CC.dayISO() ? st.done.length : 0;
     $('#pStreak').textContent = st.streak || 0;
