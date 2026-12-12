@@ -61,9 +61,9 @@
 }
 </script>
 </head>
-<body data-page="learn" class="page-learn">
+<body data-page="learn" class="page-learn page-app">
 <div class="ln-scroll" aria-hidden="true"><span id="lnScroll"></span></div>
-<div class="wrap">
+<div class="wrap app-col">
 
   <!-- HERO -->
   <section class="ln-hero">
@@ -75,7 +75,6 @@
         <span class="t2">A CHUMP</span>
         <span class="sr-only"> How Sweepstakes Casinos Work: Rules, RTP &amp; Volatility</span>
       </h1>
-      <p class="chimp-say">Five minutes. Then you ain't a chump.</p>
       <div class="ln-chips">
         <a href="#rules">📜 The rules</a>
         <a href="#rtp">🎯 RTP</a>
@@ -286,7 +285,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* mascot speech bubble */
-  const lines = ['Yo! Class is in session 🎓', 'RTP = how much comes back 🎯', 'Low volatility = more spins 🚗', 'Never buy coins to chase a loss 🛑', 'Verify your ID early 🪪', 'Ace the quiz at the bottom 🧠'];
+  const lines = ['Class is in session, yo.', 'RTP = how much comes back 🎯', 'Low volatility = more spins 🚗', 'Never buy coins to chase a loss 🛑', 'Verify your ID early 🪪', 'Ace the quiz at the bottom 🧠'];
   let bi = 0, typeT;
   const bub = $('#lnBubble');
   const typeLine = () => {
@@ -434,7 +433,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const pass = score >= 5; store.set('cc_quiz_best', Math.max(best, score));
       $('#qBox').innerHTML = `<div class="q-end ${pass ? 'pass' : ''}">
         <div class="q-big">${score}/${Q.length}</div>${pass ? '<div class="stamp" aria-hidden="true">CERTIFIED<small>NOT A CHUMP</small></div>' : ''}
-        <h3>${pass ? '🎓 Certified Not-A-Chump' : score >= 3 ? '😅 Almost there, homie' : '🐵 Still a little chump-ish'}</h3>
+        <h3>${pass ? '🎓 Certified Not-A-Chump' : score >= 3 ? '😅 Almost there, yo' : '🐵 Still a little chump-ish'}</h3>
         <p class="muted">${pass ? 'You know more than most players. Go put it to work.' : 'Scroll back up, skim the lessons, and take another shot.'}</p>
         <div class="q-actions"><button class="cta cta-ghost" id="qAgain">Retake quiz</button>${pass ? '<a class="cta cta-main" href="casinos.html">Pick a casino <span>→</span></a>' : ''}</div></div>`;
       $('#qAgain').addEventListener('click', () => { qi = 0; score = 0; showQ(); });

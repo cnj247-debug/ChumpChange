@@ -24,7 +24,7 @@ Go to [app.pagescms.org](https://app.pagescms.org) and sign in with GitHub. Open
 1. Open **Casinos**.
 2. Add one.
 3. Fill in the name, a short id (lowercase, no spaces, like `zula`), the signup bonus, and the casino's own website.
-4. Paste your invite link in **Your invite link**. Leave it blank if you don't have one. Buttons use that link and are marked sponsored.
+4. Paste your invite link in **Your invite link**. Leave it blank if you don't have one. Buttons use that link and are marked sponsored. **Sponsored pin** puts that casino first among the invite links. 1 is the top spot. Leave it blank to keep the usual order.
 5. Save.
 
 The id is permanent. Don't rename it later or the "got it today" checkmarks break.
@@ -37,7 +37,7 @@ Open the casino and edit **Signup bonus** (the words on the row) and **Free Swee
 
 **RTP** and **Volatility** are the same. Type them only when you copied them from that casino's own page. If you don't have a number, leave them blank. The site will say RTP varies by game and point people to Rookie School. Do not guess.
 
-Daily ratings that visitors see in Today's haul are under **Bonuses → Daily bonuses**.
+Daily ratings are under **Bonuses → Daily bonuses**. **Daily free play** is the words on the row, like `1 SC + 10K GC`. Leave it blank for Unknown or an estimate. The row then says Daily bonus. **Day-1 Sweeps Coins** sorts the list. **Daily source link** is only for you. The nightly check will not wipe a filled-in amount with a blank or a High, Med, or Low rating.
 
 ## Deals
 

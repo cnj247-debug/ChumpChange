@@ -104,6 +104,16 @@ def build_proposal(records, daily, source_rows, today):
             previous_row['daily'] = rating
             row['daily'] = rating
             changes.append({'id': row['id'], 'n': row.get('n'), 'field': 'daily', 'from': shown_rating, 'to': rating, 'day': day})
+        amt = norm_space(found.get('dailyAmt'))
+        if update_daily.rating_only(amt):
+            amt = ''
+        old_amt = norm_space(previous.get('dailyAmt'))
+        protected = bool(old_amt) and (previous.get('dailyManual') or previous.get('dailySource') or not amt)
+        if amt and amt != old_amt and not protected:
+            stored_amt = old_daily.setdefault(row['id'], {})
+            stored_amt['dailyAmt'] = amt
+            lines.append(f'Daily free play: {old_amt or "-"} → {amt}.')
+            changes.append({'id': row['id'], 'n': row.get('n'), 'field': 'daily free play', 'from': old_amt or '-', 'to': amt, 'day': day})
         old_welcome = norm_space(previous.get('w'))
         if welcome and welcome != old_welcome:
             stored = old_daily.setdefault(row['id'], {})
