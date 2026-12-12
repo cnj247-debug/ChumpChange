@@ -420,13 +420,10 @@
       </div>
     </li>`;
   }
-  function casinoList(list, group) {
-    const rows = list || [];
-    if (!rows.length) return '';
+  function splitCasinoOrder(list) {
     const sponsored = [];
     const rest = [];
-    rows.forEach(c => ((c.aff && !c.linkDown) ? sponsored : rest).push(c));
-    const pinnedSponsored = sortByPin(sponsored, c => c);
+    (list || []).forEach(c => ((c.aff && !c.linkDown) ? sponsored : rest).push(c));
     rest.sort((a, b) => {
       const av = Number(a.dailySc), bv = Number(b.dailySc);
       const aOk = Number.isFinite(av), bOk = Number.isFinite(bv);
@@ -434,6 +431,79 @@
       if (aOk !== bOk) return aOk ? -1 : 1;
       return 0;
     });
+    return { sponsored: sortByPin(sponsored, c => c), rest };
+  }
+  function casinoCards(list) {
+    const { sponsored, rest } = splitCasinoOrder(list);
+    return [...sponsored, ...rest].map(casinoCard).join('');
+  }
+  function casinoCard(c) {
+    const go = tagLink(c.url, { className: 'cc-go', dead: c.linkDown });
+    const launch = c.linkDown ? '<span class="cc-go is-down">Down</span>' : `${go.open}Launch Casino${go.close}`;
+    return `<article class="ccard${paysOneSc(c) ? ' is-rich' : ''}">
+      <img src="assets/chimp-head.jpg" alt="" width="56" height="56">
+      <div class="ccard-copy">
+        <h3>${esc(c.n)}</h3>
+        <p>${esc(dailyPlayLabel(c))}</p>
+        ${c.aff ? '<p class="cc-spon">Sponsored</p>' : ''}
+      </div>
+      ${launch}
+    </article>`;
+  }
+  function feedRow(c) {
+    const go = tagLink(c.url, { className: 'cc-launch', dead: c.linkDown });
+    const launch = c.linkDown ? '<span class="cc-launch is-down">Down</span>' : `${go.open}Launch${go.close}`;
+    const claimed = isClaimed(c.id);
+    return `<li class="frow">
+      <img src="assets/chimp-head.jpg" alt="" width="48" height="48">
+      <div class="fmeta"><b>${esc(c.n)}</b><small>${esc(dailyPlayLabel(c))}</small>${c.aff ? '<em>Sponsored</em>' : ''}</div>
+      ${launch}
+      <button type="button" class="fclaim" data-feed-claim="${esc(c.id)}" ${claimed ? 'disabled' : ''}>${claimed ? 'Got it' : 'Claim'}</button>
+    </li>`;
+  }
+  function recentRow(c) {
+    const go = tagLink(c.url, { className: 'cc-launch', dead: c.linkDown });
+    const launch = c.linkDown ? '<span class="cc-launch is-down">Down</span>' : `${go.open}Launch${go.close}`;
+    return `<li class="frow">
+      <img src="assets/chimp-head.jpg" alt="" width="48" height="48">
+      <div class="fmeta"><b>${esc(c.n)}</b><small>${esc(dailyPlayLabel(c))}</small></div>
+      ${launch}
+    </li>`;
+  }
+  function paintRecent() {
+    const root = document.getElementById('recent');
+    if (!root) return;
+    const ids = store.get('cc_recent', []);
+    const played = (Array.isArray(ids) ? ids : []).map(id => casinos.find(c => c.id === id)).filter(Boolean);
+    const head = document.getElementById('recentHead');
+    let list = played;
+    if (!list.length) {
+      list = splitCasinoOrder(casinos).sponsored.slice(0, 4);
+      if (head) head.textContent = 'Sponsored picks';
+    } else if (head) head.textContent = 'Recently played';
+    root.innerHTML = list.length ? list.map(recentRow).join('') : '';
+    dressRoot(root);
+  }
+  function paintFeed() {
+    const root = document.getElementById('feedList');
+    if (!root) return;
+    const { sponsored, rest } = splitCasinoOrder(casinos);
+    root.innerHTML = [...sponsored, ...rest].map(feedRow).join('');
+    dressRoot(root);
+  }
+  function rememberRecent(c) {
+    if (!c) return;
+    const prev = store.get('cc_recent', []);
+    const next = [c.id, ...((Array.isArray(prev) ? prev : []).filter(id => id !== c.id))].slice(0, 8);
+    store.set('cc_recent', next);
+    paintRecent();
+  }
+  function casinoList(list, group) {
+    const rows = list || [];
+    if (!rows.length) return '';
+    const ordered = splitCasinoOrder(rows);
+    const pinnedSponsored = ordered.sponsored;
+    const rest = ordered.rest;
     const ol = items => `<ol class="srows">${items.map(c => casinoRow(c, group || 'list')).join('')}</ol>`;
     let html = '';
     if (pinnedSponsored.length) html += `<p class="srow-group">Sponsored picks</p>${ol(pinnedSponsored)}`;
@@ -561,9 +631,11 @@
     document.body.insertAdjacentHTML('beforeend', `
       <nav class="tabs" style="--n:5" aria-label="Sections">
         ${(() => {
-          const tabs = [['home', 'index.html', '🏠', 'Home'], ['profile', 'profile.html', '👤', 'Profile'], ['casinos', 'casinos.html', '🎰', 'Casino'], ['learn', 'learn.html', '🎓', 'Rookie'], ['broke', 'broke.html', '💥', 'Broke Mode']];
+          const tabs = [['home', 'index.html', '🏠', 'Home'], ['casinos', 'casinos.html', '🎰', 'Casinos'], ['feed', 'feed.html', '', 'Feed'], ['drops', 'drops.html', '🎁', 'Bonuses'], ['profile', 'profile.html', '👤', 'Profile']];
           const idx = tabs.findIndex(t => t[0] === page);
-          return `${idx >= 0 ? `<span class="tab-ind" style="transform:translateX(${idx * 100}%)" aria-hidden="true"></span>` : ''}${tabs.map(([k, href, ico, label]) => `<a href="${href}" class="${k === page ? 'active' : ''}" ${k === page ? 'aria-current="page"' : ''}><span class="ti" aria-hidden="true">${ico}</span><span>${label}</span></a>`).join('')}`;
+          return `${idx >= 0 ? `<span class="tab-ind" style="transform:translateX(${idx * 100}%)" aria-hidden="true"></span>` : ''}${tabs.map(([k, href, ico, label]) => k === 'feed'
+            ? `<a href="${href}" class="tab-chimp${k === page ? ' active' : ''}" ${k === page ? 'aria-current="page"' : ''} aria-label="Feed"><img src="assets/chimp-head.jpg" alt="" width="64" height="64"></a>`
+            : `<a href="${href}" class="${k === page ? 'active' : ''}" ${k === page ? 'aria-current="page"' : ''}><span class="ti" aria-hidden="true">${ico}</span><span>${label}</span></a>`).join('')}`;
         })()}
       </nav>
       <footer class="fine-print">
@@ -613,6 +685,8 @@
 
     // personalize
     const u = user();
+    const welcome = document.getElementById('welcomeLine');
+    if (welcome) welcome.textContent = u && u.name ? `Welcome back ${u.name}` : 'Welcome, chump';
     $$('[data-username]').forEach(el => { el.textContent = u ? u.name : (el.dataset.username || 'homie'); });
     $$('[data-if-user]').forEach(el => { el.hidden = !u; });
     $$('[data-if-guest]').forEach(el => { el.hidden = !!u; });
@@ -805,6 +879,8 @@
   function clickPlace(a) {
     if (!a || !a.classList) return 'outbound';
     if (a.classList.contains('hot-go')) return 'hot';
+    if (a.classList.contains('cc-go')) return 'cards';
+    if (a.classList.contains('cc-launch')) return a.closest('#recent') ? 'recent' : 'feed';
     if (a.classList.contains('srow-go')) {
       if (a.closest('#today-picks')) return 'hero';
       if (a.closest('#daily-list')) return 'daily';
@@ -1577,6 +1653,8 @@
     paintFigures();
     paintHot();
     paintChimpLine();
+    paintRecent();
+    paintFeed();
     maybeCheckin();
     mountGoatCounter();
     initReturn();
@@ -1593,12 +1671,20 @@
       }
     });
     document.addEventListener('click', e => {
+      const claim = e.target.closest && e.target.closest('[data-feed-claim]');
+      if (claim && !claim.disabled) {
+        setClaimed(claim.dataset.feedClaim, true);
+        claim.textContent = 'Got it';
+        claim.disabled = true;
+        toast('Checked. Look at you 🐵');
+      }
       const a = e.target.closest && e.target.closest('a[href]');
       if (!a) return;
       dressAnchor(a);
       const casino = casinoFromURL(a.href);
       if (casino) {
         rememberCasinoClick(casino);
+        rememberRecent(casino);
         trackCasinoClick(casino, a);
       }
     }, true);
@@ -1620,7 +1706,7 @@
     get total() { return figures().total; },
     figures, featured, topDrops, statNumber, sumSc, fmt, shortName, listAnd, dailyById,
     get CONTACT_EMAIL() { return CONTACT_EMAIL; },
-    casinoList, reveal, countUp, paintFigures, toast, burst, party, slot, store, user, RESTRICTED, WATCH, STATES, reduce, $, $$,
+    casinoList, casinoCards, reveal, countUp, paintFigures, toast, burst, party, slot, store, user, RESTRICTED, WATCH, STATES, reduce, $, $$,
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

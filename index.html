@@ -55,87 +55,52 @@
 }
 </script>
 </head>
-<body data-page="home">
-<div class="wrap">
+<body data-page="home" class="page-app">
+<div class="wrap app-col">
 
-  <section class="intro welcome" id="join">
-    <div class="intro-art">
-      <div class="hero-art hero-mascot">
-        <picture>
-          <source srcset="assets/chimp-casinos.webp" type="image/webp">
-          <img src="assets/chimp-casinos.jpg" alt="Chump Change chimp mascot holding fans of cash" width="600" height="600">
-        </picture>
-      </div>
+  <section class="app-hero">
+    <div class="hero-art hero-mascot">
+      <picture>
+        <source srcset="assets/chimp-casinos.webp" type="image/webp">
+        <img src="assets/chimp-casinos.jpg" alt="Chump Change chimp mascot holding fans of cash" width="600" height="600">
+      </picture>
     </div>
-    <div class="intro-copy">
-      <h1 class="hero-kicker">Free Sweeps Coins &amp; Daily Free Play</h1>
-      <p class="hero-slogan">Turning chump change into dollar bills.</p>
-      <p class="chimp-say" id="chimpLine">Free sweeps bonuses, fresh every day.</p>
-      <p class="hero-count"><b data-count="scplus">…</b> casinos paying 1 SC+ a day</p>
-      <a class="cta cta-main hero-cta" href="#today-picks">Grab today's free coins <span>→</span></a>
-
-      <form class="join-row" id="joinForm" action="https://e62230fb.sibforms.com/v2/serve/MUIFANHfSfizc7D9NFluEH9bFm5YSnXITM5FRcqjB9JdY8ki7xVSRFh3FGB6RMDr4cEyXQ3T0xU-sfXHdj-wSQYSJ3otkeS76JOMXbZxzI1zhUhx7SQHSzrRo8zdcLSb8VOLTqw9JXjVkhfG7ncu473vAl3vzsq6Yg9Qe8Rf70VQfnLGcqhK_zRKJs_KoAwIxwCmhHb4GKE1gujlHQ==" method="POST" data-if-guest novalidate>
-        <input type="hidden" name="FIRSTNAME" value="Homie">
-        <label class="sr-only" for="joinEmail">Email</label>
-        <input id="joinEmail" name="EMAIL" type="email" required placeholder="you@email.com" autocomplete="email">
-        <button class="cta cta-ghost" id="joinBtn" type="submit">Join free</button>
-        <label class="join-age"><input type="checkbox" id="joinAge" required> By joining you confirm you're 18+ (21+ where required).</label>
-        <div class="form-err" id="formErr" role="alert"></div>
-        <input type="text" name="email_address_check" value="" style="display:none" tabindex="-1" autocomplete="off">
-        <input type="hidden" name="locale" value="en">
-      </form>
-
-      <p class="joined" data-if-user hidden>You're in, <b data-username>homie</b>. <a class="link" href="profile.html">Open your profile</a></p>
-      <p class="updated-line" id="updatedLine"><span class="pulse-dot" aria-hidden="true"></span> <span id="updatedText">Daily bonus check</span></p>
-    </div>
+    <p class="app-logo" aria-hidden="true"><span class="w1">CHUMP</span> <span class="w2">CHANGE</span></p>
+    <h1>Free Sweeps Coins &amp; Daily Free Play</h1>
+    <p class="hero-slogan">Turn Chump Change Into Dollar Bills.</p>
+    <p class="chimp-say" id="chimpLine">Free sweeps bonuses, fresh every day.</p>
+    <p class="hero-count"><b data-count="scplus">…</b> casinos paying 1 SC+ a day</p>
   </section>
 
-  <section class="live-stats" aria-label="Today's numbers">
-    <div><b data-count="n">…</b><small>Casinos</small></div>
-    <div><b data-count="drops">…</b><small>Daily drops</small></div>
-    <div><b data-count="streak">…</b><small>Your streak</small></div>
+  <nav class="app-menu" aria-label="Home menu">
+    <a class="menu-btn" id="welcomeLine" href="profile.html">Welcome, chump</a>
+    <a class="menu-btn" href="feed.html"><span class="mi" aria-hidden="true">✨</span> Free spins / Daily free coins</a>
+    <a class="menu-btn" href="casinos.html"><span class="mi" aria-hidden="true">🎰</span> Top casinos</a>
+    <a class="menu-btn" href="drops.html"><span class="mi" aria-hidden="true">💎</span> Recent jackpots</a>
+    <a class="menu-btn menu-orange" href="broke.html">I'm Broke Mode</a>
+    <a class="menu-link" href="learn.html">Rookie School</a>
+  </nav>
+
+  <section class="app-recent" aria-label="Recently played">
+    <h2 id="recentHead">Recently played</h2>
+    <ul class="frows" id="recent"></ul>
   </section>
 
-  <section id="hot-now" class="hot" aria-label="Hot right now"></section>
-
-  <section id="today-picks" class="today-picks" aria-label="Today's free play"><h2>Today's free play</h2></section>
-  <div id="daily-list" class="block"></div>
-  <div id="categories" class="block"></div>
-  <div id="stateFinder" class="block"></div>
-  <div id="dropPreview" class="block"></div>
-
-  <section class="block play-band" id="rookie">
-    <p class="chimp-say">Class is in session, sugar.</p>
-    <h2>Don't be a chump.</h2>
-    <div class="sticker-row" aria-hidden="true"><span>GC = fun</span><span>SC = prizes</span><span>Low · Med · High</span></div>
-    <a class="cta cta-ghost" href="learn.html">Rookie School <span>→</span></a>
-    <details class="tell-more"><summary>Tell me more</summary><p>Gold Coins are play money. Sweeps Coins are the ones a casino may redeem. The school has the RTP slider, the volatility ride, and a quiz.</p></details>
-  </section>
-
-  <section class="block play-band" id="brokeTease">
-    <p class="chimp-say">Pocket lint is a budget.</p>
-    <h2>Broke Mode.</h2>
-    <p class="intro-lead"><span data-tier-copy></span></p>
-    <a class="cta cta-main" href="broke.html">I'm broke, let's go <span>→</span></a>
-  </section>
-
-  <div id="latestNotes" class="block"></div>
-  <div id="deals" class="block"></div>
-
-  <section class="block">
-    <div class="block-head"><h2>Real talk.</h2></div>
-    <div class="faq">
-      <details><summary>Is every offer free?</summary><p>This site is free. A green badge is a free no-deposit. A purchase badge costs money. Buying doesn't improve your odds.</p></details>
-      <details><summary>What's an SC?</summary><p>Sweeps Coins may be redeemed under that casino's rules. Gold Coins are for fun. We don't convert other coins into SC.</p></details>
-      <details><summary>My state?</summary><p>Restricted: <span data-restricted>several states</span>. Watch list: <span data-watch>others</span>. Restricted states can't get Bonus Alerts. Check each casino.</p></details>
-      <details><summary>How do y'all get paid?</summary><p>Some links are sponsored. A commission never changes your bonus or the Chump Score.</p></details>
-    </div>
-  </section>
-
-  <!-- FINAL CTA -->
-  <section class="block final rv">
-    <h2>Stop being a chump. <span>Grab a dollar bill.</span></h2>
-    <a class="cta cta-main" href="casinos.html">Browse all <span data-n>…</span> casinos <span>→</span></a>
+  <section class="app-join" id="join">
+    <h2>Bonus alerts</h2>
+    <form class="join-row" id="joinForm" action="https://e62230fb.sibforms.com/v2/serve/MUIFANHfSfizc7D9NFluEH9bFm5YSnXITM5FRcqjB9JdY8ki7xVSRFh3FGB6RMDr4cEyXQ3T0xU-sfXHdj-wSQYSJ3otkeS76JOMXbZxzI1zhUhx7SQHSzrRo8zdcLSb8VOLTqw9JXjVkhfG7ncu473vAl3vzsq6Yg9Qe8Rf70VQfnLGcqhK_zRKJs_KoAwIxwCmhHb4GKE1gujlHQ==" method="POST" data-if-guest novalidate>
+      <input type="hidden" name="FIRSTNAME" value="Homie">
+      <label class="sr-only" for="joinEmail">Email</label>
+      <input id="joinEmail" name="EMAIL" type="email" required placeholder="you@email.com" autocomplete="email">
+      <button class="cta cta-ghost" id="joinBtn" type="submit">Join free</button>
+      <label class="join-age"><input type="checkbox" id="joinAge" required> By joining you confirm you're 18+ (21+ where required).</label>
+      <div class="form-err" id="formErr" role="alert"></div>
+      <input type="text" name="email_address_check" value="" style="display:none" tabindex="-1" autocomplete="off">
+      <input type="hidden" name="locale" value="en">
+    </form>
+    <p class="joined" data-if-user hidden>You're in, <b data-username>homie</b>. <a class="link" href="profile.html">Open your profile</a></p>
+    <p class="updated-line" id="updatedLine"><span class="pulse-dot" aria-hidden="true"></span> <span id="updatedText">Daily bonus check</span></p>
+    <p class="fine">Sponsored links are marked. 18+ (21+ where required). No purchase necessary.</p>
   </section>
 </div>
 
@@ -172,6 +137,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     f.FIRSTNAME.value = name;
     f.EMAIL.value = email;
     store.set('cc_user', { name, email, state: '', joined: Date.now() });
+    const welcome = document.getElementById('welcomeLine');
+    if (welcome) welcome.textContent = `Welcome back ${name}`;
     fetch(form.action, { method: 'POST', body: new FormData(form), mode: 'no-cors' })
       .then(() => {
         showJoined({ name });

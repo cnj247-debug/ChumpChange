@@ -34,6 +34,7 @@ FEED_KEEP = 30
 SITEMAP_PAGES = [
     f'{SITE}/',
     f'{SITE}/casinos.html',
+    f'{SITE}/feed.html',
     f'{SITE}/learn.html',
     f'{SITE}/profile.html',
     f'{SITE}/broke.html',
