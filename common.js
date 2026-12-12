@@ -666,7 +666,7 @@
           </div>
           <div class="sound-dock" id="soundDock"><span class="sound-label">Sound</span></div>
           <p class="fp-updated" id="fpUpdated"></p>
-          <p class="fp-contact">Contact: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> · Cassie Holifield</p>
+          <p class="fp-contact">Contact: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> · Cassie Holifield · Telegram <a href="https://t.me/ChumpChangeWin" target="_blank" rel="noopener">@ChumpChangeWin</a></p>
           <p class="fp-legal">© <span id="yr"></span> Chump Change · chumpchange.win · All casino names and trademarks belong to their respective owners and are used for identification only. Chump Change is not affiliated with or endorsed by any casino listed unless stated.</p>
         </div>
       </footer>
