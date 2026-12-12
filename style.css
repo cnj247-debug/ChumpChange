@@ -1201,7 +1201,7 @@ img,svg,video{max-width:100%;height:auto}
 }
 @media(max-width:919px){.intro h1{text-align:center}}
 
-.welcome .hero-art{max-width:min(40vw,156px);border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 0 6px #ffc93a33,0 0 42px #ffc93a88;animation:heroPop .7s var(--ease) both,heroFloat 3.4s ease-in-out .7s infinite}
+.welcome .hero-art{max-width:min(34vw,124px);border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 0 6px #ffc93a33,0 0 42px #ffc93a88;animation:heroPop .7s var(--ease) both,heroFloat 3.4s ease-in-out .7s infinite}
 .welcome .hero-art img{border-radius:50%}
 @keyframes heroPop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
 @keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
@@ -1209,12 +1209,13 @@ img,svg,video{max-width:100%;height:auto}
   .welcome.intro{align-items:center}
   .welcome .intro-art{order:2}
   .welcome .intro-copy{order:1}
-  .welcome .hero-art{max-width:250px}
+  .welcome .hero-art{max-width:220px}
 }
 @media(prefers-reduced-motion:reduce){.welcome .hero-art{animation:none}}
 .hero-kicker{margin:0 0 6px;font-size:clamp(15px,3.6vw,18px);font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--gold)}
-.hero-slogan{margin:0 0 8px;font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,6.4vw,3.2rem);line-height:.95}
-.hero-count{margin:0 0 10px;font-weight:800}
+.hero-slogan{margin:0 0 8px;font-family:var(--display);font-weight:400;font-size:clamp(1.55rem,6vw,3.2rem);line-height:.95}
+@media(min-width:920px){.hero-slogan{font-size:2.15rem}}
+.hero-count{margin:0 0 6px;font-weight:800}
 .hero-count b{color:var(--gold);font-family:var(--display);font-weight:400;font-size:1.4rem}
 .hero-cta{width:100%;min-height:54px;font-size:18px;margin:4px 0 12px}
 @media(min-width:720px){.hero-cta{width:auto;min-width:260px}}
@@ -1253,19 +1254,21 @@ img,svg,video{max-width:100%;height:auto}
 .srows{list-style:none;margin:4px 0 0;padding:0}
 .srow{border-bottom:1px solid #ffffff1c}
 .srow-line{display:flex;align-items:center;gap:8px;min-height:58px}
-.srow-main{flex:1;min-width:0;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border:0;background:transparent;color:#fff;font:inherit;text-align:left;cursor:pointer}
+.srow-main{flex:1;min-width:0;display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;align-items:center;padding:8px 0;border:0;background:transparent;color:#fff;font:inherit;text-align:left;cursor:pointer}
 .srow-main:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 .srow-logo{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;color:#14063f;background:hsl(var(--h),78%,64%)}
-.srow-name{display:flex;align-items:center;gap:6px;min-width:0;font-weight:900;font-size:16px}
+.srow-name{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;font-weight:900;font-size:16px}
+.srow-idline{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%}
 .srow-label{min-width:0;white-space:normal;line-height:1.15}
 .srow-new,.srow-spon{flex:none;font-style:normal;font-size:10px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:999px}
 .srow-new{background:var(--gold);color:#14063f}
 .srow-spon{background:var(--lime);color:#14063f}
-.srow-amt{color:var(--gold);font-weight:800;font-size:13px;white-space:nowrap}
+.srow-amt{color:var(--gold);font-weight:800;font-size:12px;line-height:1.25;white-space:normal}
+.srow.is-rich{background:linear-gradient(90deg,#ffc93a22,transparent 78%);box-shadow:inset 3px 0 0 var(--gold);border-radius:12px}
 .srow-go{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 12px;border-radius:999px;background:linear-gradient(180deg,#d8ff6a,var(--lime));color:#14063f;font-weight:900;font-size:14px;text-decoration:none}
 .srow-go.is-down{background:#ffffff18;color:var(--mut)}
 .srow-more{padding:0 0 10px 44px}
 .srow-more[hidden]{display:none}
 .srow-note{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--mut)}
 .srow.is-down{opacity:.6}
-@media(max-width:420px){.srow-name{font-size:15px}.srow-amt{font-size:12px}.srow-go{padding:0 10px}}
+@media(max-width:420px){.srow-name{font-size:15px}.srow-amt{font-size:11.5px}.srow-go{padding:0 10px}}

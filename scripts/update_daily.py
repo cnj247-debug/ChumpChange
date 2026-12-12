@@ -136,6 +136,34 @@ def level(v):
     v = v.strip().upper()
     return {'HIGH': 'High', 'MED': 'Med', 'LOW': 'Low'}.get(v, v.title() if v and v != '-' else '-')
 
+def rating_only(text):
+    """True when the text is empty or just a High / Med / Low rating."""
+    text = re.sub(r'\s+', ' ', str(text or '')).replace('\xa0', ' ').strip().lower()
+    return text in {'', 'high', 'med', 'medium', 'low', 'none', '-', '—', '–', 'n/a', 'na'}
+
+
+def keep_hand_daily(prev, row, scraped_amt=''):
+    """Keep a hand-set daily amount. A blank or a rating cannot replace it.
+
+    Day-1 SC, gold coins, and the source link are copied through so a refresh
+    of the signup columns does not drop them.
+    """
+    prev = prev or {}
+    for key in ('dailySc', 'dailyGc', 'dailySource', 'dailyManual'):
+        if prev.get(key) not in (None, ''):
+            row[key] = prev[key]
+    saved = str(prev.get('dailyAmt') or '').strip()
+    incoming = '' if rating_only(scraped_amt) else str(scraped_amt or '').strip()
+    protected = bool(saved) and (not incoming or prev.get('dailyManual') or prev.get('dailySource'))
+    if protected:
+        row['dailyAmt'] = saved
+    elif incoming:
+        row['dailyAmt'] = incoming
+    elif saved:
+        row['dailyAmt'] = saved
+    return row
+
+
 def sc_amount(text):
     match = re.search(r'([\d,]+(?:\.\d+)?)\s*SC\b', text or '', re.I)
     if not match:
@@ -166,11 +194,7 @@ def main():
         rating = d.get('daily') if d.get('daily') in ('High', 'Med', 'Low', 'None') else None
         prev = old_map.get(cid) or {}
         row = {'daily': rating or prev.get('daily') or '-', 'w': welcome or 'See site', 'sc': sc_amount(welcome) or 0}
-        amt = (d.get('dailyAmt') or '').strip()
-        if amt:
-            row['dailyAmt'] = amt
-        elif prev.get('dailyAmt'):
-            row['dailyAmt'] = prev.get('dailyAmt')
+        keep_hand_daily(prev, row, d.get('dailyAmt'))
         if prev:
             for key, label in (('daily', 'daily'), ('w', 'signup'), ('dailyAmt', 'daily free play')):
                 if prev.get(key) != row.get(key) and (prev.get(key) or row.get(key)):

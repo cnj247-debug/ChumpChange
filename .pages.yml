@@ -187,7 +187,19 @@ content:
               - name: dailyAmt
                 label: Daily free play
                 type: string
-                description: The daily login amount, like 0.3 SC or 1 SC + 5K GC. Leave this blank when the source only says High, Med, or Low.
+                description: The words on the row, like 0.3 SC + 5K GC. Leave this blank for Unknown or an estimate. The row then says Daily bonus.
+              - name: dailySc
+                label: Day-1 Sweeps Coins
+                type: number
+                description: Sorts the list. Day one only. A streak max is not this number. Leave blank when there is no day-1 Sweeps Coin amount.
+              - name: dailyGc
+                label: Daily gold coins
+                type: number
+                description: Gold coins that come with the daily login. Not shown on the row.
+              - name: dailySource
+                label: Daily source link
+                type: string
+                description: Where the daily amount came from. Not shown on the site.
               - name: w
                 label: Signup bonus on the source
                 type: string

@@ -185,6 +185,7 @@
     if (key === 'fast') return f.fast;
     if (key === 'drops') return casinos.filter(c => c.daily === 'High' || c.daily === 'Med' || c.daily === 'Low').length;
     if (key === 'streak') return (tracker().streak || 0);
+    if (key === 'scplus') return casinos.filter(paysOneSc).length;
     const n = parseFloat(key);
     return Number.isFinite(n) ? n : 0;
   }
@@ -355,18 +356,24 @@
     if (c.affDown) return 'Invite link down · official site shown';
     return 'No affiliate link on file';
   }
-  /* Daily login amount only. Signup text in daily.json (`w` / `sc`) is not this. */
+  /* Daily login words only. Signup text in daily.json (`w` / `sc`) is not this. */
   function dailyPlayLabel(c) {
     const text = String(c.dailyAmount || '').trim();
-    if (!text || text === '-' || text === '—') return 'Daily bonus';
-    if (/daily/i.test(text) || /\+/.test(text) || /\bGC\b/i.test(text)) return text;
-    return `${text} daily`;
+    if (!text || text === '-' || text === '—' || /^(high|med|medium|low|none)$/i.test(text)) return 'Daily bonus';
+    if (/^unknown$/i.test(text) || /\(est\.?\)/i.test(text)) return 'Daily bonus';
+    return text;
+  }
+  function paysOneSc(c) {
+    const n = Number(c.dailySc);
+    return Number.isFinite(n) && n >= 1 && /\bSC\b/i.test(dailyPlayLabel(c));
   }
   function applyDailyRow(c, d) {
     if (!c || !d) return;
     if (d.daily) c.daily = d.daily;
     const amt = [d.dailyAmt, d.dailyAmount, d.dailyPlay, d.login].map(v => String(v || '').trim()).find(v => v && v !== '-' && v !== '—');
-    if (amt) c.dailyAmount = amt;
+    if (amt && !/^(high|med|medium|low|none)$/i.test(amt) && !/^unknown$/i.test(amt) && !/\(est\.?\)/i.test(amt)) c.dailyAmount = amt;
+    const sc = Number(d.dailySc);
+    if (d.dailySc != null && d.dailySc !== '' && Number.isFinite(sc)) c.dailySc = sc;
   }
   function signupNote(c) {
     const phrase = offerPhrase(c);
@@ -384,12 +391,15 @@
     const note = signupNote(c);
     const go = tagLink(c.url, { className: 'srow-go', dead: c.linkDown });
     const grab = c.linkDown ? '<span class="srow-go is-down">Down</span>' : `${go.open}Grab it${go.close}`;
-    return `<li class="srow${c.linkDown ? ' is-down' : ''}" data-id="${esc(c.id)}">
+    const rich = paysOneSc(c);
+    return `<li class="srow${c.linkDown ? ' is-down' : ''}${rich ? ' is-rich' : ''}" data-id="${esc(c.id)}">
       <div class="srow-line">
         <button type="button" class="srow-main" aria-expanded="false" aria-controls="${panelId}">
           <span class="srow-logo" style="--h:${hue(c)}" aria-hidden="true">${esc(mono(c.n))}</span>
-          <span class="srow-name"><span class="srow-label">${esc(c.n)}</span>${c.isNew ? '<em class="srow-new">New</em>' : ''}</span>
-          <span class="srow-amt">${esc(dailyPlayLabel(c))}</span>
+          <span class="srow-name">
+            <span class="srow-idline"><span class="srow-label">${esc(c.n)}</span>${c.isNew ? '<em class="srow-new">New</em>' : ''}</span>
+            <span class="srow-amt">${esc(dailyPlayLabel(c))}</span>
+          </span>
         </button>
         ${grab}
       </div>
@@ -405,6 +415,13 @@
     const sponsored = [];
     const rest = [];
     rows.forEach(c => ((c.aff && !c.linkDown) ? sponsored : rest).push(c));
+    rest.sort((a, b) => {
+      const av = Number(a.dailySc), bv = Number(b.dailySc);
+      const aOk = Number.isFinite(av), bOk = Number.isFinite(bv);
+      if (aOk && bOk && av !== bv) return bv - av;
+      if (aOk !== bOk) return aOk ? -1 : 1;
+      return 0;
+    });
     const ol = items => `<ol class="srows">${items.map(c => casinoRow(c, group || 'list')).join('')}</ol>`;
     let html = '';
     if (sponsored.length) html += `<p class="srow-group">Sponsored picks</p>${ol(sponsored)}`;

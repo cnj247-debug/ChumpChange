@@ -54,6 +54,21 @@ class ProposalTests(unittest.TestCase):
         items, _records, _daily = propose_bonuses.build_proposal(records, daily, src, TODAY)
         self.assertEqual(items, [])
 
+    def test_a_rating_cannot_wipe_a_hand_set_amount(self):
+        records = [casino('zula', 'Zula Casino')]
+        daily = {'casinos': [{'id': 'zula', 'daily': 'Med', 'w': '10 SC', 'sc': 10, 'dailyAmt': '1 SC + 10K GC', 'dailySc': 1, 'dailyGc': 10000, 'dailySource': 'https://example.com/zula', 'dailyManual': True}], 'changes': []}
+        src = {update_daily.norm('Zula Casino'): {'name': 'Zula Casino', 'daily': 'High', 'w': '10 SC', 'dailyAmt': 'High'}}
+        items, _records, new_daily = propose_bonuses.build_proposal(records, daily, src, TODAY)
+        saved = {row['id']: row for row in new_daily['casinos']}
+        self.assertEqual(saved['zula']['dailyAmt'], '1 SC + 10K GC')
+        self.assertEqual(saved['zula']['dailySc'], 1)
+        self.assertEqual(saved['zula']['dailySource'], 'https://example.com/zula')
+        self.assertFalse(any('Daily free play' in line for item in items for line in item['lines']))
+        blank = {update_daily.norm('Zula Casino'): {'name': 'Zula Casino', 'daily': 'High', 'w': '10 SC', 'dailyAmt': ''}}
+        kept = propose_bonuses.build_proposal(records, daily, blank, TODAY)
+        self.assertEqual(kept[2]['casinos'][0]['dailyAmt'], '1 SC + 10K GC')
+        self.assertEqual(kept[2]['casinos'][0]['dailyGc'], 10000)
+
     def test_daily_amount_is_saved_and_a_blank_does_not_wipe_it(self):
         records = [casino('zula', 'Zula Casino')]
         daily = {'casinos': [{'id': 'zula', 'daily': 'Med', 'w': '10 SC', 'sc': 10}], 'changes': []}

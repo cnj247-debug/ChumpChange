@@ -185,7 +185,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!d) return;
     if (d.daily) c.daily = d.daily;
     const amt = [d.dailyAmt, d.dailyAmount, d.dailyPlay, d.login].map(v => String(v || '').trim()).find(v => v && v !== '-' && v !== '—');
-    if (amt) c.dailyAmount = amt;
+    if (amt && !/^(high|med|medium|low|none)$/i.test(amt) && !/^unknown$/i.test(amt) && !/\(est\.?\)/i.test(amt)) c.dailyAmount = amt;
+    const sc = Number(d.dailySc);
+    if (d.dailySc != null && d.dailySc !== '' && Number.isFinite(sc)) c.dailySc = sc;
   });
   const rank = { High: 0, Med: 1, Low: 2 };
   const lvl = c => `<span class="dl dl-${(c.daily || '-').toLowerCase()}">${c.daily === '-' ? 'No' : c.daily} daily</span>`;
