@@ -423,7 +423,7 @@
   function splitCasinoOrder(list) {
     const sponsored = [];
     const rest = [];
-    (list || []).forEach(c => ((c.aff && !c.linkDown) ? sponsored : rest).push(c));
+    (list || []).forEach(c => ((inAffiliateGroup(c) && !c.linkDown) ? sponsored : rest).push(c));
     rest.sort((a, b) => {
       const av = Number(a.dailySc), bv = Number(b.dailySc);
       const aOk = Number.isFinite(av), bOk = Number.isFinite(bv);
@@ -433,22 +433,48 @@
     });
     return { sponsored: sortByPin(sponsored, c => c), rest };
   }
+  function hasReferral(c) {
+    return !!String((c && c.affiliate) || '').trim();
+  }
+  function inAffiliateGroup(c) {
+    return !!(c && (c.isAffiliate === true || hasReferral(c)));
+  }
+  function welcomeScText(c) {
+    if (Number(c.sc) > 0) return fmt(c.sc);
+    const match = String(c.w || '').match(/([\d][\d,]*(?:\.\d+)?)\s*SC\b/i);
+    return match ? match[1] : '';
+  }
+  function welcomeGcText(c) {
+    const blob = `${c.extra || ''} ${c.w || ''}`;
+    const match = blob.match(/([\d][\d,]*(?:\.\d+)?\s*[kKmM]?)\s*(?:GC|Gold Coins)\b/i);
+    return match ? match[1].replace(/\s+/g, '') : '';
+  }
+  function dashCell(value) {
+    const text = String(value == null ? '' : value).trim();
+    if (!text || text === '-' || text === '—' || /^see site$/i.test(text)) return '<span class="dim">—</span>';
+    return esc(text);
+  }
   function casinoCards(list) {
     const { sponsored, rest } = splitCasinoOrder(list);
-    return [...sponsored, ...rest].map(casinoCard).join('');
+    return [...sponsored, ...rest].map(slimRow).join('');
   }
-  function casinoCard(c) {
-    const go = tagLink(c.url, { className: 'cc-go', dead: c.linkDown });
-    const launch = c.linkDown ? '<span class="cc-go is-down">Down</span>' : `${go.open}Launch Casino${go.close}`;
-    return `<article class="ccard${paysOneSc(c) ? ' is-rich' : ''}">
-      <img src="assets/chimp-head.jpg" alt="" width="56" height="56">
-      <div class="ccard-copy">
-        <h3>${esc(c.n)}</h3>
-        <p>${esc(dailyPlayLabel(c))}</p>
-        ${c.aff ? '<span class="cc-spon">Sponsored</span>' : ''}
-      </div>
-      ${launch}
-    </article>`;
+  function slimRow(c) {
+    const go = tagLink(c.url, { className: 'cc-go slim-go', dead: c.linkDown });
+    const visit = c.linkDown ? '<span class="slim-go is-down">Down</span>' : `${go.open}Visit${go.close}`;
+    return `<li class="slim">
+      <span class="slim-who">
+        <span class="srow-logo" style="--h:${hue(c)}" aria-hidden="true">${esc(mono(c.n))}</span>
+        <span class="slim-name">${esc(c.n)}</span>
+        ${hasReferral(c) ? '<span class="cc-spon">Sponsored</span>' : ''}
+      </span>
+      <span class="slim-stats">
+        <span><b>RTP</b> ${dashCell(c.rtp)}</span>
+        <span><b>Vol</b> ${dashCell(c.volatility)}</span>
+        <span><b>SC</b> ${dashCell(welcomeScText(c))}</span>
+        <span><b>GC</b> ${dashCell(welcomeGcText(c))}</span>
+      </span>
+      ${visit}
+    </li>`;
   }
   function feedRow(c) {
     const go = tagLink(c.url, { className: 'cc-launch', dead: c.linkDown });

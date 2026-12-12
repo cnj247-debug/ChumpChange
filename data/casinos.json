@@ -105,7 +105,8 @@
   "loc": "USA - Delaware",
   "isNew": false,
   "url": "https://sportzino.com",
-  "note": "Sports picks & slots social sweepstakes."
+  "note": "Sports picks & slots social sweepstakes.",
+  "isAffiliate": true
  },
  {
   "id": "luckylandcasino",
