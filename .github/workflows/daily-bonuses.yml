@@ -7,6 +7,7 @@ on:
 permissions:
   contents: write
   issues: write
+  pull-requests: write
 # One refresh at a time per branch. A second run waits, then checks out the
 # tip (including the first run's commit) instead of racing a push.
 concurrency:
@@ -40,12 +41,18 @@ jobs:
           python-version: '3.12'
       - run: pip install beautifulsoup4
         if: steps.gate.outputs.go == 'yes'
-      - name: Refresh daily bonus ratings
+      # Bonus amounts are not published here. This opens or updates one pull
+      # request for Cassie to merge. A failed check does not block link health.
+      - name: Propose bonus changes for review
         if: steps.gate.outputs.go == 'yes'
-        run: python scripts/update_daily.py
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          BONUS_BASE_BRANCH: ${{ github.ref_name }}
+        run: python scripts/propose_bonuses.py
       # Link check, deal expiry, casino dates, RSS, sitemap, homepage timestamp.
-      # Each step keeps the last good file if it fails, and this step does not
-      # fail the job, so a later problem still lets daily.json commit.
+      # Each step keeps the last good file if it fails. Bonus files are not committed here.
       - name: Refresh links, deals, dates, and feeds
         if: steps.gate.outputs.go == 'yes'
         run: python scripts/maintain.py
@@ -55,7 +62,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
           branch="${GITHUB_REF_NAME}"
-          paths=(data/daily.json data/deals.json data/link-health.json data/casinos-meta.json data/site.json data/feed-archive.json feed.xml sitemap.xml robots.txt)
+          paths=(data/deals.json data/link-health.json data/casinos-meta.json data/site.json data/feed-archive.json feed.xml sitemap.xml robots.txt)
           commit_refresh() {
             for p in "${paths[@]}"; do
               if [ -e "$p" ]; then git add -- "$p"; fi
@@ -83,7 +90,6 @@ jobs:
               echo "Rebase conflict on attempt ${attempt}; regenerating on latest ${branch}"
               git rebase --abort || true
               git reset --hard "origin/$branch"
-              python scripts/update_daily.py
               python scripts/maintain.py
               commit_refresh && rc=0 || rc=$?
               if [ "$rc" -eq 2 ]; then

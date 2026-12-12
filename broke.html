@@ -176,7 +176,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   let daily = null;
   try { daily = await (await fetch('data/daily.json', { cache: 'no-cache' })).json(); } catch (e) {}
   /* Daily ratings can refresh. Signup SC stays on the shared casino list so totals match every other page. */
-  if (daily && daily.casinos) casinos.forEach(c => { const d = daily.casinos[c.id]; if (d && d.daily) c.daily = d.daily; });
+  const byId = CC.dailyById(daily);
+  if (byId) casinos.forEach(c => { const d = byId[c.id]; if (d && d.daily) c.daily = d.daily; });
   const rank = { High: 0, Med: 1, Low: 2 };
   const lvl = c => `<span class="dl dl-${(c.daily || '-').toLowerCase()}">${c.daily === '-' ? 'No' : c.daily} daily</span>`;
   {

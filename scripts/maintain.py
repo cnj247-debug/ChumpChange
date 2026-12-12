@@ -81,32 +81,59 @@ def warn(msg):
     print(f'::warning::{msg}')
 
 
-def parse_directory(js=None):
-    """Casino ids, names, welcome text, official URLs, and every referral URL."""
-    if js is None:
-        js = (ROOT / 'common.js').read_text()
-    casinos = []
-    for line in js.splitlines():
-        cid = re.search(r'"id": "([^"]+)"', line)
-        if not cid:
+def norm_name(value):
+    return re.sub(r'(casino|social|sweeps|\.us|\.com|\.cc|[^a-z0-9])', '', str(value or '').lower())
+
+
+def load_excludes():
+    """Casinos Cassie removed. The nightly scrape must not bring them back."""
+    data = read_json(ROOT / 'data' / 'excludes.json', {}) or {}
+    rows = data.get('casinos') if isinstance(data, dict) else []
+    if not isinstance(rows, list):
+        rows = []
+    ids, names = set(), set()
+    for row in rows:
+        if not isinstance(row, dict):
             continue
-        name = re.search(r'"n": "([^"]*)"', line)
-        welcome = re.search(r'"w": "([^"]*)"', line)
-        url = re.search(r'"url": "(https?://[^"]+)"', line)
-        casinos.append({
-            'id': cid.group(1),
-            'name': name.group(1) if name else cid.group(1),
-            'welcome': welcome.group(1) if welcome else '',
-            'official': url.group(1) if url else '',
-        })
-    # Casinos closed to new signups (CLOSED_TO_NEW in common.js) are not tracked, listed, or link-checked.
-    closed = set()
-    m_closed = re.search(r"CLOSED_TO_NEW = new Set\(\[([^\]]*)\]\)", js)
-    if m_closed:
-        closed = set(re.findall(r"'([^']+)'", m_closed.group(1)))
-    casinos = [c for c in casinos if c['id'] not in closed]
-    by_id = {c['id']: c for c in casinos}
-    links = {}
+        if row.get('id'):
+            ids.add(str(row['id']))
+            names.add(norm_name(row['id']))
+        if row.get('name'):
+            names.add(norm_name(row['name']))
+    return ids, names
+
+
+def is_excluded(row, ids, names):
+    cid = str((row or {}).get('id') or '')
+    name = str((row or {}).get('n') or (row or {}).get('name') or '')
+    return cid in ids or norm_name(cid) in names or (name and norm_name(name) in names)
+
+
+def daily_map(daily):
+    raw = daily.get('casinos') if isinstance(daily, dict) else None
+    if isinstance(raw, dict):
+        return {key: row for key, row in raw.items() if isinstance(row, dict)}
+    if isinstance(raw, list):
+        out = {}
+        for row in raw:
+            if isinstance(row, dict) and row.get('id'):
+                out[row['id']] = row
+        return out
+    return {}
+
+
+def parse_directory(js=None):
+    """Casino ids, names, welcome text, official URLs, and every referral URL.
+
+    js is ignored. Listings live in data/casinos.json. Closed casinos and the
+    exclude list are left out of link checks and the feed.
+    """
+    del js
+    raw = read_json(ROOT / 'data' / 'casinos.json', []) or []
+    if not isinstance(raw, list):
+        raw = []
+    ex_ids, ex_names = load_excludes()
+    casinos, links = [], {}
 
     def add(url, label):
         url = (url or '').strip()
@@ -116,21 +143,26 @@ def parse_directory(js=None):
         if label not in links[url]:
             links[url].append(label)
 
-    block = re.search(r'const AFFILIATES = \{([\s\S]*?)\n  \};', js)
-    if block:
-        for line in block.group(1).splitlines():
-            m = re.match(r'\s*"([^"]+)":\s*\'([^\']*)\'', line)
-            if not m:
-                continue
-            cid, url = m.group(1), m.group(2).strip()
-            who = by_id.get(cid, {}).get('name', cid)
-            if url:
-                add(url, f'{who} referral')
-    for m in re.finditer(r"id:\s*'([^']+)',\s*label:\s*'([^']*)',\s*url:\s*'([^']*)'", js):
-        add(m.group(3), m.group(2) or m.group(1))
-    for c in casinos:
-        if c['official']:
-            add(c['official'], f"{c['name']} site")
+    for row in raw:
+        if not isinstance(row, dict) or not row.get('id'):
+            continue
+        if row.get('closedToNew') or is_excluded(row, ex_ids, ex_names):
+            continue
+        casino = {
+            'id': row['id'],
+            'name': row.get('n') or row['id'],
+            'welcome': row.get('w') or '',
+            'official': row.get('url') or '',
+        }
+        casinos.append(casino)
+        affiliate = (row.get('affiliate') or '').strip()
+        if affiliate:
+            add(affiliate, f"{casino['name']} referral")
+        for extra in row.get('extraInvites') or []:
+            if isinstance(extra, dict):
+                add(extra.get('url') or '', extra.get('label') or casino['name'])
+        if casino['official']:
+            add(casino['official'], f"{casino['name']} site")
     return casinos, links
 
 
@@ -313,22 +345,40 @@ def step_deals(today, now):
         warn('Could not refresh deals. Keeping data/deals.json as it is.')
 
 
-def first_seen_dates():
-    log = subprocess.check_output(
-        ['git', 'log', '--reverse', '--format=%H%x09%cs', '--', 'common.js'],
-        cwd=ROOT, text=True)
-    first = {}
-    for line in log.splitlines():
-        if not line.strip():
-            continue
-        sha, day = line.split('\t', 1)
+def ids_in_blob(path, blob):
+    text = blob.decode('utf-8', 'replace')
+    if str(path).endswith('.json'):
         try:
-            blob = subprocess.check_output(['git', 'show', f'{sha}:common.js'], cwd=ROOT)
+            data = json.loads(text)
+        except json.JSONDecodeError:
+            return []
+        if isinstance(data, list):
+            return [row.get('id') for row in data if isinstance(row, dict) and row.get('id')]
+        return []
+    return re.findall(r'"id": "([^"]+)"', text)
+
+
+def first_seen_dates():
+    """Earliest day each id appears. Old ids live in common.js history. New ones live in data/casinos.json."""
+    first = {}
+    for path in ('common.js', 'data/casinos.json'):
+        try:
+            log = subprocess.check_output(
+                ['git', 'log', '--reverse', '--format=%H%x09%cs', '--', path],
+                cwd=ROOT, text=True)
         except subprocess.CalledProcessError:
             continue
-        text = blob.decode('utf-8', 'replace')
-        for cid in re.findall(r'"id": "([^"]+)"', text):
-            first.setdefault(cid, day)
+        for line in log.splitlines():
+            if not line.strip() or '\t' not in line:
+                continue
+            sha, day = line.split('\t', 1)
+            try:
+                blob = subprocess.check_output(['git', 'show', f'{sha}:{path}'], cwd=ROOT)
+            except subprocess.CalledProcessError:
+                continue
+            for cid in ids_in_blob(path, blob):
+                if cid:
+                    first.setdefault(cid, day)
     return first
 
 
@@ -401,7 +451,7 @@ def feed_html(today, daily, deals, meta, casinos, now):
         f'<a href="{SITE}/">Open Chump Change</a>.</p>'
     ]
     changes = [c for c in (daily.get('changes') or []) if isinstance(c, dict) and c.get('day') == today.isoformat()]
-    ratings = daily.get('casinos') if isinstance(daily.get('casinos'), dict) else {}
+    ratings = daily_map(daily)
     high = sum(1 for row in ratings.values() if isinstance(row, dict) and row.get('daily') == 'High')
     parts.append('<h2>Daily bonuses</h2>')
     if changes:
@@ -593,7 +643,7 @@ def issue_body(today, rows):
         '',
         'The site mutes a dead link. If a referral URL is dead and the casino\'s own URL still answers, the button goes to the casino site instead. Nothing else on the card is removed, so the claimed-today tracker and the SC total stay put.',
         '',
-        'No secret or manual step is required. Replace a bad referral URL in `common.js` when you have a new one. The next daily run clears it from this issue once the URL answers again.',
+        'No secret is required. Replace a bad referral link in the admin dashboard (or in `data/casinos.json`). The next daily run clears it from this issue once the URL answers again.',
         '',
         '## Dead links',
         '',

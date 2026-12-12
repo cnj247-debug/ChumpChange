@@ -1,0 +1,25 @@
+{
+ "id": "fortunewins",
+ "lede": "Pockets empty? This week's stack showed up anyway.",
+ "headline": "Up to 3M Gold Coins + 7,700 Fortune Coins + 20 free spins in your first week, no purchase needed",
+ "sub": "Day 1: up to 700K GC + 5,700 FC. Redeem from 5,000 FC ($50).",
+ "disclaimer": "18+ (21+ where required). No purchase necessary. Not available in all states. Play for fun.",
+ "unavailable": [
+  "CA",
+  "CT",
+  "DE",
+  "ID",
+  "IL",
+  "IN",
+  "LA",
+  "ME",
+  "MI",
+  "MT",
+  "NJ",
+  "NV",
+  "NY",
+  "OK",
+  "TN",
+  "WA"
+ ]
+}

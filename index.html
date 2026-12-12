@@ -58,66 +58,11 @@
 <body data-page="home">
 <div class="wrap">
 
-  <section class="intro">
+  <section class="intro welcome" id="join">
     <div class="intro-copy">
-      <p class="chimp-say">Hey <b data-username="homie">homie</b>. Pockets empty? I got you.</p>
+      <p class="chimp-say">Hey <b data-username="homie">homie</b>. Come on in. I saved you a seat.</p>
       <h1>Turning chump change into dollar bills.</h1>
-      <p class="intro-lead">Free drops get a green badge. A price tag gets called a purchase. A prize ain't promised.</p>
-      <div class="intro-ctas">
-        <a class="cta cta-main" href="casinos.html">Casino Directory <span>→</span></a>
-        <a class="cta cta-ghost" href="#join">Bonus Alerts</a>
-      </div>
-      <div class="proof">
-        <div><b data-count="total">…</b><small>free SC on file</small></div>
-        <div><b data-count="n">…</b><small>casinos tracked</small></div>
-        <div><b>$0</b><small>to use this site</small></div>
-      </div>
-      <p class="updated-line" id="updatedLine"><span class="pulse-dot" aria-hidden="true"></span> <span id="updatedText">Daily bonus check</span></p>
-    </div>
-    <div class="intro-art">
-      <div class="hero-art tilt">
-        <img src="assets/mascot1.jpg" alt="Chump Change chimp mascot" width="720" height="478">
-      </div>
-    </div>
-  </section>
-
-  <div id="cotw"></div>
-  <div id="daily-list" class="block"></div>
-  <div id="categories" class="block"></div>
-  <div id="stateFinder" class="block"></div>
-  <div id="dropPreview" class="block"></div>
-
-  <section class="block play-band" id="rookie">
-    <p class="chimp-say">Class is in session, sugar.</p>
-    <h2>Don't be a chump.</h2>
-    <div class="sticker-row" aria-hidden="true"><span>GC = fun</span><span>SC = prizes</span><span>Low · Med · High</span></div>
-    <a class="cta cta-ghost" href="learn.html">Rookie School <span>→</span></a>
-    <details class="tell-more"><summary>Tell me more</summary><p>Gold Coins are play money. Sweeps Coins are the ones a casino may redeem. The school has the RTP slider, the volatility ride, and a quiz.</p></details>
-  </section>
-
-  <section class="block play-band" id="brokeTease">
-    <p class="chimp-say">Pocket lint is a budget.</p>
-    <h2>Broke Mode.</h2>
-    <p class="intro-lead"><span data-tier-copy></span></p>
-    <a class="cta cta-main" href="broke.html">I'm broke, let's go <span>→</span></a>
-  </section>
-
-  <div id="latestNotes" class="block"></div>
-  <div id="deals" class="block"></div>
-
-  <!-- ACCOUNT -->
-  <section class="block" id="join">
-    <div class="join rv">
-      <div class="join-copy">
-        <p class="chimp-say">Want the drop in your inbox?</p>
-        <h2 data-if-guest>Bonus <span>alerts</span></h2>
-        <h2 data-if-user hidden>You're in, <span data-username>homie</span>.</h2>
-        <ul class="perks">
-          <li>Daily email. Unsubscribe anytime.</li>
-          <li>18+ (21+ where required). Restricted states can't join.</li>
-        </ul>
-        <img class="float join-img" src="assets/mascot2.jpg" alt="Chump Change mascot pointing at bonus buttons" width="640" height="426" loading="lazy">
-      </div>
+      <p class="intro-lead">Make a free member account and I'll send the bonus drops. A prize ain't promised, and it don't cost a dime.</p>
 
       <form class="join-form" id="joinForm" action="https://e62230fb.sibforms.com/v2/serve/MUIFANHfSfizc7D9NFluEH9bFm5YSnXITM5FRcqjB9JdY8ki7xVSRFh3FGB6RMDr4cEyXQ3T0xU-sfXHdj-wSQYSJ3otkeS76JOMXbZxzI1zhUhx7SQHSzrRo8zdcLSb8VOLTqw9JXjVkhfG7ncu473vAl3vzsq6Yg9Qe8Rf70VQfnLGcqhK_zRKJs_KoAwIxwCmhHb4GKE1gujlHQ==" method="POST" data-if-guest novalidate>
         <label>Name or nickname
@@ -140,12 +85,48 @@
 
       <div class="joined" data-if-user hidden>
         <div class="joined-coin">🪙</div>
-        <p>Your account is ready. Go grab your first free coins.</p>
-        <a class="cta cta-main full" href="casinos.html">See all <span data-n>…</span> casinos <span>→</span></a>
-        <a class="cta cta-ghost full" href="broke.html">Open Broke Mode</a>
+        <p>You're in, <b data-username>homie</b>. Go grab your first free coins.</p>
+        <a class="cta cta-main full" href="profile.html">Open your profile <span>→</span></a>
+        <a class="cta cta-ghost full" href="casinos.html">See the casino list</a>
+      </div>
+    </div>
+    <div class="intro-art">
+      <div class="hero-art tilt">
+        <img src="assets/mascot1.jpg" alt="Chump Change chimp mascot" width="720" height="478">
       </div>
     </div>
   </section>
+
+  <section class="proof-band">
+    <div class="proof">
+      <div><b data-count="total">…</b><small>free SC on file</small></div>
+      <div><b data-count="n">…</b><small>casinos tracked</small></div>
+      <div><b>$0</b><small>to use this site</small></div>
+    </div>
+    <p class="updated-line" id="updatedLine"><span class="pulse-dot" aria-hidden="true"></span> <span id="updatedText">Daily bonus check</span></p>
+  </section>
+  <div id="daily-list" class="block"></div>
+  <div id="categories" class="block"></div>
+  <div id="stateFinder" class="block"></div>
+  <div id="dropPreview" class="block"></div>
+
+  <section class="block play-band" id="rookie">
+    <p class="chimp-say">Class is in session, sugar.</p>
+    <h2>Don't be a chump.</h2>
+    <div class="sticker-row" aria-hidden="true"><span>GC = fun</span><span>SC = prizes</span><span>Low · Med · High</span></div>
+    <a class="cta cta-ghost" href="learn.html">Rookie School <span>→</span></a>
+    <details class="tell-more"><summary>Tell me more</summary><p>Gold Coins are play money. Sweeps Coins are the ones a casino may redeem. The school has the RTP slider, the volatility ride, and a quiz.</p></details>
+  </section>
+
+  <section class="block play-band" id="brokeTease">
+    <p class="chimp-say">Pocket lint is a budget.</p>
+    <h2>Broke Mode.</h2>
+    <p class="intro-lead"><span data-tier-copy></span></p>
+    <a class="cta cta-main" href="broke.html">I'm broke, let's go <span>→</span></a>
+  </section>
+
+  <div id="latestNotes" class="block"></div>
+  <div id="deals" class="block"></div>
 
   <section class="block">
     <div class="block-head"><h2>Real talk.</h2></div>

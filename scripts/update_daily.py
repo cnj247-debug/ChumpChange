@@ -1,5 +1,10 @@
-"""Refresh Broke Mode daily bonus data from sweepsgrail.com.
-Writes data/daily.json. Run by .github/workflows/daily-bonuses.yml every day."""
+"""Read the public bonus table on sweepsgrail.com.
+
+The nightly workflow does not publish this file. scripts/propose_bonuses.py
+opens a pull request instead. Running this file directly still refreshes
+data/daily.json on disk for a local check. It never adds a casino that is
+on the exclude list, and it does not invent amounts.
+"""
 import json, re, sys, datetime, pathlib, urllib.request
 from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
@@ -19,63 +24,133 @@ OUT = ROOT / 'data' / 'daily.json'
 norm = lambda s: re.sub(r'(casino|social|sweeps|\.us|\.com|\.cc|[^a-z0-9])', '', s.lower())
 
 def our_casinos():
-    js = (ROOT / 'common.js').read_text()
-    m = re.search(r"CLOSED_TO_NEW = new Set\(\[([^\]]*)\]\)", js)
-    closed = set(re.findall(r"'([^']+)'", m.group(1))) if m else set()
-    found = re.findall(r'\{"id": "([^"]+)"[^\n]*?"n": "([^"]+)"', js) + \
-            [(i, n) for n, i in re.findall(r'"n": "([^"]+)"[^\n]*?"id": "([^"]+)"', js)]
-    return [(i, n) for i, n in found if i not in closed]
+    import maintain
+    casinos, _links = maintain.parse_directory()
+    return [(c['id'], c['name']) for c in casinos]
 
-def level(v):
-    v = v.strip().upper()
-    return {'HIGH': 'High', 'MED': 'Med', 'LOW': 'Low'}.get(v, v.title() if v and v != '-' else '-')
 
-def main():
-    UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
-    attempts = [('https://sweepsgrail.com', {'User-Agent': UA, 'Accept': 'text/html', 'Accept-Language': 'en-US,en;q=0.9'}),
-                ('https://r.jina.ai/https://sweepsgrail.com', {'X-Return-Format': 'html', 'User-Agent': UA})]
-    table = None
-    for url, headers in attempts:
-        try:
-            html = urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=90).read().decode('utf-8', 'ignore')
-            table = BeautifulSoup(html, 'html.parser').find('table')
-        except Exception as e:
-            print(f'{url}: {e}')
-        if table: print(f'Read data from {url}'); break
-        print(f'{url}: no table found (blocked or layout changed)')
+def parse_sweepsgrail_html(html):
+    """Return {normalized name: {name, daily, w}} or None if the table is unusable."""
+    table = BeautifulSoup(html or '', 'html.parser').find('table')
     if not table:
-        print('::warning::Could not read sweepsgrail today. Keeping existing daily data.'); return
+        return None
     rows = table.find_all('tr')
+    if not rows:
+        return None
     hdr = [c.get_text(' ', strip=True) for c in rows[0].find_all(['th', 'td'])]
     col = {h: i for i, h in enumerate(hdr)}
+    if 'Welcome Bonus' not in col or 'Daily Freebie' not in col:
+        return None
     src = {}
     for r in rows[1:]:
         cells = [c.get_text(' ', strip=True) for c in r.find_all(['td', 'th'])]
         if len(cells) < len(hdr) or not cells[0]:
             continue
-        w = cells[col['Welcome Bonus']]
-        m = re.search(r'([\d.]+)\s*SC', w)
-        src[norm(cells[0])] = {'daily': level(cells[col['Daily Freebie']]), 'w': w or 'See site', 'sc': float(m.group(1)) if m else 0}
+        src[norm(cells[0])] = {
+            'name': cells[0],
+            'daily': level(cells[col['Daily Freebie']]),
+            'w': cells[col['Welcome Bonus']] or '',
+        }
     if len(src) < 30:
-        print(f'::warning::Only parsed {len(src)} rows, layout may have changed. Keeping old data.'); return
+        return None
+    return src
 
-    old = json.loads(OUT.read_text()) if OUT.exists() else {'casinos': {}}
+
+def fetch_sweepsgrail():
+    """Read sweepsgrail, then cross-check the text mirror when both answer.
+
+    A field the two reads disagree on is dropped. Nothing is guessed.
+    Returns (rows, source_url) or (None, None).
+    """
+    ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+    attempts = [
+        ('https://sweepsgrail.com', {'User-Agent': ua, 'Accept': 'text/html', 'Accept-Language': 'en-US,en;q=0.9'}),
+        ('https://r.jina.ai/https://sweepsgrail.com', {'X-Return-Format': 'html', 'User-Agent': ua}),
+    ]
+    found = []
+    for url, headers in attempts:
+        try:
+            html = urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=90).read().decode('utf-8', 'ignore')
+        except Exception as e:
+            print(f'{url}: {e}')
+            continue
+        parsed = parse_sweepsgrail_html(html)
+        if not parsed:
+            print(f'{url}: no usable table')
+            continue
+        print(f'Read data from {url} ({len(parsed)} rows)')
+        found.append(parsed)
+    if not found:
+        return None, None
+    if len(found) == 1:
+        return found[0], 'https://sweepsgrail.com'
+    agreed = {}
+    for key in set(found[0]) | set(found[1]):
+        a, b = found[0].get(key), found[1].get(key)
+        if not a or not b:
+            row = a or b
+        else:
+            row = {'name': a.get('name') or b.get('name'), 'daily': None, 'w': ''}
+            if a.get('daily') == b.get('daily'):
+                row['daily'] = a.get('daily')
+            if (a.get('w') or '').strip() == (b.get('w') or '').strip():
+                row['w'] = a.get('w') or ''
+        if row and (row.get('daily') or (row.get('w') or '').strip()):
+            agreed[key] = row
+    if len(agreed) < 30:
+        print('::warning::The two sweepsgrail reads disagreed too much. No bonus proposal.')
+        return None, None
+    return agreed, 'https://sweepsgrail.com'
+
+def level(v):
+    v = v.strip().upper()
+    return {'HIGH': 'High', 'MED': 'Med', 'LOW': 'Low'}.get(v, v.title() if v and v != '-' else '-')
+
+def sc_amount(text):
+    match = re.search(r'([\d,]+(?:\.\d+)?)\s*SC\b', text or '', re.I)
+    if not match:
+        return None
+    try:
+        return float(match.group(1).replace(',', ''))
+    except ValueError:
+        return None
+
+
+def main():
+    import maintain
+    src, _url = fetch_sweepsgrail()
+    if not src:
+        print('::warning::Could not read sweepsgrail today. Keeping existing daily data.')
+        return
+    old = json.loads(OUT.read_text()) if OUT.exists() else {'casinos': []}
+    old_map = maintain.daily_map(old)
     today = central_today().isoformat()
     out, changes = {}, []
     for cid, name in {i: n for i, n in our_casinos()}.items():
         d = src.get(norm(name))
         if not d:
-            if cid in old['casinos']: out[cid] = old['casinos'][cid]
+            if cid in old_map:
+                out[cid] = {k: v for k, v in old_map[cid].items() if k != 'id'}
             continue
-        prev = old['casinos'].get(cid)
+        welcome = (d.get('w') or '').strip()
+        rating = d.get('daily') if d.get('daily') in ('High', 'Med', 'Low', 'None') else None
+        row = {'daily': rating or (old_map.get(cid) or {}).get('daily') or '-', 'w': welcome or 'See site', 'sc': sc_amount(welcome) or 0}
+        prev = old_map.get(cid)
         if prev:
-            for k, label in (('daily', 'daily'), ('w', 'signup')):
-                if prev.get(k) != d[k]:
-                    changes.append({'id': cid, 'n': name, 'field': label, 'from': prev.get(k), 'to': d[k]})
-        out[cid] = d
-    keep = changes or [c for c in old.get('changes', []) if c.get('day') and c['day'] >= (central_today() - datetime.timedelta(days=3)).isoformat()]
-    for c in changes: c['day'] = today
-    OUT.write_text(json.dumps({'updated': today, 'source': 'sweepsgrail.com', 'casinos': out, 'changes': keep}, indent=1) + '\n')
+            for key, label in (('daily', 'daily'), ('w', 'signup')):
+                if prev.get(key) != row[key]:
+                    changes.append({'id': cid, 'n': name, 'field': label, 'from': prev.get(key), 'to': row[key]})
+        out[cid] = row
+    keep = changes or [c for c in old.get('changes', []) if isinstance(c, dict) and c.get('day') and c['day'] >= (central_today() - datetime.timedelta(days=3)).isoformat()]
+    for c in changes:
+        c['day'] = today
+    payload = {
+        'updated': today,
+        'source': 'sweepsgrail.com',
+        'casinos': [{'id': cid, **row} for cid, row in out.items()],
+        'changes': keep,
+    }
+    OUT.write_text(json.dumps(payload, indent=1, ensure_ascii=False) + '\n')
     print(f'{len(out)} casinos, {len(changes)} changes')
 
 if __name__ == '__main__':

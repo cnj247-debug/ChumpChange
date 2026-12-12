@@ -1,0 +1,28 @@
+{
+ "restricted": [
+  "CA",
+  "NY",
+  "CT",
+  "MT",
+  "NJ",
+  "NV",
+  "WA",
+  "ID",
+  "MI"
+ ],
+ "watch": [
+  "LA",
+  "WV",
+  "TN",
+  "MD",
+  "AZ",
+  "MN",
+  "KY",
+  "MS",
+  "DE",
+  "RI",
+  "VT",
+  "PA"
+ ],
+ "email": "cassie@chumpchange.win"
+}

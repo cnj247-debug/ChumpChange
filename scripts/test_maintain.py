@@ -123,10 +123,15 @@ class DirectoryTests(unittest.TestCase):
     def test_parses_referrals_official_and_extra(self):
         casinos, links = maintain.parse_directory()
         ids = {c['id'] for c in casinos}
-        self.assertNotIn('stake', ids)  # closed to new signups (CLOSED_TO_NEW)
+        self.assertNotIn('stake', ids)  # closed to new signups
+        self.assertNotIn('luckyhands', ids)
+        self.assertNotIn('dogghouse', ids)
         self.assertIn('farmspins', ids)
         self.assertIn('acebet', ids)
         self.assertNotIn('https://stake.us/?c=Chump', links)
+        self.assertNotIn('https://luckyhands.com', links)
+        self.assertNotIn('https://snoopdogg.onelink.me/Iztv/U-CAS-5RS-YP', links)
+        self.assertNotIn('https://dogghousecasino.com', links)
         self.assertIn('https://acebet.cc/welcome/r/chumpchange', links)
         self.assertIn('https://farmspins.com', links)
         self.assertIn('https://www.cardcrush.com/lp/raf?r=c48a0daa%2F114744153', links)

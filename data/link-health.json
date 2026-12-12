@@ -52,10 +52,6 @@
    "detail": "HTTP 200",
    "status": "ok"
   },
-  "https://dogghousecasino.com": {
-   "detail": "HTTP 200",
-   "status": "ok"
-  },
   "https://farmspins.com": {
    "detail": "HTTP 200",
    "status": "ok"
@@ -99,14 +95,6 @@
   "https://luck.newluck.net/signup?ref=GCSRM96A": {
    "detail": "HTTP 200",
    "status": "ok"
-  },
-  "https://luckyhands.com": {
-   "detail": "HTTP 200",
-   "status": "ok"
-  },
-  "https://luckyhands.com/login?tab=sign-up&code=936ad265-0cf2-4576-b2be-6914487471a0": {
-   "detail": "HTTP 403",
-   "status": "blocked"
   },
   "https://luckyrush.io": {
    "detail": "HTTP 200",
@@ -161,10 +149,6 @@
    "status": "ok"
   },
   "https://slothub.us": {
-   "detail": "HTTP 200",
-   "status": "ok"
-  },
-  "https://snoopdogg.onelink.me/Iztv/U-CAS-5RS-YP": {
    "detail": "HTTP 200",
    "status": "ok"
   },
