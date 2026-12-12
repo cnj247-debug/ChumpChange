@@ -62,6 +62,17 @@ Each line says where it came from. If a number could not be checked, it is not i
 
 Broken-link checks, old deals, and the email feed still update on their own. You don't have to merge those.
 
+## See your stats
+
+This is free and does not use cookies.
+
+1. Sign up at [goatcounter.com](https://www.goatcounter.com) and create a site with the code `chumpchange`.
+2. Your dashboard is [chumpchange.goatcounter.com](https://chumpchange.goatcounter.com).
+3. Page visits show up as normal paths, like `/` and `/casinos.html`.
+4. Casino link clicks show up as paths that start with `click/`, like `click/zula-directory` or `click/modo-deal`.
+
+If the name `chumpchange` is already taken, pick another code, then change **Site settings → GoatCounter site code** in the dashboard and save.
+
 ## If something breaks
 
 - A save that looks wrong: on GitHub, open the repo, click the commit, and use "Revert" if you see that button. Or tell someone who can revert the last commit. The site goes back to the previous save.

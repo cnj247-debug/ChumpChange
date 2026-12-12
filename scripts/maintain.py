@@ -602,12 +602,23 @@ def step_sitemap(today):
         warn('Could not refresh sitemap.xml. Keeping the last sitemap.')
 
 
+def site_payload(today, previous=None):
+    """Refresh the date and keep the GoatCounter code. A bad code falls back to chumpchange."""
+    prev = previous if isinstance(previous, dict) else {}
+    code = str(prev.get('goatcounter') or 'chumpchange').strip().lower()
+    if not re.fullmatch(r'[a-z0-9-]+', code):
+        code = 'chumpchange'
+    return {
+        'goatcounter': code,
+        'timezone': 'America/Chicago',
+        'updated': today.isoformat(),
+    }
+
+
 def step_site(today):
     try:
-        write_json(ROOT / 'data' / 'site.json', {
-            'timezone': 'America/Chicago',
-            'updated': today.isoformat(),
-        })
+        path = ROOT / 'data' / 'site.json'
+        write_json(path, site_payload(today, read_json(path, {}) or {}))
         print(f'Site timestamp: {today.isoformat()} America/Chicago')
     except Exception:
         traceback.print_exc()

@@ -747,6 +747,52 @@
     if (!c) return;
     store.set('cc_out', { id: c.id, at: Date.now() });
   }
+  /* Where an outbound casino link sits, so the stats dashboard can tell them apart. */
+  function clickPlace(a) {
+    if (!a || !a.classList) return 'outbound';
+    if (a.classList.contains('cotw-cta')) return 'spotlight';
+    if (a.classList.contains('ad-cta')) return a.closest('#ads-compact') ? 'ad-casinos' : 'ad';
+    if (a.classList.contains('dl-row')) return 'daily';
+    if (a.classList.contains('td-card')) return 'broke-daily';
+    if (a.classList.contains('tr-go')) return 'tracker';
+    if (a.classList.contains('nw')) return 'new';
+    if (a.classList.contains('cat-row')) return 'category';
+    if (a.classList.contains('invite-2')) return 'invite';
+    if (a.classList.contains('wb-go')) return 'return';
+    if (a.classList.contains('official')) return 'official';
+    if (a.closest && a.closest('#slot, .slot')) return 'spinner';
+    if (a.closest && a.closest('.deal')) return 'deal';
+    if (a.closest && a.closest('#dropPage, #dropPreview')) return 'drops';
+    if (a.closest && a.closest('#brokeList')) return 'broke';
+    if (a.classList.contains('go')) return 'directory';
+    return 'outbound';
+  }
+  function goatcounterCode() {
+    const code = String((siteInfo && siteInfo.goatcounter) || '').trim().toLowerCase();
+    return /^[a-z0-9-]+$/.test(code) ? code : '';
+  }
+  function mountGoatCounter() {
+    const code = goatcounterCode();
+    if (!code || document.querySelector('script[data-goatcounter]')) return;
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = '//gc.zgo.at/count.js';
+    script.dataset.goatcounter = `https://${code}.goatcounter.com/count`;
+    document.head.appendChild(script);
+  }
+  /* Fire-and-forget. A missing or blocked counter must not stop the link. */
+  function trackCasinoClick(c, a) {
+    try {
+      const gc = window.goatcounter;
+      if (!c || !gc || typeof gc.count !== 'function') return;
+      const place = clickPlace(a);
+      gc.count({
+        path: `click/${c.id}-${place}`,
+        title: `${c.n} · ${place}`,
+        event: true,
+      });
+    } catch (e) {}
+  }
   function daysSince(iso) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(iso || '').slice(0, 10))) return Infinity;
     const then = Date.parse(String(iso).slice(0, 10) + 'T00:00:00Z');
@@ -1388,6 +1434,7 @@
     paintWallet();
     paintLatest();
     paintFigures();
+    mountGoatCounter();
     initReturn();
     document.addEventListener('change', e => {
       const box = e.target.closest && e.target.closest('input[data-claim]');
@@ -1406,7 +1453,10 @@
       if (!a) return;
       dressAnchor(a);
       const casino = casinoFromURL(a.href);
-      if (casino) rememberCasinoClick(casino);
+      if (casino) {
+        rememberCasinoClick(casino);
+        trackCasinoClick(casino, a);
+      }
     }, true);
     fx = $('#fx'); fc = fx.getContext('2d'); sizeFx();
     let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(sizeFx, 150); });
