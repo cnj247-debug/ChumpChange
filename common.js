@@ -259,6 +259,27 @@
     paintClaims();
     return st;
   }
+  /* Homepage check-in. Separate from the "got it today" checklist above.
+     Stays in localStorage on this device. Not a prize and not shared. */
+  function checkinState() {
+    const today = dayISO();
+    const yesterday = prevDayISO(today);
+    let st = store.get('cc_checkin', null);
+    if (!st || typeof st !== 'object') st = { last: null, streak: 0 };
+    const last = typeof st.last === 'string' ? st.last : null;
+    let streak = Number(st.streak);
+    if (!Number.isFinite(streak) || streak < 0) streak = 0;
+    if (last !== today && last !== yesterday) streak = 0;
+    return { last, streak, today, claimed: last === today };
+  }
+  function claimCheckin() {
+    const cur = checkinState();
+    if (cur.claimed) return Object.assign({ fresh: false }, cur);
+    const streak = cur.last === prevDayISO(cur.today) ? cur.streak + 1 : 1;
+    const next = { last: cur.today, streak };
+    store.set('cc_checkin', next);
+    return { last: next.last, streak, today: cur.today, claimed: true, fresh: true };
+  }
   function claimStats() {
     const st = tracker();
     const done = new Set(st.done);
@@ -288,7 +309,7 @@
   const mono = n => { const w = n.replace(/\.us|Casino|Slots/g, '').trim().split(/\s+/); return w.length > 1 ? (w[0][0] + w[1][0]).toUpperCase() : w[0][0].toUpperCase() + w[0][1].toLowerCase(); };
   /* Chump Score uses only fields already on the casino record. Affiliate status
      is not an input. Non-SC welcomes are not converted into Sweeps Coins. */
-  const TIER_PTS = { S: 25, A: 16, B: 8 };
+  const TIER_PTS = { S: 25, A: 16, B: 8, C: 4, D: 2 };
   const DAILY_PTS = { High: 20, Med: 12, Low: 6, None: 0 };
   const SPEED_PTS = { Instant: 15, Fast: 10, Normal: 6, Slow: 2 };
   const PROMO_PTS = { High: 10, Med: 6, Low: 3 };
@@ -464,6 +485,44 @@
     el.innerHTML = bits + bits;
   }
   /* ---------- shared chrome ---------- */
+  const TAB_KEYS = ['sweeps', 'sports', 'other', 'rips', 'freebies', 'menu'];
+  function currentTabKey() {
+    const page = document.body.dataset.page;
+    if (page === 'drops') return 'freebies';
+    if (page === 'home') {
+      const cat = new URLSearchParams(location.search).get('cat');
+      if (cat === 'sports' || cat === 'other' || cat === 'rips' || cat === 'sweeps') return cat;
+      return 'sweeps';
+    }
+    return 'menu';
+  }
+  function syncTabs(key) {
+    const nav = document.querySelector('nav.tabs');
+    if (!nav) return;
+    const name = TAB_KEYS.includes(key) ? key : currentTabKey();
+    const idx = Math.max(0, TAB_KEYS.indexOf(name));
+    nav.querySelectorAll('[data-tab]').forEach(el => {
+      const on = el.dataset.tab === name;
+      el.classList.toggle('active', on);
+      if (el.tagName === 'A') {
+        if (on) el.setAttribute('aria-current', 'page');
+        else el.removeAttribute('aria-current');
+      }
+    });
+    const ind = nav.querySelector('.tab-ind');
+    if (ind) ind.style.transform = `translateX(${idx * 100}%)`;
+  }
+  function tabIcon(kind) {
+    const paths = {
+      sweeps: '<circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8.2v7.6M9.2 12h5.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+      sports: '<circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4.6v14.8M4.6 12h14.8M7 7.2l10 9.6M17 7.2 7 16.8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>',
+      other: '<rect x="6.5" y="4" width="11" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m12 9.1 1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="currentColor"/>',
+      rips: '<path d="M8 9h11v8H8z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 7h11v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10.2 13h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+      freebies: '<rect x="4" y="11" width="16" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 11h16M12 11v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 11c-1.8 0-3.4-1.6-2.6-3.1C10.1 6.7 12 7 12 9.1 12 7 13.9 6.7 14.6 7.9 15.4 9.4 13.8 11 12 11z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
+      menu: '<g fill="currentColor"><circle cx="7" cy="7" r="1.45"/><circle cx="12" cy="7" r="1.45"/><circle cx="17" cy="7" r="1.45"/><circle cx="7" cy="12" r="1.45"/><circle cx="12" cy="12" r="1.45"/><circle cx="17" cy="12" r="1.45"/><circle cx="7" cy="17" r="1.45"/><circle cx="12" cy="17" r="1.45"/><circle cx="17" cy="17" r="1.45"/></g>',
+    };
+    return `<svg class="ti" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">${paths[kind] || ''}</svg>`;
+  }
   function chrome() {
     const page = document.body.dataset.page;
     const nav = [
@@ -497,19 +556,22 @@
         const open = menu.classList.toggle('open');
         toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
         toggle.textContent = open ? 'Close' : 'Menu';
+        document.querySelector('nav.tabs [data-tab="menu"]')?.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
       menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
         menu.classList.remove('open');
         toggle.setAttribute('aria-expanded', 'false');
         toggle.textContent = 'Menu';
+        document.querySelector('nav.tabs [data-tab="menu"]')?.setAttribute('aria-expanded', 'false');
       }));
     }
     document.body.insertAdjacentHTML('beforeend', `
-      <nav class="tabs" style="--n:5" aria-label="Sections">
+      <nav class="tabs" style="--n:6" aria-label="Sections">
         ${(() => {
-          const tabs = [['home', 'index.html', '🏠', 'Home'], ['profile', 'profile.html', '👤', 'Profile'], ['casinos', 'casinos.html', '🎰', 'Casino'], ['learn', 'learn.html', '🎓', 'Rookie'], ['broke', 'broke.html', '💥', 'Broke Mode']];
-          const idx = tabs.findIndex(t => t[0] === page);
-          return `${idx >= 0 ? `<span class="tab-ind" style="transform:translateX(${idx * 100}%)" aria-hidden="true"></span>` : ''}${tabs.map(([k, href, ico, label]) => `<a href="${href}" class="${k === page ? 'active' : ''}" ${k === page ? 'aria-current="page"' : ''}><span class="ti" aria-hidden="true">${ico}</span><span>${label}</span></a>`).join('')}`;
+          const tabKey = currentTabKey();
+          const tabIdx = Math.max(0, TAB_KEYS.indexOf(tabKey));
+          const tabItems = [['sweeps', 'index.html?cat=sweeps', 'Sweeps'], ['sports', 'index.html?cat=sports', 'Sports'], ['other', 'index.html?cat=other', 'Other'], ['rips', 'index.html?cat=rips', 'Rips'], ['freebies', 'drops.html', 'Freebies']];
+          return `<span class="tab-ind" style="transform:translateX(${tabIdx * 100}%)" aria-hidden="true"></span>${tabItems.map(([k, href, label]) => `<a href="${href}" data-tab="${k}" class="${k === tabKey ? 'active' : ''}" ${k === tabKey ? 'aria-current="page"' : ''}>${tabIcon(k)}<span>${label}</span></a>`).join('')}<button type="button" data-tab="menu" class="${tabKey === 'menu' ? 'active' : ''}" aria-expanded="false" aria-haspopup="true" aria-controls="site-menu">${tabIcon('menu')}<span>Menu</span></button>`;
         })()}
       </nav>
       <footer class="fine-print">
@@ -543,6 +605,16 @@
       </footer>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
       <canvas id="fx" aria-hidden="true"></canvas>`);
+    const tabMenu = document.querySelector('nav.tabs [data-tab="menu"]');
+    if (tabMenu) {
+      tabMenu.addEventListener('click', () => {
+        if (toggle && getComputedStyle(toggle).display !== 'none') toggle.click();
+        else {
+          document.querySelector('.site-head')?.scrollIntoView({ block: 'start' });
+          document.getElementById('site-menu')?.querySelector('a')?.focus();
+        }
+      });
+    }
     document.dispatchEvent(new Event('cc-chrome'));
 
     const yr = document.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
@@ -1300,7 +1372,7 @@
       <summary>Tell me more · the math</summary>
       <p>0 to 100, only fields already stored. Sponsored links don't move it. We don't convert other coins into SC. A priced welcome gets no signup points. Biggest free SC on the list right now: ${fmt(max)}.</p>
       <ul class="method">
-        <li>Tier: S 25, A 16, B 8.</li>
+        <li>Tier: S 25, A 16, B 8, C 4, D 2.</li>
         <li>Daily: High 20, Med 12, Low 6, None 0.</li>
         <li>Free no-deposit SC: up to 20, scaled to that biggest pile. Other welcomes: 0.</li>
         <li>Speed: Instant 15, Fast 10, Normal 6, Slow 2.</li>
@@ -1469,7 +1541,8 @@
 
   window.CC = {
     rel, relTokens, AFFILIATES, AFFILIATES_EXTRA, affFirst, bonus, offerKind, offerPhrase, offerLabel, SPEED, hue, mono, CLOSED_TO_NEW, casinos,
-    ready, urlDead, tagLink, ADS, pickDaily, byScore, scoreParts,
+    ready, urlDead, tagLink, ADS, pickDaily, byScore, scoreParts, esc,
+    checkinState, claimCheckin, syncTabs,
     dayISO, formatISO, chicagoLabel,
     tracker, setClaimed, resetToday, isClaimed, paintClaims,
     get count() { return figures().count; },

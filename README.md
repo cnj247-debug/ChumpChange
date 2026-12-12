@@ -22,3 +22,50 @@ The job commits only when a generated file changed. If a step fails, that file i
 - `data/site.json` — the date behind the homepage "Updated today" line, and the GoatCounter site code (`goatcounter`). The nightly job keeps that code when it refreshes the date.
 - `feed.xml` — RSS 2.0 at https://chumpchange.win/feed.xml, one item per Central-time day, for Mailchimp RSS-to-email. Item links point at https://chumpchange.win/.
 - `sitemap.xml` and `robots.txt` — sitemap lastmod follows the same Central date. `robots.txt` is already present and is only created if it is missing.
+
+## Live board
+
+The homepage opens on the live board. It reads `data/casinos.json`, the same file as the rest of the site. Casinos marked closed, and casinos on the removed list, stay hidden. PLAY uses the `affiliate` invite link when one is filled in, and that link stays `rel="sponsored"`. A blank invite link uses the casino's own `url`. There is no build step.
+
+### Add or edit a casino
+
+Edit `data/casinos.json`, or use the admin dashboard under Casinos. One object per casino. Fields the board uses:
+
+| Field | What to put |
+| --- | --- |
+| `n` | Casino name. |
+| `id` | Short id, lowercase, no spaces, like `zula`. Do not change it later. The "got it today" checkmarks use it. |
+| `url` | The casino's own site. |
+| `affiliate` | Your invite link. Leave blank to use `url`. |
+| `t` | Tier: `S`, `A`, `B`, `C`, or `D`. You set this. Visitors cannot. |
+| `category` | `sweeps`, `sports`, `other`, or `rips`. Leave it off for sweeps. |
+| `speed` | `Instant`, `Fast`, `Normal`, or `Slow`. Only `Instant` counts as instant redeem. |
+| `w` and `sc` | Signup bonus words, and the free Sweeps Coin number. Use `0` for `sc` when the bonus is not Sweeps Coins. Do not invent a number. |
+| `note` | Shown when the row is opened. |
+| `logo` | Optional. A path like `assets/logos/zula.png`, or an `https://` image. Blank shows initials. |
+
+Save the file. The board picks it up on refresh. Sort is tier, name, newest (the date in `data/casinos-meta.json`), or free Sweeps Coins on file. Filter is tier, category, and instant redeem. Search looks at the name, the bonus text, and the note.
+
+Categories already filled in, only where the name, note, or URL on that row already said so:
+
+- sports: Sportzino (the note says sports picks), ReBet, PickEm, Courtside
+- other: Pulsz Bingo (bingo is in the name), Clubs (`clubs.poker`)
+- rips: none yet
+
+Change `category` if one of those is in the wrong tab.
+
+### What stays on this device
+
+The check-in streak is the `localStorage` key `cc_checkin`. `last` is the Central-time day. `streak` is the count. It is not a prize. Missing a day resets it. The older "got it today" checklist is still `cc_tracker`, and it is a separate streak.
+
+Simple or detailed view, and the last sort, are saved on this device as `cc_board_ui`.
+
+### What needs a server
+
+Do not add fake names or point totals to stand in for these. The board will not show them.
+
+- A shared streak leaderboard needs accounts, a display name, and the check-in day stored on a server.
+- Redeem ratings other people can see need one vote per person per casino, then a published average.
+- Referral points come from each casino's own affiliate report. This site cannot read that report.
+
+Until a backend exists, the counts on the homepage are computed from `data/casinos.json`, and the only streak is the visitor's own check-in.

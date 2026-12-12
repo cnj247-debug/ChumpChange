@@ -94,12 +94,28 @@ content:
         label: Tier
         type: select
         options:
-          values: [S, A, B]
+          values: [S, A, B, C, D]
+        description: Live board badge. You set this. Visitors do not vote on it.
+      - name: category
+        label: Category
+        type: select
+        options:
+          values:
+            - {value: sweeps, label: Sweeps}
+            - {value: sports, label: Sports}
+            - {value: other, label: Other}
+            - {value: rips, label: Rips}
+        description: Which live-board tab this casino is on. Leave blank for Sweeps.
+      - name: logo
+        label: Logo
+        type: string
+        description: Optional. A file under assets/ such as assets/logos/zula.png, or an https link. Blank shows initials.
       - name: speed
         label: Cashout speed
         type: select
         options:
           values: [Instant, Fast, Normal, Slow]
+        description: Only Instant counts as instant redeem on the live board.
       - name: slow
         label: Percent who say cashout is slow
         type: number

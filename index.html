@@ -58,6 +58,10 @@
 <body data-page="home">
 <div class="wrap">
 
+  <section class="live-board" id="live-board" aria-label="Live casino board">
+    <noscript><p>The live board needs JavaScript. The <a href="casinos.html">casino directory</a> still works.</p></noscript>
+  </section>
+
   <section class="intro welcome" id="join">
     <div class="intro-copy">
       <p class="chimp-say">Hey <b data-username="homie">homie</b>. Come on in. I saved you a seat.</p>
@@ -147,6 +151,7 @@
 
 <script src="persist.js"></script>
 <script src="common.js"></script>
+<script src="board.js"></script>
 <script src="sound.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', async () => {

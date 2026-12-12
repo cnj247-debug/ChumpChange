@@ -88,6 +88,7 @@
  },
  {
   "id": "sportzino",
+  "category": "sports",
   "n": "Sportzino",
   "sc": 7,
   "w": "7 SC",
@@ -317,6 +318,7 @@
  },
  {
   "id": "pulszbingo",
+  "category": "other",
   "n": "Pulsz Bingo",
   "sc": 2,
   "w": "2 SC",
@@ -447,6 +449,7 @@
  },
  {
   "id": "rebet",
+  "category": "sports",
   "n": "ReBet",
   "sc": 1,
   "w": "1 SC",
@@ -693,6 +696,7 @@
  },
  {
   "id": "pickem",
+  "category": "sports",
   "n": "PickEm",
   "sc": 2,
   "w": "2 SC",
@@ -1231,6 +1235,7 @@
  },
  {
   "id": "courtside",
+  "category": "sports",
   "n": "Courtside",
   "sc": 0,
   "w": "1,000 Courtside Coins on signup",
@@ -1271,6 +1276,7 @@
  },
  {
   "id": "clubs",
+  "category": "other",
   "n": "Clubs",
   "sc": 0,
   "w": "10 Spins",
