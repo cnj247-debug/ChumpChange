@@ -445,7 +445,7 @@
       <div class="ccard-copy">
         <h3>${esc(c.n)}</h3>
         <p>${esc(dailyPlayLabel(c))}</p>
-        ${c.aff ? '<p class="cc-spon">Sponsored</p>' : ''}
+        ${c.aff ? '<span class="cc-spon">Sponsored</span>' : ''}
       </div>
       ${launch}
     </article>`;
@@ -1508,9 +1508,9 @@
   }).catch(() => {});
 
   const CHIMP_LINES = [
+    "Come get your coins yo",
     "Ain't nothin' wrong with free money, sugar.",
     "Pockets empty? These drops ain't.",
-    "Come get your coins, darlin'.",
     "Free play, fresh today. That's the deal.",
     "I don't charge a dime. Scout's honor.",
     "Stack it slow. That's how dollars happen.",
@@ -1520,10 +1520,7 @@
   function paintChimpLine() {
     const el = document.getElementById('chimpLine');
     if (!el) return;
-    const s = dayISO();
-    let h = 0;
-    for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) >>> 0;
-    el.textContent = CHIMP_LINES[h % CHIMP_LINES.length];
+    el.textContent = CHIMP_LINES[0];
   }
   function hotSlides() {
     const slides = [];
