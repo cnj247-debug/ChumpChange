@@ -24,7 +24,7 @@ Go to [app.pagescms.org](https://app.pagescms.org) and sign in with GitHub. Open
 1. Open **Casinos**.
 2. Add one.
 3. Fill in the name, a short id (lowercase, no spaces, like `zula`), the signup bonus, and the casino's own website.
-4. Paste your invite link in **Your invite link**. Leave it blank if you don't have one. Buttons use that link and are marked sponsored.
+4. Paste your invite link in **Your invite link**. Leave it blank if you don't have one. Buttons use that link and are marked sponsored. **Sponsored pin** puts that casino first among the invite links. 1 is the top spot. Leave it blank to keep the usual order.
 5. Save.
 
 The id is permanent. Don't rename it later or the "got it today" checkmarks break.

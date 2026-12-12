@@ -72,6 +72,10 @@ content:
         label: Your invite link
         type: string
         description: Paste your referral link. Leave blank to use the casino's own site. Buttons are marked sponsored.
+      - name: pin
+        label: Sponsored pin
+        type: number
+        description: Lower numbers sit first in Sponsored picks and in Hot right now. 1 is the top. Leave blank to keep the usual order.
       - name: extraInvites
         label: Extra invite links
         type: object

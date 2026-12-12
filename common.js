@@ -380,6 +380,17 @@
     if (!phrase || /not verified/i.test(phrase)) return '';
     return `Signup: ${phrase}`;
   }
+  function pinValue(c) {
+    const n = Number(c && c.pin);
+    return Number.isFinite(n) && n > 0 ? n : Infinity;
+  }
+  /* Stable: a pin of 1 sits first. Blank pins keep the order they already had. */
+  function sortByPin(list, casinoOf) {
+    return list
+      .map((item, i) => ({ item, i }))
+      .sort((a, b) => pinValue(casinoOf(a.item)) - pinValue(casinoOf(b.item)) || a.i - b.i)
+      .map(x => x.item);
+  }
   function floatSponsored(list) {
     const top = [], rest = [];
     list.forEach(c => ((c.aff && !c.linkDown) ? top : rest).push(c));
@@ -415,6 +426,7 @@
     const sponsored = [];
     const rest = [];
     rows.forEach(c => ((c.aff && !c.linkDown) ? sponsored : rest).push(c));
+    const pinnedSponsored = sortByPin(sponsored, c => c);
     rest.sort((a, b) => {
       const av = Number(a.dailySc), bv = Number(b.dailySc);
       const aOk = Number.isFinite(av), bOk = Number.isFinite(bv);
@@ -424,7 +436,7 @@
     });
     const ol = items => `<ol class="srows">${items.map(c => casinoRow(c, group || 'list')).join('')}</ol>`;
     let html = '';
-    if (sponsored.length) html += `<p class="srow-group">Sponsored picks</p>${ol(sponsored)}`;
+    if (pinnedSponsored.length) html += `<p class="srow-group">Sponsored picks</p>${ol(pinnedSponsored)}`;
     if (rest.length) html += ol(rest);
     return html;
   }
@@ -942,7 +954,7 @@
       const root = document.getElementById(rootId);
       if (!root) return;
       const compact = rootId === 'ads-compact';
-      const items = ADS.map(a => ({ a, c: casinos.find(x => x.id === a.id) })).filter(x => x.c);
+      const items = sortByPin(ADS.map(a => ({ a, c: casinos.find(x => x.id === a.id) })).filter(x => x.c), x => x.c);
       root.innerHTML = `<section class="ads${compact ? ' ads-compact' : ''}" aria-label="Sponsored casino offers">
         <p class="ads-label">Sponsored · my invite links</p>
         <div class="ads-row">${items.map(({ a, c }) => {
@@ -1452,7 +1464,7 @@
       const c = casinos.find(x => x.id === id);
       if (c && !c.linkDown) slides.push({ c, kicker: 'Featured', headline: cfg.headline || c.n, sub: cfg.sub || '' });
     }
-    return slides;
+    return sortByPin(slides, s => s.c);
   }
   function paintHot() {
     const root = document.getElementById('hot-now');
