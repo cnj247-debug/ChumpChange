@@ -687,7 +687,7 @@
     const u = user();
     const welcome = document.getElementById('welcomeLine');
     if (welcome) welcome.textContent = u && u.name ? `Welcome back ${u.name}` : 'Welcome, chump';
-    $$('[data-username]').forEach(el => { el.textContent = u ? u.name : (el.dataset.username || 'homie'); });
+    $$('[data-username]').forEach(el => { el.textContent = u ? u.name : (el.dataset.username || 'chump'); });
     $$('[data-if-user]').forEach(el => { el.hidden = !u; });
     $$('[data-if-guest]').forEach(el => { el.hidden = !!u; });
   }
@@ -1377,7 +1377,7 @@
     const root = document.getElementById('stateFinder');
     if (!root) return;
     root.innerHTML = `<section class="panel" aria-label="Find casinos for your state">
-      <div class="sec-head"><h2>Your state, homie?</h2></div>
+      <div class="sec-head"><h2>Your state, yo?</h2></div>
       <details class="tell-more"><summary>Tell me more</summary><p>We only hide a casino when the list on file names your state. Everyone else is unverified. Restricted states can't get Bonus Alerts.</p></details>
       <label class="state-label">Your state
         <select id="homeState"><option value="">Choose your state</option>${STATES.map(s => `<option value="${s}">${s}${RESTRICTED.includes(s) ? ' — restricted' : WATCH.includes(s) ? ' — check rules' : ''}</option>`).join('')}</select>
@@ -1509,12 +1509,12 @@
 
   const CHIMP_LINES = [
     "Come get your coins yo",
-    "Ain't nothin' wrong with free money, sugar.",
+    "Ain't nothin' wrong with free money, yo.",
     "Pockets empty? These drops ain't.",
     "Free play, fresh today. That's the deal.",
     "I don't charge a dime. Scout's honor.",
     "Stack it slow. That's how dollars happen.",
-    "Your move, sugar. The list is hot.",
+    "Your move, yo. The list is hot.",
     "No purchase. No foolin'. Just the drops.",
   ];
   function paintChimpLine() {

@@ -89,7 +89,7 @@
   <section class="app-join" id="join">
     <h2>Bonus alerts</h2>
     <form class="join-row" id="joinForm" action="https://e62230fb.sibforms.com/v2/serve/MUIFANHfSfizc7D9NFluEH9bFm5YSnXITM5FRcqjB9JdY8ki7xVSRFh3FGB6RMDr4cEyXQ3T0xU-sfXHdj-wSQYSJ3otkeS76JOMXbZxzI1zhUhx7SQHSzrRo8zdcLSb8VOLTqw9JXjVkhfG7ncu473vAl3vzsq6Yg9Qe8Rf70VQfnLGcqhK_zRKJs_KoAwIxwCmhHb4GKE1gujlHQ==" method="POST" data-if-guest novalidate>
-      <input type="hidden" name="FIRSTNAME" value="Homie">
+      <input type="hidden" name="FIRSTNAME" value="Chump">
       <label class="sr-only" for="joinEmail">Email</label>
       <input id="joinEmail" name="EMAIL" type="email" required placeholder="you@email.com" autocomplete="email">
       <button class="cta cta-ghost" id="joinBtn" type="submit">Join free</button>
@@ -98,7 +98,7 @@
       <input type="text" name="email_address_check" value="" style="display:none" tabindex="-1" autocomplete="off">
       <input type="hidden" name="locale" value="en">
     </form>
-    <p class="joined" data-if-user hidden>You're in, <b data-username>homie</b>. <a class="link" href="profile.html">Open your profile</a></p>
+    <p class="joined" data-if-user hidden>You're in, <b data-username>chump</b>. <a class="link" href="profile.html">Open your profile</a></p>
     <p class="updated-line" id="updatedLine"><span class="pulse-dot" aria-hidden="true"></span> <span id="updatedText">Daily bonus check</span></p>
     <p class="fine">Sponsored links are marked. 18+ (21+ where required). No purchase necessary.</p>
   </section>
@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     e.preventDefault();
     const f = e.target.elements, err = $('#formErr');
     const email = f.EMAIL.value.trim();
-    const name = (email.split('@')[0] || 'Homie').replace(/[^\w .'-]/g, '').slice(0, 24) || 'Homie';
+    const name = (email.split('@')[0] || 'Chump').replace(/[^\w .'-]/g, '').slice(0, 24) || 'Chump';
     err.textContent = '';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return (err.textContent = 'That email doesn\'t look right.', f.EMAIL.focus());
     if (!age.checked) return (err.textContent = 'Confirm you\'re 18+ (21+ where required).', age.focus());
