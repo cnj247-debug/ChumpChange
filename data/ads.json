@@ -1,0 +1,45 @@
+[
+ {
+  "id": "fortunewins",
+  "theme": "fw",
+  "kicker": "Priority Play · Fortune Wins",
+  "headline": "Up to 7,700 FC + 3M GC + 20 free spins",
+  "sub": "First week: up to 3M Gold Coins + 7,700 Fortune Coins + 20 free spins. No purchase needed."
+ },
+ {
+  "id": "yaycasino",
+  "theme": "yay",
+  "kicker": "Yay Casino",
+  "headline": "Up to 120,000 GC + 12 SC + 20 free spins",
+  "sub": "Free to join. No purchase necessary.",
+  "img": "assets/ads/yay-banner-120x600.jpg",
+  "imgW": 120,
+  "imgH": 600,
+  "alt": "Yay Casino: up to 120,000 GC plus 12 SC plus 20 free spins. Free to join, no purchase necessary."
+ },
+ {
+  "id": "spinquest",
+  "theme": "sq",
+  "kicker": "SpinQuest",
+  "headline": "2 free SC + 100K GC at signup",
+  "sub": "Free coins just for joining. No purchase needed."
+ },
+ {
+  "id": "newluck",
+  "theme": "nl",
+  "kicker": "NewLuck",
+  "headline": "Today: 150,000 GC + 2 SC",
+  "sub": "Tomorrow: +1 SC. Free coins just for joining. No purchase necessary.",
+  "img": "assets/ads/newluck-mascot.jpg",
+  "imgW": 110,
+  "imgH": 104,
+  "alt": "NewLuck fox king mascot: join today for 150,000 GC plus 2 SC, and 1 more SC tomorrow."
+ },
+ {
+  "id": "zula",
+  "theme": "zu",
+  "kicker": "Priority Play · Zula Casino",
+  "headline": "Up to 120,000 GC + 10 SC",
+  "sub": "Free to join, plus a daily login bonus and free-spin promos. No purchase necessary."
+ }
+]

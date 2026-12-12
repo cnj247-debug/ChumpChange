@@ -1,327 +1,379 @@
 {
  "updated": "2026-12-11",
  "source": "sweepsgrail.com",
- "casinos": {
-  "crowncoins": {
+ "casinos": [
+  {
+   "id": "crowncoins",
    "daily": "High",
    "w": "2 SC",
    "sc": 2.0
   },
-  "zula": {
+  {
+   "id": "zula",
    "daily": "High",
    "w": "10 SC",
    "sc": 10.0
   },
-  "sportzino": {
+  {
+   "id": "sportzino",
    "daily": "High",
    "w": "7 SC",
    "sc": 7.0
   },
-  "luckylandcasino": {
+  {
+   "id": "luckylandcasino",
    "daily": "Med",
    "w": "5 SC",
    "sc": 5.0
   },
-  "legendz": {
+  {
+   "id": "legendz",
    "daily": "High",
    "w": "3 SC",
    "sc": 3.0
   },
-  "mcluck": {
+  {
+   "id": "mcluck",
    "daily": "Med",
    "w": "2.5 SC",
    "sc": 2.5
   },
-  "playfame": {
+  {
+   "id": "playfame",
    "daily": "Med",
    "w": "2.5 SC",
    "sc": 2.5
   },
-  "hellomillions": {
+  {
+   "id": "hellomillions",
    "daily": "Med",
    "w": "2.5 SC",
    "sc": 2.5
   },
-  "lonestar": {
+  {
+   "id": "lonestar",
    "daily": "High",
    "w": "2.5 SC",
    "sc": 2.5
   },
-  "spinblitz": {
+  {
+   "id": "spinblitz",
    "daily": "Med",
    "w": "2.5 SC",
    "sc": 2.5
   },
-  "pulsz": {
+  {
+   "id": "pulsz",
    "daily": "Med",
    "w": "2 SC",
    "sc": 2.0
   },
-  "coinsbackcasino": {
+  {
+   "id": "coinsbackcasino",
    "daily": "None",
    "w": "2 SC",
    "sc": 2.0
   },
-  "realprize": {
+  {
+   "id": "realprize",
    "daily": "High",
    "w": "2 SC",
    "sc": 2.0
   },
-  "pulszbingo": {
+  {
+   "id": "pulszbingo",
    "daily": "Med",
    "w": "2 SC",
    "sc": 2.0
   },
-  "spinquest": {
+  {
+   "id": "spinquest",
    "daily": "High",
    "w": "2 SC",
    "sc": 2.0
   },
-  "chumba": {
+  {
+   "id": "chumba",
    "daily": "Med",
    "w": "2 SC",
    "sc": 2.0
   },
-  "shuffle": {
+  {
+   "id": "shuffle",
    "daily": "High",
    "w": "1 SC",
    "sc": 1.0
   },
-  "myprize": {
+  {
+   "id": "myprize",
    "daily": "Med",
    "w": "1 SC",
    "sc": 1.0
   },
-  "modo": {
+  {
+   "id": "modo",
    "daily": "Low",
    "w": "1 SC",
    "sc": 1.0
   },
-  "rebet": {
+  {
+   "id": "rebet",
    "daily": "High",
    "w": "1 SC",
    "sc": 1.0
   },
-  "dogghouse": {
-   "daily": "High",
-   "w": "1 SC",
-   "sc": 1.0
-  },
-  "rainbetus": {
+  {
+   "id": "rainbetus",
    "daily": "High",
    "w": "1 RC",
    "sc": 0
   },
-  "rolla": {
+  {
+   "id": "rolla",
    "daily": "Low",
    "w": "10 SC",
    "sc": 10.0
   },
-  "wowvegas": {
+  {
+   "id": "wowvegas",
    "daily": "Med",
    "w": "5 SC",
    "sc": 5.0
   },
-  "novig": {
+  {
+   "id": "novig",
    "daily": "Low",
    "w": "5 SC",
    "sc": 5.0
   },
-  "casinio": {
+  {
+   "id": "casinio",
    "daily": "Med",
    "w": "4 SC",
    "sc": 4.0
   },
-  "mojogo": {
+  {
+   "id": "mojogo",
    "daily": "None",
    "w": "3.3 SC",
    "sc": 3.3
   },
-  "jollysweeps": {
+  {
+   "id": "jollysweeps",
    "daily": "Low",
    "w": "3 SC",
    "sc": 3.0
   },
-  "runeriches": {
+  {
+   "id": "runeriches",
    "daily": "Low",
    "w": "3 SC",
    "sc": 3.0
   },
-  "spree": {
+  {
+   "id": "spree",
    "daily": "Med",
    "w": "2.5 SC",
    "sc": 2.5
   },
-  "megabonanza": {
+  {
+   "id": "megabonanza",
    "daily": "Med",
    "w": "2.5 SC",
    "sc": 2.5
   },
-  "jackpota": {
+  {
+   "id": "jackpota",
    "daily": "Med",
    "w": "2.5 SC",
    "sc": 2.5
   },
-  "pickem": {
+  {
+   "id": "pickem",
    "daily": "Med",
    "w": "2 SC",
    "sc": 2.0
   },
-  "upup": {
+  {
+   "id": "upup",
    "daily": "Med",
    "w": "2 SC",
    "sc": 2.0
   },
-  "baba": {
+  {
+   "id": "baba",
    "daily": "Low",
    "w": "2 SC",
    "sc": 2.0
   },
-  "jackpotdaily": {
+  {
+   "id": "jackpotdaily",
    "daily": "Med",
    "w": "2 SC",
    "sc": 2.0
   },
-  "stackr": {
+  {
+   "id": "stackr",
    "daily": "Low",
    "w": "2 SC",
    "sc": 2.0
   },
-  "dara": {
+  {
+   "id": "dara",
    "daily": "Low",
    "w": "2 SC",
    "sc": 2.0
   },
-  "fortunarush": {
+  {
+   "id": "fortunarush",
    "daily": "Med",
    "w": "1.2 SC",
    "sc": 1.2
   },
-  "vegasbuilder": {
+  {
+   "id": "vegasbuilder",
    "daily": "Low",
    "w": "1 SC",
    "sc": 1.0
   },
-  "slothub": {
+  {
+   "id": "slothub",
    "daily": "Low",
    "w": "1 SC",
    "sc": 1.0
   },
-  "crazycoins": {
+  {
+   "id": "crazycoins",
    "daily": "Low",
    "w": "1 SC",
    "sc": 1.0
   },
-  "joya": {
+  {
+   "id": "joya",
    "daily": "Low",
    "w": "1 SC",
    "sc": 1.0
   },
-  "coinz": {
+  {
+   "id": "coinz",
    "daily": "Low",
    "w": "1 SC",
    "sc": 1.0
   },
-  "sweepstakescasino": {
+  {
+   "id": "sweepstakescasino",
    "daily": "Low",
    "w": "1 SC",
    "sc": 1.0
   },
-  "thrillcoins": {
+  {
+   "id": "thrillcoins",
    "daily": "Low",
    "w": "1 SC",
    "sc": 1.0
   },
-  "bangcoins": {
+  {
+   "id": "bangcoins",
    "daily": "None",
    "w": "1 SC",
    "sc": 1.0
   },
-  "dimesweeps": {
+  {
+   "id": "dimesweeps",
    "daily": "None",
    "w": "1 SC",
    "sc": 1.0
   },
-  "sweepsroyal": {
+  {
+   "id": "sweepsroyal",
    "daily": "None",
    "w": "1 SC",
    "sc": 1.0
   },
-  "richsweeps": {
+  {
+   "id": "richsweeps",
    "daily": "None",
    "w": "1 SC",
    "sc": 1.0
   },
-  "speedsweeps": {
+  {
+   "id": "speedsweeps",
    "daily": "None",
    "w": "1 SC",
    "sc": 1.0
   },
-  "jackpotgo": {
+  {
+   "id": "jackpotgo",
    "daily": "High",
    "w": "0.6 SC",
    "sc": 0.6
   },
-  "cidercasino": {
+  {
+   "id": "cidercasino",
    "daily": "Med",
    "w": "0.3 SC",
    "sc": 0.3
   },
-  "luckyrush": {
+  {
+   "id": "luckyrush",
    "daily": "Low",
    "w": "0.2 SC",
    "sc": 0.2
   },
-  "cardcrush": {
+  {
+   "id": "cardcrush",
    "daily": "Med",
    "w": "2 MC",
    "sc": 0
   },
-  "zumbacards": {
+  {
+   "id": "zumbacards",
    "daily": "Low",
    "w": "5 Cards",
    "sc": 0
   },
-  "luckyhands": {
-   "daily": "Med",
-   "w": "-",
-   "sc": 0
-  },
-  "fortunewins": {
+  {
+   "id": "fortunewins",
    "daily": "High",
    "w": "3,000 FC",
    "sc": 0
   },
-  "fortunepurple": {
+  {
+   "id": "fortunepurple",
    "daily": "Low",
    "w": "-",
    "sc": 0
   },
-  "courtside": {
+  {
+   "id": "courtside",
    "daily": "None",
    "w": "1,000 Courtside Coins on signup",
    "sc": 0
   },
-  "chipnwin": {
+  {
+   "id": "chipnwin",
    "daily": "Low",
    "w": "30 Crystals",
    "sc": 0
   },
-  "clubs": {
+  {
+   "id": "clubs",
    "daily": "Med",
    "w": "10 Spins",
    "sc": 0
   },
-  "yaycasino": {
+  {
+   "id": "yaycasino",
    "daily": "Med",
    "w": "2 SC",
    "sc": 2.0
   },
-  "farmspins": {
+  {
+   "id": "farmspins",
    "daily": "Low",
    "w": "1 SC",
    "sc": 1.0
   }
- },
+ ],
  "changes": []
 }

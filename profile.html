@@ -103,7 +103,8 @@
 <script src="common.js"></script>
 <script src="sound.js"></script>
 <script>
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+  await CC.ready;
   const { $, store, user, toast, burst, RESTRICTED } = CC;
   const u = user();
   if (u) {
