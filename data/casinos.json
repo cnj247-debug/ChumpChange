@@ -1360,5 +1360,12 @@
   "url": "https://farmspins.com",
   "note": "Welcome pack is a $9.99 purchase. Daily bonus up to 2 SC. $100 minimum to redeem.",
   "affiliate": "https://farmspins.com/?referral_code=e1b45772a6257783"
+ },
+ {
+  "id": "goldenhearts",
+  "n": "Golden Hearts",
+  "category": "sweeps",
+  "url": "https://www.goldenheartsgames.com",
+  "affiliate": "https://www.goldenheartsgames.com/referral/WCXKRIWCZX"
  }
 ]

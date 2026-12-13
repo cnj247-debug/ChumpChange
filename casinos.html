@@ -551,7 +551,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     let list = [...casinos];
     if (mode === 'all') list.sort(CC.byScore);
     if (mode === 'free') list.sort((a, b) => (CC.offerKind(b) === 'free' ? b.sc : -1) - (CC.offerKind(a) === 'free' ? a.sc : -1));
-    if (mode === 'speed') list.sort((a, b) => CC.SPEED[a.speed] - CC.SPEED[b.speed] || ((a.slow ?? 999) - (b.slow ?? 999)));
+    if (mode === 'speed') list.sort((a, b) => (CC.SPEED[a.speed] ?? 9) - (CC.SPEED[b.speed] ?? 9) || ((a.slow ?? 999) - (b.slow ?? 999)));
     if (mode === 'new') list = list.filter(c => c.isNew);
     if (mode === 'tier') list = list.filter(c => c.t === 'S' || c.t === 'A');
     if (mode === 'daily') list = list.filter(c => c.daily === 'High');
