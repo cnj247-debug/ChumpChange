@@ -8,6 +8,14 @@
    "detail": "HTTP 200",
    "status": "ok"
   },
+  "https://acornfun.com": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://americanluck.com": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
   "https://bangcoins.com": {
    "detail": "HTTP 200",
    "status": "ok"
@@ -16,7 +24,19 @@
    "detail": "HTTP 200",
    "status": "ok"
   },
+  "https://bigpirate.com": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://blitzmania.com": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
   "https://casinio.com": {
+   "detail": "HTTP 403",
+   "status": "blocked"
+  },
+  "https://chanced.com": {
    "detail": "HTTP 403",
    "status": "blocked"
   },
@@ -60,6 +80,10 @@
    "detail": "HTTP 200",
    "status": "ok"
   },
+  "https://fliff.com": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
   "https://fortunepurple.com": {
    "detail": "HTTP 200",
    "status": "ok"
@@ -69,6 +93,14 @@
    "status": "ok"
   },
   "https://fortunewins.com/signup/85d938ed-d83d-42fe-8c00-3fc2d6a6cabc": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://globalpoker.com": {
+   "detail": "HTTP 403",
+   "status": "blocked"
+  },
+  "https://high5casino.com": {
    "detail": "HTTP 200",
    "status": "ok"
   },
@@ -84,6 +116,10 @@
    "detail": "HTTP 200",
    "status": "ok"
   },
+  "https://legacycasino.com": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
   "https://lonestarcasino.com": {
    "detail": "HTTP 200",
    "status": "ok"
@@ -96,7 +132,19 @@
    "detail": "HTTP 200",
    "status": "ok"
   },
+  "https://luckparty.com": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://luckybitsvegas.com": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
   "https://luckyrush.io": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://lunalandcasino.com": {
    "detail": "HTTP 200",
    "status": "ok"
   },
@@ -105,6 +153,10 @@
    "status": "ok"
   },
   "https://modo.us?referralCode=FDRR9G": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://moozi.com": {
    "detail": "HTTP 200",
    "status": "ok"
   },
@@ -120,9 +172,25 @@
    "detail": "HTTP 200",
    "status": "ok"
   },
+  "https://onyxodds.com": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://peakplay.com": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
   "https://pickem.social": {
    "detail": "HTTP 200",
    "status": "ok"
+  },
+  "https://polycasino.com": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://punt.com": {
+   "detail": "HTTP 403",
+   "status": "blocked"
   },
   "https://rainbet.us": {
    "detail": "HTTP 200",
@@ -140,15 +208,35 @@
    "detail": "HTTP 200",
    "status": "ok"
   },
+  "https://reelzappy.com": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
   "https://richsweeps.com": {
    "detail": "HTTP 200",
    "status": "ok"
+  },
+  "https://scrooge.casino": {
+   "detail": "HTTP 403",
+   "status": "blocked"
+  },
+  "https://sheeshcasino.com": {
+   "detail": "HTTP 403",
+   "status": "blocked"
   },
   "https://shuffle.us": {
    "detail": "HTTP 200",
    "status": "ok"
   },
+  "https://sidepot.us": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
   "https://slothub.us": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://sorceryreels.com": {
    "detail": "HTTP 200",
    "status": "ok"
   },
@@ -184,11 +272,23 @@
    "detail": "HTTP 200",
    "status": "ok"
   },
+  "https://sweetsweeps.com": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://taosweeps.com": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
   "https://thrillcoins.com": {
    "detail": "HTTP 200",
    "status": "ok"
   },
   "https://thrillcoins.com/?ref=r_cnj247": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://thrillzz.com": {
    "detail": "HTTP 200",
    "status": "ok"
   },
@@ -204,9 +304,29 @@
    "detail": "HTTP 200",
    "status": "ok"
   },
+  "https://victoryrush.fun": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://winbonanza.com": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://withyotta.com": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://www.ace.com": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
   "https://www.babacasino.com": {
    "detail": "HTTP 403",
    "status": "blocked"
+  },
+  "https://www.betr.app": {
+   "detail": "HTTP 200",
+   "status": "ok"
   },
   "https://www.cardcrush.com": {
    "detail": "HTTP 200",
@@ -224,7 +344,15 @@
    "detail": "HTTP 403",
    "status": "blocked"
   },
+  "https://www.clash5.com": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
   "https://www.coinsbackcasino.com": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://www.coinsroyale.com": {
    "detail": "HTTP 200",
    "status": "ok"
   },
@@ -233,6 +361,18 @@
    "status": "ok"
   },
   "https://www.fortunarush.com": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://www.goldenheartsgames.com": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://www.goldenheartsgames.com/referral/WCXKRIWCZX": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://www.goldmachine.com": {
    "detail": "HTTP 200",
    "status": "ok"
   },
@@ -284,7 +424,15 @@
    "detail": "HTTP 200",
    "status": "ok"
   },
+  "https://www.retrowins.com": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
   "https://www.rolla.com": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://www.rubysweeps.com": {
    "detail": "HTTP 200",
    "status": "ok"
   },
@@ -293,6 +441,18 @@
    "status": "ok"
   },
   "https://www.spinblitz.com": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://www.spindoo.us": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://www.spinpals.com": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://www.spinsagacasino.com": {
    "detail": "HTTP 200",
    "status": "ok"
   },
@@ -316,6 +476,10 @@
    "detail": "HTTP 200",
    "status": "ok"
   },
+  "https://www.yayz.com": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
   "https://www.zulacasino.com": {
    "detail": "HTTP 200",
    "status": "ok"
@@ -329,5 +493,5 @@
    "status": "ok"
   }
  },
- "updated": "2026-12-12"
+ "updated": "2026-12-13"
 }
