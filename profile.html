@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Your Chump Change Profile: Broke Mode Streak &amp; Share Link</title>
-<meta name="description" content="Your Chump Change profile: track your Broke Mode streak, see the free Sweeps Coins you've claimed, and grab your share link to bring your homies along for free.">
+<meta name="description" content="Your Chump Change profile: track your Broke Mode streak, see the free Sweeps Coins you've claimed, and grab your share link to bring people along for free.">
 <link rel="canonical" href="https://chumpchange.win/profile.html">
 <meta name="theme-color" content="#14063f">
 <meta property="og:title" content="Profile · Chump Change">
@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="alternate" type="application/rss+xml" title="Chump Change daily drop" href="https://chumpchange.win/feed.xml">
 <script type="application/ld+json">
@@ -61,21 +61,22 @@
 }
 </script>
 </head>
-<body data-page="profile">
-<div class="wrap">
-  <header class="top">
-    <h1 class="sr-only">Your Chump Change Profile: Broke Mode Streak &amp; Share Link</h1>
-    <div class="logo" aria-label="Chump Change"><span class="w1" data-letters="0">CHUMP</span><span class="w2" data-letters="5">CHANGE</span></div>
-  </header>
+<body data-page="profile" class="page-app">
+<div class="wrap app-col">
+  <h1 class="sr-only">Your Chump Change Profile: Broke Mode Streak &amp; Share Link</h1>
+  <section class="app-hero app-hero-sm">
+    <img class="app-chimp" src="assets/chimp-head.jpg" alt="Chump Change chimp" width="120" height="120">
+    <p class="chimp-say">Your spot, yo.</p>
+  </section>
   <div class="me rv">
-    <div class="avatar">🐵</div>
+    <img class="app-chimp sm" src="assets/chimp-head.jpg" alt="" width="64" height="64">
     <div>
       <div class="me-name"><span data-username="Guest">Guest</span> <span class="me-tag" data-if-user hidden>(on the list)</span></div>
       <div class="me-sub" id="meSub">Browsing as a guest</div>
     </div>
   </div>
   <section class="panel guest-guide" data-if-guest>
-    <p class="chimp-say">No account needed, homie.</p>
+    <p class="chimp-say">No account needed, yo.</p>
     <div class="sticker-row"><span>Directory</span><span>Daily Drops</span><span>Scores</span><span>Wallet</span><span>School</span></div>
     <p class="chimp-say">No casino password. Ever.</p>
     <details class="tell-more"><summary>Tell me more</summary><p>Guests get the same list, scores, checklist, and wallet. An account is only the Bonus Alerts email. Empty facts stay tucked away. The wallet never leaves this device.</p></details>
@@ -93,7 +94,7 @@
     <div class="stat-sub">No-deposit only. Prizes ain't guaranteed.</div>
   </div>
   <div class="share rv">
-    <div class="share-title">Put your friends on</div>
+    <div class="share-title">Put your people on</div>
     <p>Send them Chump Change so they can grab the free coins too.</p>
     <div class="share-box"><input type="text" id="shareInput" value="https://chumpchange.win" readonly aria-label="Chump Change link"><button class="copy-btn" id="copyBtn">COPY</button></div>
   </div>
@@ -109,7 +110,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   const u = user();
   if (u) {
     const since = new Date(u.joined).toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
-    $('#meSub').textContent = `${u.state} · member since ${since}` + (RESTRICTED.includes(u.state) ? ' · ⚠️ restricted state' : '');
+    const where = u.state ? `${u.state} · ` : '';
+    $('#meSub').textContent = `${where}member since ${since}` + (u.state && RESTRICTED.includes(u.state) ? ' · ⚠️ restricted state' : '');
     const st = store.get('cc_tracker', { day: '', done: [], streak: 0 });
     $('#claimed').textContent = st.day === CC.dayISO() ? st.done.length : 0;
     $('#pStreak').textContent = st.streak || 0;
