@@ -1216,6 +1216,7 @@ img,svg,video{max-width:100%;height:auto}
 .hero-slogan{margin:0 0 8px;font-family:var(--display);font-weight:400;font-size:clamp(1.55rem,6vw,3.2rem);line-height:.95}
 @media(min-width:920px){.hero-slogan{font-size:2.15rem}}
 .hero-count{margin:0 0 6px;font-weight:800}
+.hero-count a{color:inherit;text-decoration:none}
 .hero-count b{color:var(--gold);font-family:var(--display);font-weight:400;font-size:1.4rem}
 .hero-cta{width:100%;min-height:54px;font-size:18px;margin:4px 0 12px}
 @media(min-width:720px){.hero-cta{width:auto;min-width:260px}}
@@ -1307,9 +1308,6 @@ img,svg,video{max-width:100%;height:auto}
 .fclaim,.cc-go{background:linear-gradient(180deg,#ffd27a,#ff8a1d);color:#2a1200}
 .cc-launch.is-down,.cc-go.is-down{background:#ffffff18;color:var(--mut)}
 .fclaim[disabled]{opacity:.65}
-.screen-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 12px}
-.screen-tabs a{text-align:center;text-decoration:none;color:#efe9ff;font-weight:800;padding:8px 6px;border-radius:999px;background:#2a146e;border:1px solid #ffffff22}
-.screen-tabs a[aria-current="page"]{color:#14063f;background:linear-gradient(180deg,#ffe14a,#ffb703)}
 .broke-banner{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;margin:0 0 14px;padding:10px;border-radius:18px;text-decoration:none;color:#fff;background:linear-gradient(160deg,#3a188c,#1a0a48);border:1px solid #ffc93a88;box-shadow:0 0 18px #ffc93a44}
 .broke-banner img{width:96px;height:72px;object-fit:cover;border-radius:12px}
 .broke-banner strong{display:block;color:var(--gold);font-size:18px}
