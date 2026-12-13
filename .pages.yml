@@ -71,11 +71,7 @@ content:
       - name: affiliate
         label: Your invite link
         type: string
-        description: Paste your referral link. Leave blank to use the casino's own site. Buttons are marked sponsored. Do not guess a link.
-      - name: isAffiliate
-        label: Affiliate partner
-        type: boolean
-        description: Turn on for a partner even when the invite link is still blank. They sit with the other affiliate casinos. Do not invent a link.
+        description: Paste your referral link. Leave blank to use the casino's own site. Buttons are marked sponsored.
       - name: pin
         label: Sponsored pin
         type: number
