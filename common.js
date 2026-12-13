@@ -586,8 +586,7 @@
   }
   function paintFigures() {
     const f = figures();
-    const heroCount = document.getElementById('heroCasinoCount');
-    if (heroCount) heroCount.textContent = heroCasinoLine(f.count);
+    $$('[data-hero-count]').forEach(el => { el.textContent = heroCasinoLine(f.count); });
     $$('[data-n]').forEach(el => countUp(el, f.count));
     $$('[data-total]').forEach(el => { el.textContent = fmt(f.total); });
     $$('[data-count]').forEach(el => countUp(el, statNumber(el.dataset.count)));

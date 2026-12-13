@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="alternate" type="application/rss+xml" title="Chump Change daily drop" href="https://chumpchange.win/feed.xml">
 <script type="application/ld+json">
@@ -64,12 +64,19 @@
 <body data-page="learn" class="page-learn page-app">
 <div class="ln-scroll" aria-hidden="true"><span id="lnScroll"></span></div>
 <div class="wrap app-col">
+  <div class="school-banner" aria-label="Rookie School, class is in session">
+    <div class="school-banner-track">
+      <span>Rookie School · Class is in session, yo.</span>
+      <span>Rookie School · Class is in session, yo.</span>
+      <span>Rookie School · Class is in session, yo.</span>
+      <span>Rookie School · Class is in session, yo.</span>
+    </div>
+  </div>
 
   <!-- HERO -->
   <section class="ln-hero">
     <div class="ln-copy">
       <a class="back" href="index.html">← Chump Change</a>
-      <span class="ln-badge">Rookie School · Class is in session</span>
       <h1 class="ln-title" aria-label="Don't be a chump">
         <span class="t1">Don't be</span>
         <span class="t2">a chump</span>
@@ -95,7 +102,6 @@
         <div class="ln-sticker s2">SC vs GC?</div>
         <div class="ln-sticker s3">Volatility?!</div>
       </div>
-      <div class="ln-bubble" aria-live="off"><span id="lnBubble"></span></div>
     </div>
   </section>
 
@@ -290,13 +296,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const lines = ['Class is in session, yo.', 'RTP = how much comes back 🎯', 'Low volatility = more spins 🚗', 'Never buy coins to chase a loss 🛑', 'Verify your ID early 🪪', 'Ace the quiz at the bottom 🧠'];
   let bi = 0, typeT;
   const bub = $('#lnBubble');
-  const typeLine = () => {
-    const txt = lines[bi++ % lines.length]; let k = 0; clearInterval(typeT);
-    bub.parentElement.classList.remove('pop'); void bub.offsetWidth; bub.parentElement.classList.add('pop');
-    if (reduce) { bub.textContent = txt; return; }
-    bub.textContent = ''; typeT = setInterval(() => { bub.textContent = txt.slice(0, ++k); if (k >= txt.length) clearInterval(typeT); }, 32);
-  };
-  typeLine(); setInterval(typeLine, 4200);
+  if (bub) {
+    const typeLine = () => {
+      const txt = lines[bi++ % lines.length]; let k = 0; clearInterval(typeT);
+      bub.parentElement.classList.remove('pop'); void bub.offsetWidth; bub.parentElement.classList.add('pop');
+      if (reduce) { bub.textContent = txt; return; }
+      bub.textContent = ''; typeT = setInterval(() => { bub.textContent = txt.slice(0, ++k); if (k >= txt.length) clearInterval(typeT); }, 32);
+    };
+    typeLine(); setInterval(typeLine, 4200);
+  }
 
 
   /* lesson progress */

@@ -14,7 +14,7 @@
   --mut:#d6ccff;
   --ease:cubic-bezier(.16,1,.3,1);
   --spring:cubic-bezier(.34,1.56,.64,1);
-  --display:'Fredoka','Outfit',system-ui,sans-serif;
+  --display:'Comic Neue','Outfit',system-ui,sans-serif;
   --body:'Outfit',system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1366,17 +1366,23 @@ img,svg,video{max-width:100%;height:auto}
 .page-app .me,.page-app .stat-card,.page-app .share,.page-app .panel,.page-app .rule,.page-app .redflag,.page-app .ln-note{border-radius:18px;background:linear-gradient(180deg,#34186f,#1c0b4a);border:1px solid #ffffff28;box-shadow:0 8px 20px #0006,inset 0 1px 0 #ffffff22}
 .page-app .cta-main,.page-app .copy-btn{background:linear-gradient(180deg,#ffd27a,#ff8a1d);color:#2a1200;border:0;border-radius:14px;min-height:46px;font-weight:900;box-shadow:0 0 16px #ff8a1d88}
 .page-app .wallet-form input,.page-app .wallet-form select,.page-app .share-box input{border-radius:12px;border:1.5px solid #b388ff;background:#1a0b55;color:#fff}
-.page-learn.page-app .ln-hero{padding-top:12px;text-align:center}
-.page-learn.page-app .ln-art{order:-1;display:flex;flex-direction:column;align-items:center;overflow:visible;padding:8px 0 0;margin-top:4px}
-.page-learn.page-app .ln-art img{position:relative;z-index:1;width:min(48vw,168px);height:auto;aspect-ratio:1;object-fit:cover;object-position:center 18%;border-radius:50%;border:3px solid #ffc93a;box-shadow:0 0 28px #ffc93acc}
+.school-banner{overflow:hidden;margin:0 -16px 14px;padding:6px 0;background:#12084a;border-bottom:1px solid #7FD8FF66;color:#7FD8FF;font-family:var(--display);font-weight:700;font-size:13px}
+.school-banner-track{display:flex;gap:48px;width:max-content;animation:schoolMarquee 22s linear infinite}
+.school-banner-track span{white-space:nowrap}
+@keyframes schoolMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.school-banner-track{animation:none}}
+.page-learn.page-app .ln-hero{padding-top:18px;text-align:center}
+.page-learn.page-app .ln-art{order:-1;display:flex;flex-direction:column;align-items:center;overflow:visible;padding:28px 0 0;margin-top:18px}
+.page-learn.page-app .ln-art img{position:relative;z-index:1;width:min(46vw,160px);height:auto;aspect-ratio:1;object-fit:cover;object-position:center center;border-radius:50%;border:3px solid #7FD8FF;box-shadow:0 0 22px #7FD8FFaa}
+h1,h2,.app-logo,.hero-slogan,.ln-title,.bm-title,.cb-word,.block-head h2,.sec-head h2,.crew h2,.partner-card h2{font-family:var(--display);font-weight:700;color:#7FD8FF;-webkit-text-stroke:1px #1a4fd0;paint-order:stroke fill;text-shadow:0 0 6px #7FD8FF,0 0 14px #39c8ff}
 .page-learn.page-app .ln-stickers{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0 0}
 .page-learn.page-app .ln-sticker{position:static;animation:none;margin:0}
 .page-learn.page-app .ln-bubble{position:relative;z-index:2;top:auto;left:auto;translate:none;margin:10px auto 0;max-width:100%}
 .page-learn.page-app .ln-title{font-size:clamp(1.45rem,6vw,2rem);font-weight:600}
-h1,h2,h3,.logo,.app-logo,.hero-slogan,.ln-title,.bm-title,.cb-word,.fp-brand,.sec-head h2,.sec-head h3,.block-head h2{font-weight:600;text-transform:none;letter-spacing:0}
-.page-app h1{text-transform:none;font-size:clamp(13px,3vw,15px)}
-.app-logo{font-size:clamp(1.4rem,5.4vw,1.85rem)}
-.page-app .hero-slogan{font-size:clamp(1.05rem,3.8vw,1.3rem)}
+h1,h2,h3,.logo,.app-logo,.hero-slogan,.ln-title,.bm-title,.cb-word,.fp-brand,.sec-head h2,.sec-head h3,.block-head h2{font-weight:700;text-transform:none;letter-spacing:0}
+.page-app h1{text-transform:none;font-size:clamp(12px,2.8vw,14px)}
+.app-logo{font-size:clamp(1.2rem,4.6vw,1.55rem)}
+.page-app .hero-slogan{font-size:clamp(0.95rem,3.4vw,1.15rem)}
 .page-app .hero-count{margin:2px 0 8px;font-size:13px;font-weight:650;color:var(--mut)}
 .page-app .hero-count b{font:inherit;color:inherit}
 .logo{font-size:clamp(28px,6vw,52px)}
