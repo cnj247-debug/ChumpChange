@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="alternate" type="application/rss+xml" title="Chump Change daily drop" href="https://chumpchange.win/feed.xml">
 <script type="application/ld+json" id="casino-schema">
@@ -450,28 +450,62 @@
 }
 </script>
 </head>
-<body data-page="casinos" class="page-app">
-<div class="wrap app-col">
-  <h1 class="sr-only">All 64 Sweepstakes Casinos &amp; Their Free Signup Bonuses</h1>
-  <nav class="screen-tabs" aria-label="Casino screens">
-    <a href="feed.html">Feed</a>
-    <a href="casinos.html" aria-current="page">Casinos</a>
-    <a href="drops.html">Latest</a>
-  </nav>
+<body data-page="casinos">
+<div class="wrap">
+  <div class="strip-top">
+  <figure class="jp-art">
+    <img src="assets/chimp-casinos.jpg" alt="Chump Change chimp in a green dollar cap and gold sunglasses, holding fans of cash" width="600" height="600">
+    <span class="shine" aria-hidden="true"></span>
+  </figure>
+  <!-- NEON SIGN -->
+  <header class="strip-sign">
+    <div class="sign rv">
+      <span class="sign-top">WELCOME TO</span>
+      <h1 class="sr-only">All 64 Sweepstakes Casinos &amp; Their Free Signup Bonuses</h1>
+      <div class="logo" aria-label="The Chump Strip"><span class="w1" data-letters="0">THE</span><span class="w2" data-letters="3">STRIP</span></div>
+      <span class="sign-sub"><span data-n>…</span> casinos · <b data-count="total">…</b> free SC · open 24/7</span>
+    </div>
+  </header>
+  </div>
+
+  <div id="hustle"></div>
+  <div id="newweek"></div>
+
+  <!-- JACKPOT BOARD -->
+  <section class="jp rv">
+    <div class="jp-main">
+      <span class="jp-label">🎰 Free Sweeps Coins on the board</span>
+      <div class="odometer" id="odo" aria-label="Free Sweeps Coins total"></div>
+    </div>
+    <div class="jp-mini">
+      <div><b data-count="max">…</b><small>Biggest bonus (SC)</small></div>
+      <div><b data-count="fast">…</b><small>Instant/fast cashout</small></div>
+      <div><b data-count="tierSA">…</b><small>Tier S &amp; A spots</small></div>
+      <div><b>$0</b><small>To claim them all</small></div>
+    </div>
+  </section>
+
+  <!-- compact ads (same 5 as the homepage; edit ADS in common.js) -->
+  <div id="ads-compact"></div>
+
+  <!-- ONE CASINO LIST: signup bonuses, filters, referral links -->
   <section class="block" id="list">
-    <h2>Sweepstakes casinos</h2>
-    <p class="hero-count" data-hero-count>Over 60 casinos</p>
-    <label class="search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Search casinos…" aria-label="Search casinos"></label>
-    <div class="slim-head" aria-hidden="true"><span>Casino</span><span>RTP</span><span>Volatility</span><span>SC</span><span>GC</span><span></span></div>
-    <ol class="slims" id="cardGrid"></ol>
+    <div class="sec-head"><h3>Casino Directory</h3><span class="count-pill"><b id="shown">…</b> showing</span></div>
+    <p class="chimp-say">Sorted by Chump Score. Sponsored links don't jump the line.</p>
+    <div class="controls">
+      <label class="search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Search casinos…" aria-label="Search casinos"></label>
+      <div class="chips" role="group" aria-label="Sort casinos">
+        <button class="chip active" data-sort="all">👑 All</button>
+        <button class="chip" data-sort="free">💰 Most freeplay</button>
+        <button class="chip" data-sort="speed">⚡ Fastest cashout</button>
+        <button class="chip" data-sort="new">🆕 New</button>
+        <button class="chip" data-sort="tier">🔥 Tier S &amp; A</button>
+        <button class="chip" data-sort="daily">📅 High daily</button>
+      </div>
+    </div>
+    <div class="grid busy" id="allList"></div>
     <p class="empty" id="empty" hidden>No casinos match that. Try another name.</p>
-    <section class="sharebox">
-      <h2>Referral rewards</h2>
-      <p>Share the site. There is no referral code.</p>
-      <p class="share-url" id="shareUrl">https://chumpchange.win</p>
-      <button type="button" class="menu-btn" id="copySite">Copy link</button>
-    </section>
-    <p class="aff-note"><b>Sponsored.</b> Cards marked Sponsored use an invite link. A commission never costs you extra. 18+ (21+ where required). No purchase necessary. Play responsibly, 1-800-GAMBLER.</p>
+    <p class="aff-note rv"><b>Affiliate disclosure:</b> cards marked &ldquo;Chump invite link&rdquo; use my referral links. If you sign up through one, I may get a bonus or commission from the casino, and it never costs you extra. 18+ (21+ where required). Sweepstakes: no purchase necessary, void where prohibited. Play responsibly, 1-800-GAMBLER.</p>
   </section>
 
   <details class="tucked block">
@@ -489,7 +523,7 @@
 
   <section class="block final rv">
     <h2>Out of coins? <span>Broke Mode's got you.</span></h2>
-    <a class="broke" href="broke.html"><span class="boom">💥</span> Enter Broke Mode <span class="arr">›</span></a>
+    <a class="broke" href="broke.html"><span class="boom">💥</span> ENTER BROKE MODE <span class="arr">›</span></a>
   </section>
 </div>
 <script src="persist.js"></script>
@@ -498,7 +532,20 @@
 <script>
 document.addEventListener('DOMContentLoaded', async () => {
   await CC.ready;
-  const { $, casinos, casinoCards, reveal, slot } = CC;
+  const { $, $$, casinos, card, reveal, slot } = CC;
+
+  /* odometer */
+  const totalText = CC.fmt(CC.total);
+  const digits = totalText.split('');
+  $('#odo').setAttribute('aria-label', `${totalText} free Sweeps Coins`);
+  $('#odo').innerHTML = digits.map(d => d === '.' ? '<span class="odo-dot">.</span>' :
+    `<span class="odo-d"><span class="odo-strip" data-v="${d}">${[...Array(20)].map((_, i) => `<span>${i % 10}</span>`).join('')}</span></span>`).join('') + '<span class="odo-unit">SC</span>';
+  $$('.odo-strip').forEach(s => { s.style.transform = `translateY(-${(10 + Number(s.dataset.v))}em)`; });
+
+  /* grid */
+  let mode = 'all';
+  const asked = new URLSearchParams(location.search).get('sort');
+  if (asked && ['free', 'speed', 'new', 'tier', 'daily', 'all'].includes(asked)) mode = asked;
   function render() {
     const q = $('#q').value.trim().toLowerCase();
     let list = [...casinos];
@@ -509,20 +556,19 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (mode === 'tier') list = list.filter(c => c.t === 'S' || c.t === 'A');
     if (mode === 'daily') list = list.filter(c => c.daily === 'High');
     if (q) list = list.filter(c => c.n.toLowerCase().includes(q));
-    $('#cardGrid').innerHTML = casinoCards(list);
+    $('#allList').innerHTML = list.map((c, i) => card(c, i, { sticker: true })).join('');
+    $('#shown').textContent = list.length;
     $('#empty').hidden = list.length > 0;
     reveal();
   }
-  $('#q').addEventListener('input', render);
-  $('#copySite').addEventListener('click', async () => {
-    const url = 'https://chumpchange.win';
-    try { await navigator.clipboard.writeText(url); CC.toast('Link copied'); }
-    catch (e) { CC.toast(url); }
+  $$('.chip').forEach(ch => {
+    ch.classList.toggle('active', ch.dataset.sort === mode);
+    ch.addEventListener('click', () => { $$('.chip').forEach(x => x.classList.remove('active')); ch.classList.add('active'); mode = ch.dataset.sort; render(); });
   });
+  $('#q').addEventListener('input', render);
   render();
   document.addEventListener('cc-data', render);
-  const slotEl = $('#slot');
-  if (slotEl) slot(slotEl);
+  slot($('#slot'));
 });
 </script>
 </body>

@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="alternate" type="application/rss+xml" title="Chump Change daily drop" href="https://chumpchange.win/feed.xml">
 <script type="application/ld+json">
@@ -69,8 +69,8 @@
     <div class="bm-copy">
       <a class="back" href="index.html">← Chump Change</a>
       <h1 class="bm-title" aria-label="Broke Mode">
-        <span class="glitch" data-text="Broke">Broke</span>
-        <span class="glitch pink" data-text="Mode">Mode</span>
+        <span class="glitch" data-text="BROKE">BROKE</span>
+        <span class="glitch pink" data-text="MODE">MODE</span>
       
         <span class="sr-only"> Broke Mode: Stack Free Sweeps Coins With $0</span>
       </h1>
@@ -84,10 +84,7 @@
     <div class="bm-art">
       <div class="ring r1" aria-hidden="true"></div>
       <div class="ring r2" aria-hidden="true"></div>
-      <picture>
-        <source srcset="assets/mascot-broke.webp" type="image/webp">
-        <img class="float" src="assets/mascot-broke.jpg" alt="Chump Change chimp looking sad and pulling out his empty pockets" width="800" height="533">
-      </picture>
+      <img class="float" src="assets/mascot-broke.jpg" alt="Chump Change chimp looking sad and pulling out his empty pockets" width="1200" height="800">
       <div class="lint" aria-hidden="true">pocket lint detected</div>
     </div>
   </section>
@@ -173,22 +170,14 @@
 <script>
 document.addEventListener('DOMContentLoaded', async () => {
   await CC.ready;
-  const { $, $$, casinos, casinoList, reveal, store, burst, party, toast } = CC;
+  const { $, $$, casinos, card, reveal, store, burst, party, toast } = CC;
 
   /* daily bonus refresh: data/daily.json is rewritten every day by a GitHub Action */
   let daily = null;
   try { daily = await (await fetch('data/daily.json', { cache: 'no-cache' })).json(); } catch (e) {}
   /* Daily ratings can refresh. Signup SC stays on the shared casino list so totals match every other page. */
   const byId = CC.dailyById(daily);
-  if (byId) casinos.forEach(c => {
-    const d = byId[c.id];
-    if (!d) return;
-    if (d.daily) c.daily = d.daily;
-    const amt = [d.dailyAmt, d.dailyAmount, d.dailyPlay, d.login].map(v => String(v || '').trim()).find(v => v && v !== '-' && v !== '—');
-    if (amt && !/^(high|med|medium|low|none)$/i.test(amt) && !/^unknown$/i.test(amt) && !/\(est\.?\)/i.test(amt)) c.dailyAmount = amt;
-    const sc = Number(d.dailySc);
-    if (d.dailySc != null && d.dailySc !== '' && Number.isFinite(sc)) c.dailySc = sc;
-  });
+  if (byId) casinos.forEach(c => { const d = byId[c.id]; if (d && d.daily) c.daily = d.daily; });
   const rank = { High: 0, Med: 1, Low: 2 };
   const lvl = c => `<span class="dl dl-${(c.daily || '-').toLowerCase()}">${c.daily === '-' ? 'No' : c.daily} daily</span>`;
   {
@@ -198,7 +187,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     const picks = [...pool].sort(() => rnd() - 0.5).slice(0, 3);
     $('#tdKicker').textContent = CC.chicagoLabel({ weekday: 'long', month: 'short', day: 'numeric' });
     if (daily && daily.updated) $('#tdSub').textContent = `New picks every day. Daily bonus ratings last refreshed ${CC.formatISO(daily.updated, { month: 'short', day: 'numeric' })} Central.`;
-    $('#tdSpot').innerHTML = casinoList(picks, 'hot');
+    $('#tdSpot').innerHTML = picks.map((c, i) => {
+      const t = CC.tagLink(c.url, { className: 'td-card', dead: c.linkDown, style: `--d:${i * 90}ms` });
+      return `${t.open}
+        <span class="td-rank">Daily rating</span>
+        <b>${c.n}</b>
+        <span class="td-meta">${lvl(c)} · ${CC.offerPhrase(c)}</span>
+        <span class="td-go">${c.linkDown ? 'Link down' : 'Open ↗'}</span>
+      ${t.close}`;
+    }).join('');
     const ch = (daily && daily.changes) || [];
     if (ch.length) {
       const box = $('#tdChanges'); box.hidden = false;
@@ -207,7 +204,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
   casinos.sort((a, b) => (rank[a.daily] ?? 3) - (rank[b.daily] ?? 3) || CC.byScore(a, b));
   const drops = CC.topDrops(4);
-  $('#brokeList').innerHTML = casinoList(drops, 'broke');
+  $('#brokeList').innerHTML = drops.map((c, i) => card(c, i, { note: true })).join('');
   CC.paintFigures();
   reveal();
 
@@ -231,11 +228,25 @@ document.addEventListener('DOMContentLoaded', async () => {
   setM();
 
   /* tracker — same claimed-today list as the cards (resets at midnight Central) */
-  $('#trList').innerHTML = casinoList(casinos, 'track');
-  document.addEventListener('change', e => {
-    const box = e.target.closest && e.target.closest('#trList input[data-claim]');
-    if (box && box.checked && CC.tracker().done.length === casinos.length) { party(); toast('Full run done. Certified stacker 🐵'); }
-  });
+  const st = CC.tracker();
+  $('#trList').innerHTML = casinos.map((c, i) => {
+    const go = CC.tagLink(c.url, { className: 'tr-go', dead: c.linkDown });
+    return `
+    <li class="tr-row ${st.done.includes(c.id) ? 'done' : ''}" data-id="${c.id}" style="--d:${i * 30}ms">
+      <button class="tr-check" aria-label="Mark ${c.n} claimed" aria-pressed="${st.done.includes(c.id)}"><span>✓</span></button>
+      <div class="tr-name">${c.n}<small>${CC.offerPhrase(c)} · ${lvl(c)}</small></div>
+      ${go.open}${c.linkDown ? 'Down' : 'Claim ↗'}${go.close}
+    </li>`;
+  }).join('');
+  $$('.tr-check').forEach(b => b.addEventListener('click', e => {
+    const row = b.closest('.tr-row'), id = row.dataset.id;
+    const on = !CC.tracker().done.includes(id);
+    CC.setClaimed(id, on);
+    if (on) {
+      burst(e.clientX, e.clientY, 16);
+      if (CC.tracker().done.length === casinos.length) { party(); toast('Full run done. Certified stacker 🐵'); }
+    }
+  }));
   $('#resetBtn').addEventListener('click', () => {
     CC.resetToday();
     toast('Tracker reset for today');
