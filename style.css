@@ -1282,8 +1282,8 @@ img,svg,video{max-width:100%;height:auto}
 .page-app .ticker{display:none}
 .page-app .wrap.app-col{max-width:460px}
 .app-hero{text-align:center;padding:8px 0 4px}
-.app-hero .hero-art{margin:0 auto 6px;max-width:min(42vw,160px)}
-.app-hero .hero-art img{border-radius:50%;border:3px solid #ffc93a;box-shadow:0 0 0 6px #ffc93a33,0 0 36px #ffc93acc}
+.app-hero .hero-art{margin:0 0 6px;max-width:none;width:100%}
+.app-hero .hero-art img{width:100%;height:auto;border-radius:18px;border:3px solid #ffc93a;box-shadow:0 0 0 6px #ffc93a33,0 0 36px #ffc93acc}
 .app-logo{margin:0;font-family:var(--display);font-size:clamp(2rem,8vw,2.7rem);letter-spacing:.02em;line-height:.95;text-shadow:0 0 18px #39ff9a88}
 .app-logo .w1{color:#7dffa8}.app-logo .w2{color:#ffe14a}
 .page-app h1{margin:8px 0 4px;font-size:clamp(15px,3.8vw,18px);font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--gold)}
