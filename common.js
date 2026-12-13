@@ -673,47 +673,11 @@
   /* ---------- shared chrome ---------- */
   function chrome() {
     const page = document.body.dataset.page;
-    const nav = [
-      ['home', 'index.html', 'Home'],
-      ['learn', 'learn.html', 'Rookie School'],
-      ['casinos', 'casinos.html', 'Casinos'],
-      ['broke', 'broke.html', 'Broke Mode'],
-      ['partner', 'partner.html', 'Partner With Us'],
-      ['feed', 'feed.html', 'Feed'],
-      ['profile', 'profile.html', 'Profile'],
-      ['drops', 'drops.html', 'Daily Free Drops'],
-      ['scores', 'scores.html', 'Chump Scores'],
-      ['alerts', page === 'home' ? '#join' : 'index.html#join', 'Bonus Alerts'],
-    ];
     document.body.insertAdjacentHTML('afterbegin', `
       <canvas id="rain" aria-hidden="true"></canvas>
       <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div>
-      <header class="site-head">
-        <a class="cb-home" href="index.html" aria-label="Chump Change home">
-          <span class="cb-chimp"><img src="assets/${page === 'broke' ? 'chimp-head-broke.jpg' : 'chimp-head.jpg'}" alt="" width="240" height="240"></span>
-          <span class="cb-brand"><span class="cb-word"><span class="w1">CHUMP</span><span class="w2">CHANGE</span></span><span class="cb-tag">Turning chump change into dollar bills</span></span>
-        </a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
-        <nav class="site-menu" id="site-menu" aria-label="Main">
-          ${nav.map(([k, href, label]) => `<a href="${href}" class="${k === page ? 'active' : ''}" ${k === page ? 'aria-current="page"' : ''}>${label}</a>`).join('')}
-        </nav>
-      </header>
       <div class="ticker" aria-label="Bonus types on file"><div class="ticker-track" id="ticker"></div></div>`);
     paintTicker();
-    const toggle = document.querySelector('.nav-toggle');
-    const menu = document.getElementById('site-menu');
-    if (toggle && menu) {
-      toggle.addEventListener('click', () => {
-        const open = menu.classList.toggle('open');
-        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        toggle.textContent = open ? 'Close' : 'Menu';
-      });
-      menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-        menu.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.textContent = 'Menu';
-      }));
-    }
     document.body.insertAdjacentHTML('beforeend', `
       <nav class="tabs" style="--n:5" aria-label="Sections">
         ${(() => {
