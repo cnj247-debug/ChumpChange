@@ -88,6 +88,7 @@
  },
  {
   "id": "sportzino",
+  "category": "sports",
   "n": "Sportzino",
   "sc": 7,
   "w": "7 SC",
@@ -318,6 +319,7 @@
  },
  {
   "id": "pulszbingo",
+  "category": "other",
   "n": "Pulsz Bingo",
   "sc": 2,
   "w": "2 SC",
@@ -448,6 +450,7 @@
  },
  {
   "id": "rebet",
+  "category": "sports",
   "n": "ReBet",
   "sc": 1,
   "w": "1 SC",
@@ -694,6 +697,7 @@
  },
  {
   "id": "pickem",
+  "category": "sports",
   "n": "PickEm",
   "sc": 2,
   "w": "2 SC",
@@ -1233,6 +1237,7 @@
  },
  {
   "id": "courtside",
+  "category": "sports",
   "n": "Courtside",
   "sc": 0,
   "w": "1,000 Courtside Coins on signup",
@@ -1273,6 +1278,7 @@
  },
  {
   "id": "clubs",
+  "category": "other",
   "n": "Clubs",
   "sc": 0,
   "w": "10 Spins",
@@ -1356,5 +1362,258 @@
   "url": "https://farmspins.com",
   "note": "Welcome pack is a $9.99 purchase. Daily bonus up to 2 SC. $100 minimum to redeem.",
   "affiliate": "https://farmspins.com/?referral_code=e1b45772a6257783"
+ },
+ {
+  "id": "goldenhearts",
+  "n": "Golden Hearts",
+  "category": "sweeps",
+  "url": "https://www.goldenheartsgames.com",
+  "affiliate": "https://www.goldenheartsgames.com/referral/WCXKRIWCZX"
+ },
+ {
+  "id": "retrowins",
+  "n": "RetroWins",
+  "category": "sweeps",
+  "url": "https://www.retrowins.com"
+ },
+ {
+  "id": "luckyhands",
+  "n": "LuckyHands",
+  "category": "sweeps",
+  "url": "https://luckyhands.com"
+ },
+ {
+  "id": "dogghouse",
+  "n": "Dogg House",
+  "category": "sweeps",
+  "url": "https://dogghousecasino.com"
+ },
+ {
+  "id": "onyxodds",
+  "n": "OnyxOdds",
+  "category": "sweeps",
+  "url": "https://onyxodds.com"
+ },
+ {
+  "id": "peakplay",
+  "n": "PeakPlay",
+  "category": "sweeps",
+  "url": "https://peakplay.com"
+ },
+ {
+  "id": "reelzappy",
+  "n": "Reel Zappy",
+  "category": "sweeps",
+  "url": "https://reelzappy.com"
+ },
+ {
+  "id": "sweetsweeps",
+  "n": "SweetSweeps",
+  "category": "sweeps",
+  "url": "https://sweetsweeps.com"
+ },
+ {
+  "id": "ace",
+  "n": "Ace",
+  "category": "sweeps",
+  "url": "https://www.ace.com"
+ },
+ {
+  "id": "fliff",
+  "n": "Fliff",
+  "category": "sweeps",
+  "url": "https://fliff.com"
+ },
+ {
+  "id": "thrillz",
+  "n": "Thrillz",
+  "category": "sweeps",
+  "url": "https://thrillzz.com"
+ },
+ {
+  "id": "globalpoker",
+  "n": "Global Poker",
+  "category": "sweeps",
+  "url": "https://globalpoker.com"
+ },
+ {
+  "id": "polycasino",
+  "n": "Poly Casino",
+  "category": "sweeps",
+  "url": "https://polycasino.com"
+ },
+ {
+  "id": "americanluck",
+  "n": "American Luck",
+  "category": "sweeps",
+  "url": "https://americanluck.com"
+ },
+ {
+  "id": "winbonanza",
+  "n": "WinBonanza",
+  "category": "sweeps",
+  "url": "https://winbonanza.com"
+ },
+ {
+  "id": "taosweeps",
+  "n": "TaoSweeps",
+  "category": "sweeps",
+  "url": "https://taosweeps.com"
+ },
+ {
+  "id": "high5",
+  "n": "High5",
+  "category": "sweeps",
+  "url": "https://high5casino.com"
+ },
+ {
+  "id": "luckybitsvegas",
+  "n": "LuckyBits Vegas",
+  "category": "sweeps",
+  "url": "https://luckybitsvegas.com"
+ },
+ {
+  "id": "luckparty",
+  "n": "LuckParty",
+  "category": "sweeps",
+  "url": "https://luckparty.com"
+ },
+ {
+  "id": "acornfun",
+  "n": "AcornFun",
+  "category": "sweeps",
+  "url": "https://acornfun.com"
+ },
+ {
+  "id": "moozi",
+  "n": "Moozi",
+  "category": "sweeps",
+  "url": "https://moozi.com"
+ },
+ {
+  "id": "coinsroyale",
+  "n": "Coins Royale",
+  "category": "sweeps",
+  "url": "https://www.coinsroyale.com"
+ },
+ {
+  "id": "lunaland",
+  "n": "LunaLand",
+  "category": "sweeps",
+  "url": "https://lunalandcasino.com"
+ },
+ {
+  "id": "blitzmania",
+  "n": "BlitzMania",
+  "category": "sweeps",
+  "url": "https://blitzmania.com"
+ },
+ {
+  "id": "rubysweeps",
+  "n": "Ruby Sweeps",
+  "category": "sweeps",
+  "url": "https://www.rubysweeps.com"
+ },
+ {
+  "id": "betr",
+  "n": "Betr",
+  "category": "sweeps",
+  "url": "https://www.betr.app"
+ },
+ {
+  "id": "spinpals",
+  "n": "SpinPals",
+  "category": "sweeps",
+  "url": "https://www.spinpals.com"
+ },
+ {
+  "id": "sorceryreels",
+  "n": "SorceryReels",
+  "category": "sweeps",
+  "url": "https://sorceryreels.com"
+ },
+ {
+  "id": "clash5",
+  "n": "Clash5",
+  "category": "sweeps",
+  "url": "https://www.clash5.com"
+ },
+ {
+  "id": "legacyarcade",
+  "n": "Legacy Arcade",
+  "category": "sweeps",
+  "url": "https://legacycasino.com"
+ },
+ {
+  "id": "sidepot",
+  "n": "Sidepot",
+  "category": "sweeps",
+  "url": "https://sidepot.us"
+ },
+ {
+  "id": "scrooge",
+  "n": "Scrooge",
+  "category": "sweeps",
+  "url": "https://scrooge.casino"
+ },
+ {
+  "id": "chanced",
+  "n": "Chanced",
+  "category": "sweeps",
+  "url": "https://chanced.com"
+ },
+ {
+  "id": "punt",
+  "n": "Punt",
+  "category": "sweeps",
+  "url": "https://punt.com"
+ },
+ {
+  "id": "spindoo",
+  "n": "Spindoo",
+  "category": "sweeps",
+  "url": "https://www.spindoo.us"
+ },
+ {
+  "id": "victoryrush",
+  "n": "VictoryRush",
+  "category": "sweeps",
+  "url": "https://victoryrush.fun"
+ },
+ {
+  "id": "yayz",
+  "n": "Yayz",
+  "category": "sweeps",
+  "url": "https://www.yayz.com"
+ },
+ {
+  "id": "bigpirate",
+  "n": "Big Pirate",
+  "category": "sweeps",
+  "url": "https://bigpirate.com"
+ },
+ {
+  "id": "yotta",
+  "n": "Yotta",
+  "category": "sweeps",
+  "url": "https://withyotta.com"
+ },
+ {
+  "id": "goldmachine",
+  "n": "Gold Machine",
+  "category": "sweeps",
+  "url": "https://www.goldmachine.com"
+ },
+ {
+  "id": "spinsaga",
+  "n": "SpinSaga",
+  "category": "sweeps",
+  "url": "https://www.spinsagacasino.com"
+ },
+ {
+  "id": "sheesh",
+  "n": "Sheesh",
+  "category": "sweeps",
+  "url": "https://sheeshcasino.com"
  }
 ]
