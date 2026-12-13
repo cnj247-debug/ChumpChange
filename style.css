@@ -1282,8 +1282,8 @@ img,svg,video{max-width:100%;height:auto}
 .page-app .ticker{display:none}
 .page-app .wrap.app-col{max-width:460px}
 .app-hero{text-align:center;padding:8px 0 4px}
-.app-hero .hero-art{margin:0 auto 6px;max-width:min(42vw,160px)}
-.app-hero .hero-art img{border-radius:50%;border:3px solid #ffc93a;box-shadow:0 0 0 6px #ffc93a33,0 0 36px #ffc93acc}
+.app-hero .hero-art{margin:0 0 6px;max-width:none;width:100%}
+.app-hero .hero-art img{width:100%;height:auto;border-radius:18px;border:3px solid #ffc93a;box-shadow:0 0 0 6px #ffc93a33,0 0 36px #ffc93acc}
 .app-logo{margin:0;font-family:var(--display);font-size:clamp(2rem,8vw,2.7rem);letter-spacing:.02em;line-height:.95;text-shadow:0 0 18px #39ff9a88}
 .app-logo .w1{color:#7dffa8}.app-logo .w2{color:#ffe14a}
 .page-app h1{margin:8px 0 4px;font-size:clamp(15px,3.8vw,18px);font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--gold)}
@@ -1354,3 +1354,35 @@ img,svg,video{max-width:100%;height:auto}
 .page-learn.page-app .ln-progress{margin-left:auto;margin-right:auto}
 .page-learn.page-app .coins,.page-learn.page-app .rules{gap:10px}
 .page-learn.page-app .quiz button,.page-learn.page-app .q-opt{border-radius:14px}
+
+/* Casino directory: thin scrolling table. Name pills use the orange outline already on the phone chrome (#ff9a1f, a6ea6ad). */
+.cc-board{overflow:auto;max-height:calc(28px + 38px * 19);-webkit-overflow-scrolling:touch;margin-top:8px}
+.cc-table{border-collapse:separate;border-spacing:0 2px;min-width:720px;width:max-content}
+.cc-table th,.cc-table td{padding:0 8px;vertical-align:middle;white-space:nowrap;font-weight:700;font-size:12px;color:#efe9ff;background:#0d0430}
+.cc-table td{max-width:11rem;overflow:hidden;text-overflow:ellipsis}
+.cc-table td.cc-new,.cc-table td.cc-signup,.cc-table td.cc-tiercell{max-width:none}
+.cc-table thead th{position:sticky;top:0;z-index:3;height:28px;font-size:10px;letter-spacing:.08em;color:#b7aedc;text-align:left;background:#14063f}
+.cc-table .cc-h-name,.cc-table .cc-name{position:sticky;left:0;z-index:5;background:#0d0430}
+.cc-table thead .cc-h-name{z-index:4;background:#14063f}
+.cc-row td,.cc-row th{height:36px}
+.cc-h-new,.cc-new{width:18px;padding:0 2px;text-align:center}
+.cc-pill{display:flex;align-items:center;gap:6px;width:210px;height:32px;margin:0;padding:0 8px 0 3px;border-radius:999px;border:2px solid #ff9a1f;background:#74b4f2;color:#0b1a3a;font:inherit;font-weight:800;font-size:13px;line-height:1;text-align:left;box-shadow:0 0 8px #ff8a1d66;cursor:pointer}
+.cc-pill .cc-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#0b1a3a;font-weight:800}
+.cc-logo{position:relative;flex:none;width:22px;height:22px;border-radius:4px;overflow:hidden;display:grid;place-items:center;background:hsl(var(--h),62%,58%);color:#14063f;font-size:9px;font-weight:900}
+.cc-logo img{position:absolute;inset:0;width:22px;height:22px;object-fit:cover;background:#160852}
+.cc-logo:has(img) .cc-letter{visibility:hidden}
+.cc-chev{flex:none;width:7px;height:7px;border-right:2px solid #0b1a3a;border-bottom:2px solid #0b1a3a;transform:rotate(45deg) translate(-1px,-1px)}
+.cc-pill[aria-expanded="true"] .cc-chev{transform:rotate(225deg) translate(-1px,-1px)}
+.cc-pill .cc-spon{flex:none;margin:0;padding:1px 4px;border-radius:999px;background:var(--lime);color:#14063f;font-size:8px;font-weight:900;letter-spacing:.03em;text-transform:uppercase}
+.cc-newb{display:inline-flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);height:30px;padding:3px 2px;border-radius:3px;background:#2f6bff;color:#fff;font-size:8px;font-weight:900;letter-spacing:.14em}
+.cc-play{display:inline-flex;align-items:center;gap:3px;color:#ffb703;font-weight:900;font-size:12px;letter-spacing:.04em;text-decoration:none}
+.cc-play.is-down{color:var(--mut)}
+.cc-tier{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:18px;padding:0 6px;border-radius:999px;font-size:11px;font-weight:900;color:#14063f}
+.cc-tier.s{background:#3aa0ff}
+.cc-tier.a{background:#3ddc6a}
+.cc-tier.b{background:#ffe14a}
+.cc-dim{color:#8d84b8;font-weight:700}
+.cc-detail[hidden]{display:none}
+.cc-detail td{white-space:normal;height:auto;max-width:none;overflow:visible;padding:8px 10px;border-radius:10px;background:#160852;border:1px solid #ff9a1f66;font-size:13px;line-height:1.35}
+.cc-detail p{margin:0 0 4px}
+.cc-detail p:last-child{margin:0}
