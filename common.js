@@ -288,7 +288,13 @@
 
   /* ---------- card ---------- */
   const hue = c => (casinos.indexOf(c) * 47 + 280) % 360;
-  const mono = n => { const w = n.replace(/\.us|Casino|Slots/g, '').trim().split(/\s+/); return w.length > 1 ? (w[0][0] + w[1][0]).toUpperCase() : w[0][0].toUpperCase() + w[0][1].toLowerCase(); };
+  const mono = n => {
+    const w = String(n || '').replace(/\.us|Casino|Slots/g, '').trim().split(/\s+/).filter(Boolean);
+    if (!w.length) return '?';
+    if (w.length > 1 && w[0][0] && w[1][0]) return (w[0][0] + w[1][0]).toUpperCase();
+    const word = w[0];
+    return word[0].toUpperCase() + (word[1] ? word[1].toLowerCase() : '');
+  };
   /* Chump Score uses only fields already on the casino record. Affiliate status
      is not an input. Non-SC welcomes are not converted into Sweeps Coins. */
   const TIER_PTS = { S: 25, A: 16, B: 8 };
@@ -433,22 +439,85 @@
     });
     return { sponsored: sortByPin(sponsored, c => c), rest };
   }
-  function casinoCards(list) {
-    const { sponsored, rest } = splitCasinoOrder(list);
-    return [...sponsored, ...rest].map(casinoCard).join('');
+  const EXT_ICO = '<svg class="cc-ext" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H7v10h10v-4h2v6H5V5z"/></svg>';
+  function ownFavicon(c) {
+    try {
+      const u = new URL(c.officialUrl || '');
+      if (u.protocol !== 'http:' && u.protocol !== 'https:') return '';
+      return u.origin + '/favicon.ico';
+    } catch (e) { return ''; }
   }
-  function casinoCard(c) {
-    const go = tagLink(c.url, { className: 'cc-go', dead: c.linkDown });
-    const launch = c.linkDown ? '<span class="cc-go is-down">Down</span>' : `${go.open}Launch Casino${go.close}`;
-    return `<article class="ccard${paysOneSc(c) ? ' is-rich' : ''}">
-      <img src="assets/chimp-head.jpg" alt="" width="56" height="56">
-      <div class="ccard-copy">
-        <h3>${esc(c.n)}</h3>
-        <p>${esc(dailyPlayLabel(c))}</p>
-        ${c.aff ? '<span class="cc-spon">Sponsored</span>' : ''}
-      </div>
-      ${launch}
-    </article>`;
+  function dashCell(value) {
+    const text = String(value == null ? '' : value).trim();
+    if (!text || text === '-' || text === '—' || /^see site$/i.test(text)) return '<span class="cc-dim">—</span>';
+    return esc(text);
+  }
+  function tierCell(c) {
+    const t = String(c.t || '').trim();
+    if (t === 'S' || t === 'A' || t === 'B') return `<span class="cc-tier ${t.toLowerCase()}">${t}</span>`;
+    return '<span class="cc-dim">—</span>';
+  }
+  function dailyCell(c) {
+    const amt = String(c.dailyAmount || '').trim();
+    if (amt && amt !== '-' && amt !== '—') return esc(amt);
+    const rate = String(c.daily || '').trim();
+    if (rate && rate !== '-' && rate !== '—') return esc(rate);
+    return '<span class="cc-dim">—</span>';
+  }
+  function boardFacts(c) {
+    const bits = [];
+    const note = signupNote(c);
+    if (note) bits.push(`<p>${esc(note)}</p>`);
+    if (c.note) bits.push(`<p>${esc(c.note)}</p>`);
+    if (c.aff) bits.push('<p>Sponsored invite link. A commission never costs you extra.</p>');
+    const extra = [];
+    if (c.speed) extra.push(`Speed: ${esc(c.speed)}`);
+    const redeem = redeemMinText(c);
+    if (redeem) extra.push(`Redeem min: ${esc(redeem)}`);
+    if (extra.length) bits.push(`<p>${extra.join(' · ')}</p>`);
+    if (!bits.length) bits.push('<p class="cc-dim">No extra details on file.</p>');
+    return bits.join('');
+  }
+  function boardRow(c) {
+    const panelId = `cc-d-${c.id}`;
+    const go = tagLink(c.url, { className: 'cc-play', dead: c.linkDown });
+    const play = c.linkDown ? '<span class="cc-play is-down">Down</span>' : `${go.open}PLAY ${EXT_ICO}${go.close}`;
+    const fav = ownFavicon(c);
+    const logo = fav ? `<img src="${esc(fav)}" alt="" width="22" height="22" onerror="this.remove()">` : '';
+    return `<tr class="cc-row">
+      <th scope="row" class="cc-name">
+        <button type="button" class="cc-pill" aria-expanded="false" aria-controls="${panelId}">
+          <span class="cc-logo" style="--h:${hue(c)}">${logo}<span class="cc-letter">${esc(mono(c.n))}</span></span>
+          <span class="cc-n">${esc(c.n)}</span>
+          ${c.aff ? '<span class="cc-spon">Sponsored</span>' : ''}
+          <span class="cc-chev" aria-hidden="true"></span>
+        </button>
+      </th>
+      <td class="cc-new">${c.isNew ? '<span class="cc-newb">NEW</span>' : ''}</td>
+      <td class="cc-signup">${play}</td>
+      <td class="cc-tiercell">${tierCell(c)}</td>
+      <td>${dashCell(c.w)}</td>
+      <td>${dailyCell(c)}</td>
+      <td>${dashCell(c.speed)}</td>
+    </tr>
+    <tr class="cc-detail" id="${panelId}" hidden><td colspan="7">${boardFacts(c)}</td></tr>`;
+  }
+  function casinoCards(list) {
+    const rows = list || [];
+    if (!rows.length) return '';
+    const { sponsored, rest } = splitCasinoOrder(rows);
+    return `<table class="cc-table">
+      <thead><tr>
+        <th class="cc-h-name" scope="col">NAME</th>
+        <th class="cc-h-new" scope="col"><span class="sr-only">New</span></th>
+        <th scope="col">SIGNUP</th>
+        <th scope="col">TIER</th>
+        <th scope="col">BONUS</th>
+        <th scope="col">DAILY</th>
+        <th scope="col">SPEED</th>
+      </tr></thead>
+      <tbody>${[...sponsored, ...rest].map(boardRow).join('')}</tbody>
+    </table>`;
   }
   function feedRow(c) {
     const go = tagLink(c.url, { className: 'cc-launch', dead: c.linkDown });
@@ -517,6 +586,20 @@
       const panel = document.getElementById(btn.getAttribute('aria-controls'));
       const willOpen = btn.getAttribute('aria-expanded') !== 'true';
       document.querySelectorAll('.srow-main[aria-expanded="true"]').forEach(other => {
+        other.setAttribute('aria-expanded', 'false');
+        const otherPanel = document.getElementById(other.getAttribute('aria-controls'));
+        if (otherPanel) otherPanel.hidden = true;
+      });
+      btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      if (panel) panel.hidden = !willOpen;
+    });
+    document.addEventListener('click', e => {
+      const btn = e.target.closest && e.target.closest('.cc-pill');
+      if (!btn) return;
+      const panel = document.getElementById(btn.getAttribute('aria-controls'));
+      const willOpen = btn.getAttribute('aria-expanded') !== 'true';
+      document.querySelectorAll('.cc-pill[aria-expanded="true"]').forEach(other => {
+        if (other === btn) return;
         other.setAttribute('aria-expanded', 'false');
         const otherPanel = document.getElementById(other.getAttribute('aria-controls'));
         if (otherPanel) otherPanel.hidden = true;
@@ -838,8 +921,11 @@
         const go = c.linkDown
           ? '<span class="go is-down" aria-disabled="true">Link down</span>'
           : `<a class="go" href="${esc(c.url)}" target="_blank" rel="${rel(c)}">Claim at ${esc(c.n)} ↗</a>`;
+        const spinBits = [offerPhrase(c)];
+        if (c.t) spinBits.push(`Tier ${c.t}`);
+        if (c.speed) spinBits.push(`${c.speed} redeem`);
         res.innerHTML = `<div class="win"><div class="w-t">${jackpot ? 'JACKPOT! ' : 'YOUR PICK: '}${esc(c.n)}</div>
-          <div class="w-s">${esc(offerPhrase(c))} · Tier ${esc(c.t)} · ${esc(c.speed)} redeem</div>
+          <div class="w-s">${esc(spinBits.join(' · '))}</div>
           ${go}</div>`;
         res.classList.add('show');
         const r = root.querySelector('.reels').getBoundingClientRect();
