@@ -1352,6 +1352,15 @@ img,svg,video{max-width:100%;height:auto}
 .page-learn.page-app .ln-progress{margin-left:auto;margin-right:auto}
 .page-learn.page-app .coins,.page-learn.page-app .rules{gap:10px}
 .page-learn.page-app .quiz button,.page-learn.page-app .q-opt{border-radius:14px}
+.start10{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.start10 li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:14px;background:#24115ccc;border:1px solid #ffffff24}
+.start10 b{display:block;font-size:15px}
+.start10 small{display:block;color:var(--gold);font-weight:800;font-size:12px}
+.cert-form{display:grid;gap:8px;margin-top:12px}
+.cert-form input{min-height:44px;padding:10px 12px;border-radius:12px;border:1.5px solid #b388ff;background:#1a0b55;color:#fff;font:inherit}
+.cert{margin-top:12px;text-align:center}
+.cert h2{margin:6px 0}
+.crew .menu-btn{margin-top:12px}
 
 /* Casino directory: thin scrolling table. Name pills use the orange outline already on the phone chrome (#ff9a1f, a6ea6ad). */
 .cc-board{overflow:auto;max-height:calc(28px + 38px * 19);-webkit-overflow-scrolling:touch;margin-top:8px}

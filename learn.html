@@ -81,6 +81,7 @@
         <a href="#vol">🎢 Volatility</a>
         <a href="#vol-guide">Low / med / high</a>
         <a href="#tips">💡 Tips</a>
+        <a href="#start10">10 to start</a>
         <a href="#quiz">🧠 Quiz</a>
       </div>
       <div class="ln-progress" aria-hidden="true"><span id="lnProg"></span></div>
@@ -243,6 +244,12 @@
     <div class="block-head rv"><span class="kicker">Cheat sheet</span><h2>Lingo <span>decoder.</span></h2>
       <p class="muted ln-sub">Tap a card to decode it.</p></div>
     <div class="gloss" id="gloss"></div>
+  </section>
+
+  <section class="block" id="start10">
+    <h2>10 best casinos to start with</h2>
+    <p class="muted">S tier first, then A tier. Order uses the no-deposit and daily Sweeps Coin numbers already on file. Play uses the invite link on file when there is one.</p>
+    <ol class="start10" id="start10list"></ol>
   </section>
 
   <!-- QUIZ -->
@@ -435,8 +442,22 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="q-big">${score}/${Q.length}</div>${pass ? '<div class="stamp" aria-hidden="true">CERTIFIED<small>NOT A CHUMP</small></div>' : ''}
         <h3>${pass ? '🎓 Certified Not-A-Chump' : score >= 3 ? '😅 Almost there, yo' : '🐵 Still a little chump-ish'}</h3>
         <p class="muted">${pass ? 'You know more than most players. Go put it to work.' : 'Scroll back up, skim the lessons, and take another shot.'}</p>
-        <div class="q-actions"><button class="cta cta-ghost" id="qAgain">Retake quiz</button>${pass ? '<a class="cta cta-main" href="casinos.html">Pick a casino <span>→</span></a>' : ''}</div></div>`;
+        <div class="q-actions"><button class="cta cta-ghost" id="qAgain">Retake quiz</button>${pass ? '<a class="cta cta-main" href="casinos.html">Pick a casino <span>→</span></a>' : ''}</div>
+        ${pass ? `<form class="cert-form" id="certForm"><label>Your name <input id="certName" name="certName" type="text" maxlength="40" autocomplete="name" required placeholder="Type your name"></label><button class="cta cta-main" type="submit">Show certificate</button></form><div class="partner-card cert" id="cert" hidden><p class="kicker">Rookie School</p><h2 data-cert-name></h2><p>Completed the quiz on this device. Score ${score}/${Q.length}.</p><p class="fine">Made in this browser only. Not a prize, and not sent anywhere.</p></div>` : ''}</div>`;
       $('#qAgain').addEventListener('click', () => { qi = 0; score = 0; showQ(); });
+      const certForm = document.getElementById('certForm');
+      if (certForm) {
+        const saved = store.get('cc_user', null);
+        if (saved && saved.name) certForm.certName.value = saved.name;
+        certForm.addEventListener('submit', e => {
+          e.preventDefault();
+          const name = certForm.certName.value.replace(/[^\w .'-]/g, '').trim().slice(0, 40);
+          const card = document.getElementById('cert');
+          if (!name || !card) return;
+          card.hidden = false;
+          card.querySelector('[data-cert-name]').textContent = name;
+        });
+      }
       if (pass) { setTimeout(() => { party(); sfx('win'); }, 350); toast('Graduated. Diploma pending 🎓'); } else sfx('click');
       return;
     }
@@ -453,6 +474,29 @@ document.addEventListener('DOMContentLoaded', () => {
     }));
   }
   showQ();
+
+  const escText = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  const paintStarters = () => {
+    const list = document.getElementById('start10list');
+    if (!list) return;
+    const tierRank = t => t === 'S' ? 0 : t === 'A' ? 1 : 9;
+    const freeSc = c => CC.offerKind(c) === 'free' ? (Number(c.sc) || 0) : 0;
+    const daySc = c => { const n = Number(c.dailySc); return Number.isFinite(n) ? n : 0; };
+    const picks = CC.casinos.filter(c => c.t === 'S' || c.t === 'A').sort((a, b) =>
+      tierRank(a.t) - tierRank(b.t) || (freeSc(b) + daySc(b)) - (freeSc(a) + daySc(a)) || freeSc(b) - freeSc(a) || daySc(b) - daySc(a) || String(a.n).localeCompare(String(b.n))
+    ).slice(0, 10);
+    if (!picks.length) return;
+    list.innerHTML = picks.map(c => {
+      const go = CC.tagLink(c.url, { className: 'cc-play', dead: c.linkDown });
+      const play = c.linkDown ? '<span class="cc-play is-down">Down</span>' : `${go.open}PLAY${go.close}`;
+      const bits = [`Tier ${c.t}`];
+      if (freeSc(c)) bits.push(`${CC.fmt(freeSc(c))} SC no-deposit`);
+      if (daySc(c)) bits.push(`${CC.fmt(daySc(c))} SC daily`);
+      return `<li><span><b>${escText(c.n)}</b><small>${escText(bits.join(' · '))}</small></span>${play}</li>`;
+    }).join('');
+  };
+  document.addEventListener('cc-data', paintStarters);
+  CC.ready.then(paintStarters);
 });
 </script>
 </body>
