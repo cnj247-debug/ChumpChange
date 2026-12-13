@@ -681,7 +681,7 @@
     document.body.insertAdjacentHTML('beforeend', `
       <nav class="tabs" style="--n:5" aria-label="Sections">
         ${(() => {
-          const tabs = [['home', 'index.html', '🏠', 'Home'], ['learn', 'learn.html', '🎓', 'School'], ['casinos', 'casinos.html', '', 'Casinos'], ['broke', 'broke.html', '💥', 'Broke'], ['partner', 'partner.html', '🤝', 'Partner']];
+          const tabs = [['home', 'index.html', '🏠', 'Home'], ['learn', 'learn.html', '🎓', 'School'], ['casinos', 'casinos.html', '', 'Casinos'], ['broke', 'broke.html', '💥', 'Broke'], ['partner', 'partner.html', '🤝', 'Legal']];
           const idx = tabs.findIndex(t => t[0] === page);
           return `${idx >= 0 ? `<span class="tab-ind" style="transform:translateX(${idx * 100}%)" aria-hidden="true"></span>` : ''}${tabs.map(([k, href, ico, label]) => k === 'casinos'
             ? `<a href="${href}" class="tab-chimp${k === page ? ' active' : ''}" ${k === page ? 'aria-current="page"' : ''} aria-label="Casinos"><img src="assets/chimp-head.jpg" alt="" width="64" height="64"></a>`
@@ -693,7 +693,7 @@
           <div class="fp-top">
             <div class="fp-brand"><span class="w1">CHUMP</span><span class="w2">CHANGE</span><p>Turning chump change into dollar bills.</p></div>
             <nav class="fp-links" aria-label="Footer">
-              <a href="index.html">Home</a><a href="learn.html">Rookie School</a><a href="casinos.html">Casinos</a><a href="broke.html">Broke Mode</a><a href="partner.html">Partner With Us</a><a href="feed.html">Feed</a><a href="profile.html">Profile</a><a href="drops.html">Daily Free Drops</a><a href="scores.html">Chump Scores</a><a href="${page === 'home' ? '#join' : 'index.html#join'}">Bonus Alerts</a><a href="privacy.html">Privacy</a>
+              <a href="index.html">Home</a><a href="learn.html">School</a><a href="casinos.html">Casinos</a><a href="broke.html">Broke</a><a href="partner.html">Legal</a><a href="feed.html">Feed</a><a href="profile.html">Profile</a><a href="drops.html">Daily Free Drops</a><a href="scores.html">Chump Scores</a><a href="${page === 'home' ? '#join' : 'index.html#join'}">Bonus Alerts</a><a href="privacy.html">Privacy</a>
             </nav>
             <div class="fp-badges"><span>18+ / 21+</span><span>No purchase necessary</span><span>Play responsibly</span></div>
           </div>
@@ -745,7 +745,7 @@
         welcome.href = '#join';
       }
     }
-    const nextUp = { home: ['learn.html', 'Rookie School'], learn: ['casinos.html', 'Casinos'], casinos: ['broke.html', 'Broke Mode'], broke: ['partner.html', 'Partner With Us'], partner: ['index.html', 'Home'] }[page];
+    const nextUp = { learn: ['casinos.html', 'Casinos'], casinos: ['broke.html', 'Broke'], broke: ['partner.html', 'Legal'], partner: ['index.html', 'Home'] }[page];
     const wrap = document.querySelector('.wrap');
     if (nextUp && wrap && !document.querySelector('.next-up')) {
       wrap.insertAdjacentHTML('beforeend', `<a class="menu-btn menu-orange next-up" href="${nextUp[0]}">Next up: ${nextUp[1]} →</a>`);
