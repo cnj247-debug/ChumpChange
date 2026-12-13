@@ -1366,12 +1366,12 @@ img,svg,video{max-width:100%;height:auto}
 .cc-table thead .cc-h-name{z-index:4;background:#14063f}
 .cc-row td,.cc-row th{height:36px}
 .cc-h-new,.cc-new{width:18px;padding:0 2px;text-align:center}
-.cc-pill{display:flex;align-items:center;gap:6px;width:210px;height:32px;margin:0;padding:0 8px 0 3px;border-radius:999px;border:2px solid #ff9a1f;background:#160852;color:#fff;font:inherit;font-weight:800;font-size:13px;line-height:1;text-align:left;box-shadow:0 0 8px #ff8a1d66;cursor:pointer}
-.cc-pill .cc-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cc-pill{display:flex;align-items:center;gap:6px;width:210px;height:32px;margin:0;padding:0 8px 0 3px;border-radius:999px;border:2px solid #ff9a1f;background:#74b4f2;color:#0b1a3a;font:inherit;font-weight:800;font-size:13px;line-height:1;text-align:left;box-shadow:0 0 8px #ff8a1d66;cursor:pointer}
+.cc-pill .cc-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#0b1a3a;font-weight:800}
 .cc-logo{position:relative;flex:none;width:22px;height:22px;border-radius:4px;overflow:hidden;display:grid;place-items:center;background:hsl(var(--h),62%,58%);color:#14063f;font-size:9px;font-weight:900}
 .cc-logo img{position:absolute;inset:0;width:22px;height:22px;object-fit:cover;background:#160852}
 .cc-logo:has(img) .cc-letter{visibility:hidden}
-.cc-chev{flex:none;width:7px;height:7px;border-right:2px solid #ff9a1f;border-bottom:2px solid #ff9a1f;transform:rotate(45deg) translate(-1px,-1px)}
+.cc-chev{flex:none;width:7px;height:7px;border-right:2px solid #0b1a3a;border-bottom:2px solid #0b1a3a;transform:rotate(45deg) translate(-1px,-1px)}
 .cc-pill[aria-expanded="true"] .cc-chev{transform:rotate(225deg) translate(-1px,-1px)}
 .cc-pill .cc-spon{flex:none;margin:0;padding:1px 4px;border-radius:999px;background:var(--lime);color:#14063f;font-size:8px;font-weight:900;letter-spacing:.03em;text-transform:uppercase}
 .cc-newb{display:inline-flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);height:30px;padding:3px 2px;border-radius:3px;background:#2f6bff;color:#fff;font-size:8px;font-weight:900;letter-spacing:.14em}
