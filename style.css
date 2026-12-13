@@ -1377,6 +1377,8 @@ h1,h2,h3,.logo,.app-logo,.hero-slogan,.ln-title,.bm-title,.cb-word,.fp-brand,.se
 .page-app h1{text-transform:none;font-size:clamp(13px,3vw,15px)}
 .app-logo{font-size:clamp(1.4rem,5.4vw,1.85rem)}
 .page-app .hero-slogan{font-size:clamp(1.05rem,3.8vw,1.3rem)}
+.page-app .hero-count{margin:2px 0 8px;font-size:13px;font-weight:650;color:var(--mut)}
+.page-app .hero-count b{font:inherit;color:inherit}
 .logo{font-size:clamp(28px,6vw,52px)}
 .block-head h2,.join h2,.final h2,.meter h2,.tracker h2{font-size:clamp(18px,3.2vw,30px)}
 .bm-title{font-size:clamp(42px,9vw,90px)}
