@@ -1393,3 +1393,12 @@ img,svg,video{max-width:100%;height:auto}
 .cc-detail td{white-space:normal;height:auto;max-width:none;overflow:visible;padding:8px 10px;border-radius:10px;background:#160852;border:1px solid #ff9a1f66;font-size:13px;line-height:1.35}
 .cc-detail p{margin:0 0 4px}
 .cc-detail p:last-child{margin:0}
+
+/* Rookie School hero: full chimp picture under the title, nothing covering it */
+.page-learn .ln-hero{grid-template-columns:1fr!important;max-width:640px;margin:0 auto;padding-top:22px;text-align:center}
+.ln-art2{margin:18px auto 6px;max-width:520px;width:100%}
+.ln-art2 img{display:block;width:100%;height:auto;border-radius:22px;border:3px solid #ffc93a;box-shadow:0 0 30px #ffc93a88}
+.ln-say{display:inline-block;margin-top:14px;padding:10px 18px;border-radius:999px;background:#fff;color:var(--ink);font-weight:800;font-size:15px;box-shadow:0 0 0 3px var(--lime),0 8px 20px #0007;min-width:220px}
+.ln-say span{display:block;min-height:1.4em}
+.ln-say span::after{content:"▌";color:var(--pink);animation:blink .7s steps(1) infinite;margin-left:1px}
+.ln-say.pop{animation:bubblePop .45s var(--spring)}
