@@ -1,19 +1,22 @@
 {
  "restricted": [
   "CA",
-  "NY",
   "CT",
+  "ID",
+  "IN",
+  "LA",
+  "ME",
+  "MI",
   "MT",
   "NJ",
   "NV",
-  "WA",
-  "ID",
-  "MI"
+  "NY",
+  "OK",
+  "TN",
+  "WA"
  ],
  "watch": [
-  "LA",
   "WV",
-  "TN",
   "MD",
   "AZ",
   "MN",

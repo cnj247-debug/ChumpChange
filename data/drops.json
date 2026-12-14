@@ -1,0 +1,33 @@
+{
+ "note": "Add a drop: copy one item, set time (Central, 24h), casino id from casinos.json, type (spins|daily|nodeposit|promo|new), and text. Newest shows first.",
+ "items": [
+  {
+   "date": "2026-12-13",
+   "time": "01:00",
+   "type": "daily",
+   "casino": "zula",
+   "text": "Daily login is live: 1 SC + 10K GC."
+  },
+  {
+   "date": "2026-12-13",
+   "time": "01:00",
+   "type": "spins",
+   "casino": "fortunewins",
+   "text": "Up to 3M GC + 7,700 FC + 20 free spins over your first week. No purchase needed."
+  },
+  {
+   "date": "2026-12-13",
+   "time": "01:00",
+   "type": "nodeposit",
+   "casino": "acebet",
+   "text": "10 free SC just for signing up."
+  },
+  {
+   "date": "2026-12-12",
+   "time": "01:00",
+   "type": "new",
+   "casino": "goldenhearts",
+   "text": "Fresh on the list. Grab the signup bonus through the Chump invite link."
+  }
+ ]
+}
