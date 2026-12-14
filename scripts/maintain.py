@@ -34,13 +34,9 @@ FEED_KEEP = 30
 SITEMAP_PAGES = [
     f'{SITE}/',
     f'{SITE}/casinos.html',
-    f'{SITE}/feed.html',
-    f'{SITE}/partner.html',
-    f'{SITE}/learn.html',
-    f'{SITE}/profile.html',
-    f'{SITE}/broke.html',
     f'{SITE}/drops.html',
-    f'{SITE}/scores.html',
+    f'{SITE}/school.html',
+    f'{SITE}/partner.html',
     f'{SITE}/privacy.html',
 ]
 ROBOTS = 'User-agent: *\nAllow: /\n\nSitemap: https://chumpchange.win/sitemap.xml\n'
@@ -468,7 +464,7 @@ def feed_html(today, daily, deals, meta, casinos, now):
         parts.append('<p>No signup or daily-bonus changes recorded today.</p>')
     if ratings:
         parts.append(f'<p>{high} casinos are rated High for a daily freebie.</p>')
-    parts.append(f'<p><a href="{SITE}/broke.html">Broke Mode has today\'s drops</a>.</p>')
+    parts.append(f'<p><a href="{SITE}/drops.html">Today\'s drops and daily checklist</a>.</p>')
 
     parts.append('<h2>Deals</h2>')
     current = live_deals(deals, today, now)
