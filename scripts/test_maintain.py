@@ -237,7 +237,7 @@ class SitemapTests(unittest.TestCase):
         ns = {'sm': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
         locs = [el.text for el in root.findall('sm:url/sm:loc', ns)]
         self.assertIn('https://chumpchange.win/', locs)
-        self.assertIn('https://chumpchange.win/broke.html', locs)
+        self.assertIn('https://chumpchange.win/school.html', locs)
         self.assertIn('https://chumpchange.win/privacy.html', locs)
         self.assertTrue(all('2026-12-06' in (el.text or '') for el in root.findall('sm:url/sm:lastmod', ns)))
         self.assertIn('Sitemap: https://chumpchange.win/sitemap.xml', maintain.ROBOTS)

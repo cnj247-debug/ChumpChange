@@ -56,13 +56,17 @@ jobs:
       - name: Refresh links, deals, dates, and feeds
         if: steps.gate.outputs.go == 'yes'
         run: python scripts/maintain.py
+      - name: Post the 1 AM drops to the live feed
+        if: steps.gate.outputs.go == 'yes'
+        continue-on-error: true
+        run: python scripts/post_drops.py
       - name: Commit if changed
         if: steps.gate.outputs.go == 'yes'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
           branch="${GITHUB_REF_NAME}"
-          paths=(data/deals.json data/link-health.json data/casinos-meta.json data/site.json data/feed-archive.json feed.xml sitemap.xml robots.txt)
+          paths=(data/drops.json data/deals.json data/link-health.json data/casinos-meta.json data/site.json data/feed-archive.json feed.xml sitemap.xml robots.txt)
           commit_refresh() {
             for p in "${paths[@]}"; do
               if [ -e "$p" ]; then git add -- "$p"; fi
@@ -91,6 +95,7 @@ jobs:
               git rebase --abort || true
               git reset --hard "origin/$branch"
               python scripts/maintain.py
+              python scripts/post_drops.py || true
               commit_refresh && rc=0 || rc=$?
               if [ "$rc" -eq 2 ]; then
                 echo "No changes after rebase"
