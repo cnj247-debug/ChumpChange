@@ -2,6 +2,30 @@
  "note": "Add a drop: copy one item, set time (Central, 24h), casino id from casinos.json, type (spins|daily|nodeposit|promo|new), and text. Newest shows first.",
  "items": [
   {
+   "date": "2026-12-14",
+   "time": "21:00",
+   "type": "spins",
+   "casino": "fortunewins",
+   "text": "Up to 3M Gold Coins + 7,700 Fortune Coins + 20 free spins in your first week, no purchase needed.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-14",
+   "time": "21:00",
+   "type": "daily",
+   "casino": "jackpotgo",
+   "text": "Daily login is live: 0.3-2 SC streak.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-14",
+   "time": "21:00",
+   "type": "daily",
+   "casino": "crowncoins",
+   "text": "Daily login is live: Streak, 2.8 SC/week.",
+   "auto": true
+  },
+  {
    "date": "2026-12-13",
    "time": "01:00",
    "type": "daily",
