@@ -3,6 +3,30 @@
  "items": [
   {
    "date": "2026-12-15",
+   "time": "12:44",
+   "type": "daily",
+   "casino": "realprize",
+   "text": "Daily login is live: 0.3 SC + 5K GC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-15",
+   "time": "12:44",
+   "type": "daily",
+   "casino": "spinquest",
+   "text": "Daily login is live: 1 SC + 10K GC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-15",
+   "time": "12:44",
+   "type": "daily",
+   "casino": "crowncoins",
+   "text": "Daily login is live: Streak, 2.8 SC/week.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-15",
    "time": "08:30",
    "type": "daily",
    "casino": "rebet",
