@@ -3,6 +3,30 @@
  "items": [
   {
    "date": "2026-12-16",
+   "time": "16:27",
+   "type": "daily",
+   "casino": "cidercasino",
+   "text": "Daily login is live: 0.3 SC, streak to 0.6.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-16",
+   "time": "16:27",
+   "type": "daily",
+   "casino": "clubs",
+   "text": "Daily login is live: 0.2-0.5 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-16",
+   "time": "16:27",
+   "type": "daily",
+   "casino": "pulszbingo",
+   "text": "Daily login is live: Daily wheel.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-16",
    "time": "11:41",
    "type": "daily",
    "casino": "zula",
