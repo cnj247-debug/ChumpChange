@@ -97,12 +97,12 @@
    "status": "ok"
   },
   "https://globalpoker.com": {
-   "detail": "HTTP 200",
-   "status": "ok"
-  },
-  "https://high5casino.com": {
    "detail": "HTTP 403",
    "status": "blocked"
+  },
+  "https://high5casino.com": {
+   "detail": "HTTP 200",
+   "status": "ok"
   },
   "https://jackpotgo.com": {
    "detail": "HTTP 200",
@@ -321,8 +321,8 @@
    "status": "ok"
   },
   "https://www.babacasino.com": {
-   "detail": "HTTP 200",
-   "status": "ok"
+   "detail": "HTTP 403",
+   "status": "blocked"
   },
   "https://www.betr.app": {
    "detail": "HTTP 200",
@@ -341,8 +341,8 @@
    "status": "ok"
   },
   "https://www.chumbacasino.com": {
-   "detail": "HTTP 200",
-   "status": "ok"
+   "detail": "HTTP 403",
+   "status": "blocked"
   },
   "https://www.clash5.com": {
    "detail": "HTTP 200",
@@ -397,8 +397,8 @@
    "status": "ok"
   },
   "https://www.luckylandcasino.com": {
-   "detail": "HTTP 200",
-   "status": "ok"
+   "detail": "HTTP 403",
+   "status": "blocked"
   },
   "https://www.mcluck.com": {
    "detail": "HTTP 200",
@@ -493,5 +493,5 @@
    "status": "ok"
   }
  },
- "updated": "2026-12-16"
+ "updated": "2026-12-17"
 }
