@@ -3,6 +3,30 @@
  "items": [
   {
    "date": "2026-12-16",
+   "time": "22:57",
+   "type": "daily",
+   "casino": "spinblitz",
+   "text": "Daily login is live: Streak, 8 SC/week.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-16",
+   "time": "22:57",
+   "type": "daily",
+   "casino": "chumba",
+   "text": "Daily login is live: 1 SC daily.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-16",
+   "time": "22:57",
+   "type": "daily",
+   "casino": "myprize",
+   "text": "Daily login is live: 1 SC + 1K GC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-16",
    "time": "18:41",
    "type": "daily",
    "casino": "acebet",
