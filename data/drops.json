@@ -3,6 +3,30 @@
  "items": [
   {
    "date": "2026-12-17",
+   "time": "13:28",
+   "type": "daily",
+   "casino": "shuffle",
+   "text": "Daily login is live: 0.3 SC, 7-day streak.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-17",
+   "time": "13:28",
+   "type": "daily",
+   "casino": "jackpotgo",
+   "text": "Daily login is live: 0.3-2 SC streak.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-17",
+   "time": "13:28",
+   "type": "daily",
+   "casino": "rainbetus",
+   "text": "Daily login is live: 1 RC + 10K GC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-17",
    "time": "07:54",
    "type": "spins",
    "casino": "fortunewins",
