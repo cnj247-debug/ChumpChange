@@ -3,6 +3,30 @@
  "items": [
   {
    "date": "2026-12-16",
+   "time": "18:41",
+   "type": "daily",
+   "casino": "acebet",
+   "text": "Daily login is live: 1 SC daily.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-16",
+   "time": "18:41",
+   "type": "daily",
+   "casino": "upup",
+   "text": "Daily login is live: Streak up to 1 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-16",
+   "time": "18:41",
+   "type": "daily",
+   "casino": "jackpotdaily",
+   "text": "Daily login is live: Mystery daily.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-16",
    "time": "16:27",
    "type": "daily",
    "casino": "cidercasino",
