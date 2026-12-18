@@ -3,6 +3,30 @@
  "items": [
   {
    "date": "2026-12-17",
+   "time": "22:20",
+   "type": "daily",
+   "casino": "spinquest",
+   "text": "Daily login is live: 1 SC + 10K GC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-17",
+   "time": "22:20",
+   "type": "daily",
+   "casino": "rebet",
+   "text": "Daily login is live: 1 SC (low balance).",
+   "auto": true
+  },
+  {
+   "date": "2026-12-17",
+   "time": "22:20",
+   "type": "daily",
+   "casino": "sportzino",
+   "text": "Daily login is live: 1 SC + 20K GC, streak.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-17",
    "time": "16:37",
    "type": "daily",
    "casino": "realprize",
