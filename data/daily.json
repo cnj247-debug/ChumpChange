@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-18",
  "source": "sweepsgrail.com",
  "casinos": [
   {
@@ -21,6 +21,17 @@
    "dailySc": 1.0,
    "dailyGc": 10000,
    "dailySource": "https://next.io/sweepstakes-casinos-us/zula/daily-login-bonus/"
+  },
+  {
+   "id": "acebet",
+   "daily": "Med",
+   "w": "See site",
+   "sc": 0,
+   "dailyAmt": "1 SC daily",
+   "dailyManual": true,
+   "dailySc": 1.0,
+   "dailyGc": 1000,
+   "dailySource": "https://deadspin.com/sweepstakes-casinos/reviews/acebet/daily-login-bonus/"
   },
   {
    "id": "sportzino",
@@ -379,7 +390,7 @@
   {
    "id": "fortunarush",
    "daily": "Med",
-   "w": "1.2 SC",
+   "w": "0.50",
    "sc": 1.2,
    "dailyAmt": "Streak up to 0.2 SC",
    "dailyManual": true,
@@ -612,37 +623,6 @@
    "dailySource": "https://www.yaycasino.com/blog/why-1-sc-a-day-can-change-everything-at-yay-casino-yes-really/"
   },
   {
-   "id": "farmspins",
-   "daily": "Low",
-   "w": "1 SC",
-   "sc": 1.0,
-   "dailyAmt": "Scratch card, to 2 SC",
-   "dailyManual": true,
-   "dailySource": "https://sweepskings.com/reviews/farmspins/"
-  },
-  {
-   "id": "stake",
-   "daily": "High",
-   "w": "See site",
-   "sc": 0,
-   "dailyAmt": "1 SC + 10K GC",
-   "dailyManual": true,
-   "dailySc": 1.0,
-   "dailyGc": 10000,
-   "dailySource": "https://rg.org/casinos/review/stake/daily-login-bonus"
-  },
-  {
-   "id": "acebet",
-   "daily": "Med",
-   "w": "See site",
-   "sc": 0,
-   "dailyAmt": "1 SC daily",
-   "dailyManual": true,
-   "dailySc": 1.0,
-   "dailyGc": 1000,
-   "dailySource": "https://deadspin.com/sweepstakes-casinos/reviews/acebet/daily-login-bonus/"
-  },
-  {
    "id": "newluck",
    "daily": "Low",
    "w": "See site",
@@ -652,7 +632,863 @@
    "dailySc": 0.3,
    "dailyGc": 2500,
    "dailySource": "https://sweepskings.com/reviews/newluck/"
+  },
+  {
+   "id": "farmspins",
+   "daily": "Low",
+   "w": "1 SC",
+   "sc": 1.0,
+   "dailyAmt": "Scratch card, to 2 SC",
+   "dailyManual": true,
+   "dailySource": "https://sweepskings.com/reviews/farmspins/"
+  },
+  {
+   "id": "goldenhearts",
+   "daily": "Low",
+   "w": "2.5 SC",
+   "sc": 2.5
+  },
+  {
+   "id": "retrowins",
+   "daily": "Low",
+   "w": "2.5 SC",
+   "sc": 2.5
+  },
+  {
+   "id": "onyxodds",
+   "daily": "None",
+   "w": "5 SC",
+   "sc": 5.0
+  },
+  {
+   "id": "peakplay",
+   "daily": "None",
+   "w": "2 SC",
+   "sc": 2.0
+  },
+  {
+   "id": "reelzappy",
+   "daily": "Low"
+  },
+  {
+   "id": "sweetsweeps",
+   "daily": "None",
+   "w": "1 SC",
+   "sc": 1.0
+  },
+  {
+   "id": "ace",
+   "daily": "Low",
+   "w": "2.5 SC",
+   "sc": 2.5
+  },
+  {
+   "id": "fliff",
+   "daily": "High",
+   "w": "1 SC",
+   "sc": 1.0
+  },
+  {
+   "id": "thrillz",
+   "daily": "None",
+   "w": "2 SC",
+   "sc": 2.0
+  },
+  {
+   "id": "globalpoker",
+   "daily": "Low",
+   "w": "5 SC",
+   "sc": 5.0
+  },
+  {
+   "id": "polycasino",
+   "daily": "Med"
+  },
+  {
+   "id": "americanluck",
+   "daily": "High",
+   "w": "6 SC",
+   "sc": 6.0
+  },
+  {
+   "id": "winbonanza",
+   "daily": "High",
+   "w": "2 SC",
+   "sc": 2.0
+  },
+  {
+   "id": "taosweeps",
+   "daily": "Low",
+   "w": "1.2 SC",
+   "sc": 1.2
+  },
+  {
+   "id": "high5",
+   "daily": "Low",
+   "w": "5 SC",
+   "sc": 5.0
+  },
+  {
+   "id": "luckybitsvegas",
+   "daily": "Low",
+   "w": "2 SC",
+   "sc": 2.0
+  },
+  {
+   "id": "luckparty",
+   "daily": "High",
+   "w": "2 SC",
+   "sc": 2.0
+  },
+  {
+   "id": "acornfun",
+   "daily": "None",
+   "w": "0.3 SC",
+   "sc": 0.3
+  },
+  {
+   "id": "moozi",
+   "daily": "High",
+   "w": "1 SC",
+   "sc": 1.0
+  },
+  {
+   "id": "coinsroyale",
+   "daily": "Low",
+   "w": "1 SC",
+   "sc": 1.0
+  },
+  {
+   "id": "lunaland",
+   "daily": "Low",
+   "w": "3 SC",
+   "sc": 3.0
+  },
+  {
+   "id": "blitzmania",
+   "daily": "High",
+   "w": "2 SC",
+   "sc": 2.0
+  },
+  {
+   "id": "rubysweeps",
+   "daily": "Med",
+   "w": "10 Emeralds"
+  },
+  {
+   "id": "betr",
+   "daily": "None",
+   "w": "$10 Bonus"
+  },
+  {
+   "id": "spinpals",
+   "daily": "Med",
+   "w": "3 SC",
+   "sc": 3.0
+  },
+  {
+   "id": "sorceryreels",
+   "daily": "Low",
+   "w": "0.4 SC",
+   "sc": 0.4
+  },
+  {
+   "id": "clash5",
+   "daily": "None"
+  },
+  {
+   "id": "legacyarcade",
+   "daily": "None"
+  },
+  {
+   "id": "sidepot",
+   "daily": "Med",
+   "w": "1 SC",
+   "sc": 1.0
+  },
+  {
+   "id": "scrooge",
+   "daily": "Low",
+   "w": "2.5 SC",
+   "sc": 2.5
+  },
+  {
+   "id": "chanced",
+   "daily": "Med",
+   "w": "2 SC",
+   "sc": 2.0
+  },
+  {
+   "id": "punt",
+   "daily": "Med",
+   "w": "2 SC",
+   "sc": 2.0
+  },
+  {
+   "id": "spindoo",
+   "daily": "Low",
+   "w": "2 SC",
+   "sc": 2.0
+  },
+  {
+   "id": "victoryrush",
+   "daily": "None",
+   "w": "3 SC",
+   "sc": 3.0
+  },
+  {
+   "id": "yayz",
+   "daily": "High",
+   "w": "5 SC",
+   "sc": 5.0
+  },
+  {
+   "id": "bigpirate",
+   "daily": "None",
+   "w": "2 SC",
+   "sc": 2.0
+  },
+  {
+   "id": "yotta",
+   "daily": "Low",
+   "w": "0.1 SC",
+   "sc": 0.1
+  },
+  {
+   "id": "goldmachine",
+   "daily": "Med",
+   "w": "1 SC",
+   "sc": 1.0
+  },
+  {
+   "id": "spinsaga",
+   "daily": "Low",
+   "w": "0.5 SC",
+   "sc": 0.5
+  },
+  {
+   "id": "sheesh",
+   "daily": "Med",
+   "w": "2.5 SC",
+   "sc": 2.5
   }
  ],
- "changes": []
+ "changes": [
+  {
+   "id": "fortunarush",
+   "n": "FortunaRush",
+   "field": "signup",
+   "from": "1.2 SC",
+   "to": "0.50",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "goldenhearts",
+   "n": "Golden Hearts",
+   "field": "daily",
+   "from": null,
+   "to": "Low",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "goldenhearts",
+   "n": "Golden Hearts",
+   "field": "signup",
+   "from": "-",
+   "to": "2.5 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "retrowins",
+   "n": "RetroWins",
+   "field": "daily",
+   "from": null,
+   "to": "Low",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "retrowins",
+   "n": "RetroWins",
+   "field": "signup",
+   "from": "-",
+   "to": "2.5 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "onyxodds",
+   "n": "OnyxOdds",
+   "field": "daily",
+   "from": null,
+   "to": "None",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "onyxodds",
+   "n": "OnyxOdds",
+   "field": "signup",
+   "from": "-",
+   "to": "5 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "peakplay",
+   "n": "PeakPlay",
+   "field": "daily",
+   "from": null,
+   "to": "None",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "peakplay",
+   "n": "PeakPlay",
+   "field": "signup",
+   "from": "-",
+   "to": "2 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "reelzappy",
+   "n": "Reel Zappy",
+   "field": "daily",
+   "from": null,
+   "to": "Low",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "sweetsweeps",
+   "n": "SweetSweeps",
+   "field": "daily",
+   "from": null,
+   "to": "None",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "sweetsweeps",
+   "n": "SweetSweeps",
+   "field": "signup",
+   "from": "-",
+   "to": "1 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "ace",
+   "n": "Ace",
+   "field": "daily",
+   "from": null,
+   "to": "Low",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "ace",
+   "n": "Ace",
+   "field": "signup",
+   "from": "-",
+   "to": "2.5 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "fliff",
+   "n": "Fliff",
+   "field": "daily",
+   "from": null,
+   "to": "High",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "fliff",
+   "n": "Fliff",
+   "field": "signup",
+   "from": "-",
+   "to": "1 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "thrillz",
+   "n": "Thrillz",
+   "field": "daily",
+   "from": null,
+   "to": "None",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "thrillz",
+   "n": "Thrillz",
+   "field": "signup",
+   "from": "-",
+   "to": "2 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "globalpoker",
+   "n": "Global Poker",
+   "field": "daily",
+   "from": null,
+   "to": "Low",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "globalpoker",
+   "n": "Global Poker",
+   "field": "signup",
+   "from": "-",
+   "to": "5 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "polycasino",
+   "n": "Poly Casino",
+   "field": "daily",
+   "from": null,
+   "to": "Med",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "americanluck",
+   "n": "American Luck",
+   "field": "daily",
+   "from": null,
+   "to": "High",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "americanluck",
+   "n": "American Luck",
+   "field": "signup",
+   "from": "-",
+   "to": "6 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "winbonanza",
+   "n": "WinBonanza",
+   "field": "daily",
+   "from": null,
+   "to": "High",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "winbonanza",
+   "n": "WinBonanza",
+   "field": "signup",
+   "from": "-",
+   "to": "2 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "taosweeps",
+   "n": "TaoSweeps",
+   "field": "daily",
+   "from": null,
+   "to": "Low",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "taosweeps",
+   "n": "TaoSweeps",
+   "field": "signup",
+   "from": "-",
+   "to": "1.2 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "high5",
+   "n": "High5",
+   "field": "daily",
+   "from": null,
+   "to": "Low",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "high5",
+   "n": "High5",
+   "field": "signup",
+   "from": "-",
+   "to": "5 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "luckybitsvegas",
+   "n": "LuckyBits Vegas",
+   "field": "daily",
+   "from": null,
+   "to": "Low",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "luckybitsvegas",
+   "n": "LuckyBits Vegas",
+   "field": "signup",
+   "from": "-",
+   "to": "2 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "luckparty",
+   "n": "LuckParty",
+   "field": "daily",
+   "from": null,
+   "to": "High",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "luckparty",
+   "n": "LuckParty",
+   "field": "signup",
+   "from": "-",
+   "to": "2 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "acornfun",
+   "n": "AcornFun",
+   "field": "daily",
+   "from": null,
+   "to": "None",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "acornfun",
+   "n": "AcornFun",
+   "field": "signup",
+   "from": "-",
+   "to": "0.3 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "moozi",
+   "n": "Moozi",
+   "field": "daily",
+   "from": null,
+   "to": "High",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "moozi",
+   "n": "Moozi",
+   "field": "signup",
+   "from": "-",
+   "to": "1 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "coinsroyale",
+   "n": "Coins Royale",
+   "field": "daily",
+   "from": null,
+   "to": "Low",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "coinsroyale",
+   "n": "Coins Royale",
+   "field": "signup",
+   "from": "-",
+   "to": "1 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "lunaland",
+   "n": "LunaLand",
+   "field": "daily",
+   "from": null,
+   "to": "Low",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "lunaland",
+   "n": "LunaLand",
+   "field": "signup",
+   "from": "-",
+   "to": "3 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "blitzmania",
+   "n": "BlitzMania",
+   "field": "daily",
+   "from": null,
+   "to": "High",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "blitzmania",
+   "n": "BlitzMania",
+   "field": "signup",
+   "from": "-",
+   "to": "2 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "rubysweeps",
+   "n": "Ruby Sweeps",
+   "field": "daily",
+   "from": null,
+   "to": "Med",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "rubysweeps",
+   "n": "Ruby Sweeps",
+   "field": "signup",
+   "from": "-",
+   "to": "10 Emeralds",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "betr",
+   "n": "Betr",
+   "field": "daily",
+   "from": null,
+   "to": "None",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "betr",
+   "n": "Betr",
+   "field": "signup",
+   "from": "-",
+   "to": "$10 Bonus",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "spinpals",
+   "n": "SpinPals",
+   "field": "daily",
+   "from": null,
+   "to": "Med",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "spinpals",
+   "n": "SpinPals",
+   "field": "signup",
+   "from": "-",
+   "to": "3 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "sorceryreels",
+   "n": "SorceryReels",
+   "field": "daily",
+   "from": null,
+   "to": "Low",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "sorceryreels",
+   "n": "SorceryReels",
+   "field": "signup",
+   "from": "-",
+   "to": "0.4 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "clash5",
+   "n": "Clash5",
+   "field": "daily",
+   "from": null,
+   "to": "None",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "legacyarcade",
+   "n": "Legacy Arcade",
+   "field": "daily",
+   "from": null,
+   "to": "None",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "sidepot",
+   "n": "Sidepot",
+   "field": "daily",
+   "from": null,
+   "to": "Med",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "sidepot",
+   "n": "Sidepot",
+   "field": "signup",
+   "from": "-",
+   "to": "1 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "scrooge",
+   "n": "Scrooge",
+   "field": "daily",
+   "from": null,
+   "to": "Low",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "scrooge",
+   "n": "Scrooge",
+   "field": "signup",
+   "from": "-",
+   "to": "2.5 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "chanced",
+   "n": "Chanced",
+   "field": "daily",
+   "from": null,
+   "to": "Med",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "chanced",
+   "n": "Chanced",
+   "field": "signup",
+   "from": "-",
+   "to": "2 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "punt",
+   "n": "Punt",
+   "field": "daily",
+   "from": null,
+   "to": "Med",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "punt",
+   "n": "Punt",
+   "field": "signup",
+   "from": "-",
+   "to": "2 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "spindoo",
+   "n": "Spindoo",
+   "field": "daily",
+   "from": null,
+   "to": "Low",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "spindoo",
+   "n": "Spindoo",
+   "field": "signup",
+   "from": "-",
+   "to": "2 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "victoryrush",
+   "n": "VictoryRush",
+   "field": "daily",
+   "from": null,
+   "to": "None",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "victoryrush",
+   "n": "VictoryRush",
+   "field": "signup",
+   "from": "-",
+   "to": "3 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "yayz",
+   "n": "Yayz",
+   "field": "daily",
+   "from": null,
+   "to": "High",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "yayz",
+   "n": "Yayz",
+   "field": "signup",
+   "from": "-",
+   "to": "5 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "bigpirate",
+   "n": "Big Pirate",
+   "field": "daily",
+   "from": null,
+   "to": "None",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "bigpirate",
+   "n": "Big Pirate",
+   "field": "signup",
+   "from": "-",
+   "to": "2 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "yotta",
+   "n": "Yotta",
+   "field": "daily",
+   "from": null,
+   "to": "Low",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "yotta",
+   "n": "Yotta",
+   "field": "signup",
+   "from": "-",
+   "to": "0.1 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "goldmachine",
+   "n": "Gold Machine",
+   "field": "daily",
+   "from": null,
+   "to": "Med",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "goldmachine",
+   "n": "Gold Machine",
+   "field": "signup",
+   "from": "-",
+   "to": "1 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "spinsaga",
+   "n": "SpinSaga",
+   "field": "daily",
+   "from": null,
+   "to": "Low",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "spinsaga",
+   "n": "SpinSaga",
+   "field": "signup",
+   "from": "-",
+   "to": "0.5 SC",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "sheesh",
+   "n": "Sheesh",
+   "field": "daily",
+   "from": null,
+   "to": "Med",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "sheesh",
+   "n": "Sheesh",
+   "field": "signup",
+   "from": "-",
+   "to": "2.5 SC",
+   "day": "2026-12-18"
+  }
+ ]
 }
