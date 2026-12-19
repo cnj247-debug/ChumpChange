@@ -3,6 +3,30 @@
  "items": [
   {
    "date": "2026-12-19",
+   "time": "12:58",
+   "type": "daily",
+   "casino": "rebet",
+   "text": "Daily login is live: 1 SC (low balance).",
+   "auto": true
+  },
+  {
+   "date": "2026-12-19",
+   "time": "12:58",
+   "type": "daily",
+   "casino": "zula",
+   "text": "Daily login is live: 1 SC + 10K GC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-19",
+   "time": "12:58",
+   "type": "daily",
+   "casino": "shuffle",
+   "text": "Daily login is live: 0.3 SC, 7-day streak.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-19",
    "time": "06:52",
    "type": "spins",
    "casino": "fortunewins",
