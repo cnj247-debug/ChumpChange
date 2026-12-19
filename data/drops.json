@@ -3,6 +3,30 @@
  "items": [
   {
    "date": "2026-12-19",
+   "time": "15:48",
+   "type": "daily",
+   "casino": "jackpotgo",
+   "text": "Daily login is live: 0.3-2 SC streak.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-19",
+   "time": "15:48",
+   "type": "daily",
+   "casino": "sportzino",
+   "text": "Daily login is live: 1 SC + 20K GC, streak.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-19",
+   "time": "15:48",
+   "type": "daily",
+   "casino": "crowncoins",
+   "text": "Daily login is live: Streak, 2.8 SC/week.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-19",
    "time": "12:58",
    "type": "daily",
    "casino": "rebet",
