@@ -3,6 +3,30 @@
  "items": [
   {
    "date": "2026-12-19",
+   "time": "21:57",
+   "type": "daily",
+   "casino": "realprize",
+   "text": "Daily login is live: 0.3 SC + 5K GC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-19",
+   "time": "21:57",
+   "type": "daily",
+   "casino": "rainbetus",
+   "text": "Daily login is live: 1 RC + 10K GC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-19",
+   "time": "21:57",
+   "type": "daily",
+   "casino": "spinquest",
+   "text": "Daily login is live: 1 SC + 10K GC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-19",
    "time": "15:48",
    "type": "daily",
    "casino": "jackpotgo",
