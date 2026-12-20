@@ -3,6 +3,30 @@
  "items": [
   {
    "date": "2026-12-20",
+   "time": "16:00",
+   "type": "daily",
+   "casino": "shuffle",
+   "text": "Daily login is live: 0.3 SC, 7-day streak.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-20",
+   "time": "16:00",
+   "type": "daily",
+   "casino": "crowncoins",
+   "text": "Daily login is live: Streak, 2.8 SC/week.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-20",
+   "time": "16:00",
+   "type": "daily",
+   "casino": "lonestar",
+   "text": "Daily login is live: 0.3 SC + 5K GC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-20",
    "time": "12:58",
    "type": "daily",
    "casino": "legendz",
