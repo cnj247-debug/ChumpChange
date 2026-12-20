@@ -3,6 +3,30 @@
  "items": [
   {
    "date": "2026-12-20",
+   "time": "12:58",
+   "type": "daily",
+   "casino": "legendz",
+   "text": "Daily login is live: 10 spins, up to 1.5 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-20",
+   "time": "12:58",
+   "type": "daily",
+   "casino": "zula",
+   "text": "Daily login is live: 1 SC + 10K GC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-20",
+   "time": "12:58",
+   "type": "daily",
+   "casino": "sportzino",
+   "text": "Daily login is live: 1 SC + 20K GC, streak.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-20",
    "time": "06:58",
    "type": "spins",
    "casino": "fortunewins",
