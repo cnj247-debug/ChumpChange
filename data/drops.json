@@ -3,6 +3,30 @@
  "items": [
   {
    "date": "2026-12-20",
+   "time": "22:27",
+   "type": "daily",
+   "casino": "realprize",
+   "text": "Daily login is live: 0.3 SC + 5K GC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-20",
+   "time": "22:27",
+   "type": "daily",
+   "casino": "jackpotgo",
+   "text": "Daily login is live: 0.3-2 SC streak.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-20",
+   "time": "22:27",
+   "type": "daily",
+   "casino": "spinquest",
+   "text": "Daily login is live: 1 SC + 10K GC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-20",
    "time": "16:00",
    "type": "daily",
    "casino": "shuffle",
