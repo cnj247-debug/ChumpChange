@@ -534,8 +534,8 @@
  {
   "id": "novig",
   "n": "Novig",
-  "sc": 5,
-  "w": "5 SC",
+  "sc": 0,
+  "w": "$10 for 50",
   "t": "B",
   "daily": "Low",
   "speed": "Normal",
@@ -814,8 +814,8 @@
  {
   "id": "fortunarush",
   "n": "FortunaRush",
-  "sc": 1.2,
-  "w": "1.2 SC",
+  "sc": 0,
+  "w": "0.50",
   "t": "B",
   "daily": "Med",
   "speed": "Normal",
@@ -1356,215 +1356,327 @@
   "note": "Welcome pack is a $9.99 purchase. Daily bonus up to 2 SC. $100 minimum to redeem.",
   "affiliate": "https://farmspins.com/?referral_code=e1b45772a6257783"
  },
-{
- "id": "goldenhearts",
- "n": "Golden Hearts",
- "url": "https://www.goldenheartsgames.com",
- "affiliate": "https://www.goldenheartsgames.com/referral/WCXKRIWCZX"
-},
-{
- "id": "retrowins",
- "n": "RetroWins",
- "url": "https://www.retrowins.com"
-},
-{
- "id": "luckyhands",
- "n": "LuckyHands",
- "url": "https://luckyhands.com"
-},
-{
- "id": "dogghouse",
- "n": "Dogg House",
- "url": "https://dogghousecasino.com"
-},
-{
- "id": "onyxodds",
- "n": "OnyxOdds",
- "url": "https://onyxodds.com"
-},
-{
- "id": "peakplay",
- "n": "PeakPlay",
- "url": "https://peakplay.com"
-},
-{
- "id": "reelzappy",
- "n": "Reel Zappy",
- "url": "https://reelzappy.com"
-},
-{
- "id": "sweetsweeps",
- "n": "SweetSweeps",
- "url": "https://sweetsweeps.com"
-},
-{
- "id": "ace",
- "n": "Ace",
- "url": "https://www.ace.com"
-},
-{
- "id": "fliff",
- "n": "Fliff",
- "url": "https://fliff.com"
-},
-{
- "id": "thrillz",
- "n": "Thrillz",
- "url": "https://thrillzz.com"
-},
-{
- "id": "globalpoker",
- "n": "Global Poker",
- "url": "https://globalpoker.com"
-},
-{
- "id": "polycasino",
- "n": "Poly Casino",
- "url": "https://polycasino.com"
-},
-{
- "id": "americanluck",
- "n": "American Luck",
- "url": "https://americanluck.com"
-},
-{
- "id": "winbonanza",
- "n": "WinBonanza",
- "url": "https://winbonanza.com"
-},
-{
- "id": "taosweeps",
- "n": "TaoSweeps",
- "url": "https://taosweeps.com"
-},
-{
- "id": "high5",
- "n": "High5",
- "url": "https://high5casino.com"
-},
-{
- "id": "luckybitsvegas",
- "n": "LuckyBits Vegas",
- "url": "https://luckybitsvegas.com"
-},
-{
- "id": "luckparty",
- "n": "LuckParty",
- "url": "https://luckparty.com"
-},
-{
- "id": "acornfun",
- "n": "AcornFun",
- "url": "https://acornfun.com"
-},
-{
- "id": "moozi",
- "n": "Moozi",
- "url": "https://moozi.com"
-},
-{
- "id": "coinsroyale",
- "n": "Coins Royale",
- "url": "https://www.coinsroyale.com"
-},
-{
- "id": "lunaland",
- "n": "LunaLand",
- "url": "https://lunalandcasino.com"
-},
-{
- "id": "blitzmania",
- "n": "BlitzMania",
- "url": "https://blitzmania.com"
-},
-{
- "id": "rubysweeps",
- "n": "Ruby Sweeps",
- "url": "https://www.rubysweeps.com"
-},
-{
- "id": "betr",
- "n": "Betr",
- "url": "https://www.betr.app"
-},
-{
- "id": "spinpals",
- "n": "SpinPals",
- "url": "https://www.spinpals.com"
-},
-{
- "id": "sorceryreels",
- "n": "SorceryReels",
- "url": "https://sorceryreels.com"
-},
-{
- "id": "clash5",
- "n": "Clash5",
- "url": "https://www.clash5.com"
-},
-{
- "id": "legacyarcade",
- "n": "Legacy Arcade",
- "url": "https://legacycasino.com"
-},
-{
- "id": "sidepot",
- "n": "Sidepot",
- "url": "https://sidepot.us"
-},
-{
- "id": "scrooge",
- "n": "Scrooge",
- "url": "https://scrooge.casino"
-},
-{
- "id": "chanced",
- "n": "Chanced",
- "url": "https://chanced.com"
-},
-{
- "id": "punt",
- "n": "Punt",
- "url": "https://punt.com"
-},
-{
- "id": "spindoo",
- "n": "Spindoo",
- "url": "https://www.spindoo.us"
-},
-{
- "id": "victoryrush",
- "n": "VictoryRush",
- "url": "https://victoryrush.fun"
-},
-{
- "id": "yayz",
- "n": "Yayz",
- "url": "https://www.yayz.com"
-},
-{
- "id": "bigpirate",
- "n": "Big Pirate",
- "url": "https://bigpirate.com"
-},
-{
- "id": "yotta",
- "n": "Yotta",
- "url": "https://withyotta.com"
-},
-{
- "id": "goldmachine",
- "n": "Gold Machine",
- "url": "https://www.goldmachine.com"
-},
-{
- "id": "spinsaga",
- "n": "SpinSaga",
- "url": "https://www.spinsagacasino.com"
-},
-{
- "id": "sheesh",
- "n": "Sheesh",
- "url": "https://sheeshcasino.com"
-}
+ {
+  "id": "goldenhearts",
+  "n": "Golden Hearts",
+  "url": "https://www.goldenheartsgames.com",
+  "affiliate": "https://www.goldenheartsgames.com/referral/WCXKRIWCZX",
+  "daily": "Low",
+  "w": "2.5 SC",
+  "sc": 2.5
+ },
+ {
+  "id": "retrowins",
+  "n": "RetroWins",
+  "url": "https://www.retrowins.com",
+  "daily": "Low",
+  "w": "2.5 SC",
+  "sc": 2.5
+ },
+ {
+  "id": "luckyhands",
+  "n": "LuckyHands",
+  "url": "https://luckyhands.com"
+ },
+ {
+  "id": "dogghouse",
+  "n": "Dogg House",
+  "url": "https://dogghousecasino.com"
+ },
+ {
+  "id": "onyxodds",
+  "n": "OnyxOdds",
+  "url": "https://onyxodds.com",
+  "daily": "None",
+  "w": "$10 for 50",
+  "sc": 0
+ },
+ {
+  "id": "peakplay",
+  "n": "PeakPlay",
+  "url": "https://peakplay.com",
+  "daily": "None",
+  "w": "2 SC",
+  "sc": 2.0
+ },
+ {
+  "id": "reelzappy",
+  "n": "Reel Zappy",
+  "url": "https://reelzappy.com",
+  "daily": "Low"
+ },
+ {
+  "id": "sweetsweeps",
+  "n": "SweetSweeps",
+  "url": "https://sweetsweeps.com",
+  "daily": "None",
+  "w": "1 SC",
+  "sc": 1.0
+ },
+ {
+  "id": "ace",
+  "n": "Ace",
+  "url": "https://www.ace.com",
+  "daily": "Low",
+  "w": "2.5 SC",
+  "sc": 2.5
+ },
+ {
+  "id": "fliff",
+  "n": "Fliff",
+  "url": "https://fliff.com",
+  "daily": "High",
+  "w": "1 SC",
+  "sc": 1.0
+ },
+ {
+  "id": "thrillz",
+  "n": "Thrillz",
+  "url": "https://thrillzz.com",
+  "daily": "None",
+  "w": "2 SC",
+  "sc": 2.0
+ },
+ {
+  "id": "globalpoker",
+  "n": "Global Poker",
+  "url": "https://globalpoker.com",
+  "daily": "Low",
+  "w": "5 SC",
+  "sc": 5.0
+ },
+ {
+  "id": "polycasino",
+  "n": "Poly Casino",
+  "url": "https://polycasino.com",
+  "daily": "Med"
+ },
+ {
+  "id": "americanluck",
+  "n": "American Luck",
+  "url": "https://americanluck.com",
+  "daily": "High",
+  "w": "6 SC",
+  "sc": 6.0
+ },
+ {
+  "id": "winbonanza",
+  "n": "WinBonanza",
+  "url": "https://winbonanza.com",
+  "daily": "High",
+  "w": "2 SC",
+  "sc": 2.0
+ },
+ {
+  "id": "taosweeps",
+  "n": "TaoSweeps",
+  "url": "https://taosweeps.com",
+  "daily": "Low",
+  "w": "1.2 SC",
+  "sc": 1.2
+ },
+ {
+  "id": "high5",
+  "n": "High5",
+  "url": "https://high5casino.com",
+  "daily": "Low",
+  "w": "5 SC",
+  "sc": 5.0
+ },
+ {
+  "id": "luckybitsvegas",
+  "n": "LuckyBits Vegas",
+  "url": "https://luckybitsvegas.com",
+  "daily": "Low",
+  "w": "2 SC",
+  "sc": 2.0
+ },
+ {
+  "id": "luckparty",
+  "n": "LuckParty",
+  "url": "https://luckparty.com",
+  "daily": "High",
+  "w": "2 SC",
+  "sc": 2.0
+ },
+ {
+  "id": "acornfun",
+  "n": "AcornFun",
+  "url": "https://acornfun.com",
+  "daily": "None",
+  "w": "0.3 SC",
+  "sc": 0.3
+ },
+ {
+  "id": "moozi",
+  "n": "Moozi",
+  "url": "https://moozi.com",
+  "daily": "High",
+  "w": "1 SC",
+  "sc": 1.0
+ },
+ {
+  "id": "coinsroyale",
+  "n": "Coins Royale",
+  "url": "https://www.coinsroyale.com",
+  "daily": "Low",
+  "w": "1 SC",
+  "sc": 1.0
+ },
+ {
+  "id": "lunaland",
+  "n": "LunaLand",
+  "url": "https://lunalandcasino.com",
+  "daily": "Low",
+  "w": "3 SC",
+  "sc": 3.0
+ },
+ {
+  "id": "blitzmania",
+  "n": "BlitzMania",
+  "url": "https://blitzmania.com",
+  "daily": "High",
+  "w": "2 SC",
+  "sc": 2.0
+ },
+ {
+  "id": "rubysweeps",
+  "n": "Ruby Sweeps",
+  "url": "https://www.rubysweeps.com",
+  "daily": "Med",
+  "w": "10 Emeralds",
+  "sc": 0
+ },
+ {
+  "id": "betr",
+  "n": "Betr",
+  "url": "https://www.betr.app",
+  "daily": "None",
+  "w": "$10 Bonus",
+  "sc": 0
+ },
+ {
+  "id": "spinpals",
+  "n": "SpinPals",
+  "url": "https://www.spinpals.com",
+  "daily": "Med",
+  "w": "3 SC",
+  "sc": 3.0
+ },
+ {
+  "id": "sorceryreels",
+  "n": "SorceryReels",
+  "url": "https://sorceryreels.com",
+  "daily": "Low",
+  "w": "0.4 SC",
+  "sc": 0.4
+ },
+ {
+  "id": "clash5",
+  "n": "Clash5",
+  "url": "https://www.clash5.com",
+  "daily": "None"
+ },
+ {
+  "id": "legacyarcade",
+  "n": "Legacy Arcade",
+  "url": "https://legacycasino.com",
+  "daily": "None"
+ },
+ {
+  "id": "sidepot",
+  "n": "Sidepot",
+  "url": "https://sidepot.us",
+  "daily": "Med",
+  "w": "1 SC",
+  "sc": 1.0
+ },
+ {
+  "id": "scrooge",
+  "n": "Scrooge",
+  "url": "https://scrooge.casino",
+  "daily": "Low",
+  "w": "2.5 SC",
+  "sc": 2.5
+ },
+ {
+  "id": "chanced",
+  "n": "Chanced",
+  "url": "https://chanced.com",
+  "daily": "Med",
+  "w": "2 SC",
+  "sc": 2.0
+ },
+ {
+  "id": "punt",
+  "n": "Punt",
+  "url": "https://punt.com",
+  "daily": "Med",
+  "w": "2 SC",
+  "sc": 2.0
+ },
+ {
+  "id": "spindoo",
+  "n": "Spindoo",
+  "url": "https://www.spindoo.us",
+  "daily": "Low",
+  "w": "2 SC",
+  "sc": 2.0
+ },
+ {
+  "id": "victoryrush",
+  "n": "VictoryRush",
+  "url": "https://victoryrush.fun",
+  "daily": "None",
+  "w": "3 SC",
+  "sc": 3.0
+ },
+ {
+  "id": "yayz",
+  "n": "Yayz",
+  "url": "https://www.yayz.com",
+  "daily": "High",
+  "w": "5 SC",
+  "sc": 5.0
+ },
+ {
+  "id": "bigpirate",
+  "n": "Big Pirate",
+  "url": "https://bigpirate.com",
+  "daily": "None",
+  "w": "2 SC",
+  "sc": 2.0
+ },
+ {
+  "id": "yotta",
+  "n": "Yotta",
+  "url": "https://withyotta.com",
+  "daily": "Low",
+  "w": "0.1 SC",
+  "sc": 0.1
+ },
+ {
+  "id": "goldmachine",
+  "n": "Gold Machine",
+  "url": "https://www.goldmachine.com",
+  "daily": "Med",
+  "w": "1 SC",
+  "sc": 1.0
+ },
+ {
+  "id": "spinsaga",
+  "n": "SpinSaga",
+  "url": "https://www.spinsagacasino.com",
+  "daily": "Low",
+  "w": "0.5 SC",
+  "sc": 0.5
+ },
+ {
+  "id": "sheesh",
+  "n": "Sheesh",
+  "url": "https://sheeshcasino.com",
+  "daily": "Med",
+  "w": "2.5 SC",
+  "sc": 2.5
+ }
 ]
