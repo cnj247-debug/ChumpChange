@@ -3,6 +3,30 @@
  "items": [
   {
    "date": "2026-12-22",
+   "time": "23:05",
+   "type": "daily",
+   "casino": "sportzino",
+   "text": "Daily login is live: 1 SC + 20K GC, streak.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-22",
+   "time": "23:05",
+   "type": "daily",
+   "casino": "jackpotgo",
+   "text": "Daily login is live: 0.3-2 SC streak.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-22",
+   "time": "23:05",
+   "type": "daily",
+   "casino": "lonestar",
+   "text": "Daily login is live: 0.3 SC + 5K GC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-22",
    "time": "17:37",
    "type": "daily",
    "casino": "rebet",
