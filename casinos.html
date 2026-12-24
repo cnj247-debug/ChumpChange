@@ -5,16 +5,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body data-page="casinos">
-<header class="topbar" id="top"></header><div class="ticker" id="ticker"></div><main class="wrap">
-<section style="margin-top:18px;display:grid;gap:16px;grid-template-columns:auto 1fr;align-items:center">
- <img src="assets/chimp-casinos.jpg" alt="" width="96" height="96" style="width:96px;height:96px;border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 18px rgba(255,199,44,.5)">
- <div><div class="kicker">The full list</div><h1 class="display grad-gold" style="font-size:clamp(26px,6vw,40px)">Every Sweeps Casino</h1><p class="sub">Start-up bonus on the left, daily bonus on the right. Tap Claim and we'll tick it off for you.</p></div>
+<header class="topbar" id="top"></header><div class="ticker" id="ticker"></div><main class="wrap casino-wrap">
+<section class="casino-intro">
+ <img src="assets/chimp-casinos.jpg" alt="" width="56" height="56">
+ <div><div class="kicker">The full list</div><h1 class="display grad-gold">Every Sweeps Casino</h1><p class="sub">One skinny line per casino. Tap a row for notes and redeem minimums. Claim opens the real casino link.</p></div>
 </section>
-<div class="toolbar">
- <label class="search"><span class="sr-only">Search casinos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search casinos" autocomplete="off"></label>
- <label><span class="sr-only">Sort</span><select class="sort" id="sort"><option value="best">Chump's order</option><option value="sc">Biggest signup SC</option><option value="daily">Best daily</option><option value="az">A to Z</option></select></label>
+<div class="casino-sticky" id="casinoSticky">
+ <div class="casino-toolbar">
+  <label class="search"><span class="sr-only">Search casinos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search casinos" autocomplete="off"></label>
+  <label class="tool-field"><span>Sort</span><select class="sort" id="sort" aria-label="Sort casinos"><option value="best">Order</option><option value="tier">Tier</option><option value="sc">Signup SC</option><option value="daily">Daily</option><option value="speed">Speed</option><option value="az">A to Z</option></select></label>
+  <label class="tool-field"><span>Filter</span><select class="sort" id="filter" aria-label="Filter casinos"><option value="all">All</option><option value="nodeposit">No deposit</option><option value="daily">Daily</option><option value="high">Best daily</option><option value="new">New</option><option value="sponsored">Picks</option><option value="instant">Instant</option><option value="inactive">Inactive</option></select></label>
+  <div class="view-toggle" role="group" aria-label="List view">
+   <button type="button" data-view="detailed" aria-pressed="true">Detailed</button>
+   <button type="button" data-view="simple" aria-pressed="false">Simple</button>
+  </div>
+ </div>
 </div>
-<div class="chips" id="chips"></div>
 <p class="count-line" id="count"></p>
 <div class="clist" id="clist"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
 </main><footer id="foot"></footer><nav class="botnav" id="bot" aria-label="App"></nav><script src="app.js"></script><script src="fun.js"></script></body></html>

@@ -43,7 +43,7 @@
     const dmap = Object.fromEntries((daily?.casinos || []).map(c => [c.id, c]));
     const added = meta?.added || {};
     const ex = excludedSets(excludes);
-    const list = (casinos || []).filter(c => c && c.id && !c.closedToNew && !ex.ids.has(c.id) && !ex.names.has(normName(c.id)) && !ex.names.has(normName(c.n))).map(c => {
+    const directory = (casinos || []).filter(c => c && c.id).map(c => {
       const d = dmap[c.id] || {};
       const rating = d.daily || c.daily || null;
       const aff = String(c.affiliate || '').trim();
@@ -54,20 +54,23 @@
       if (aff && !affDead) { link = aff; sponsored = true; }
       else if (official && !officialDead) { link = official; sponsored = false; }
       else { link = aff || official; linkDown = true; }
+      const excluded = ex.ids.has(c.id) || ex.names.has(normName(c.id)) || ex.names.has(normName(c.n));
+      const inactive = !!(c.closedToNew || excluded);
       return {
         ...c,
         name: c.n || c.id,
-        signup: c.w && c.w !== '-' ? c.w : (c.sc ? `${c.sc} SC` : 'See site'),
+        signup: (d.w && d.w !== '-') ? d.w : (c.w && c.w !== '-' ? c.w : (c.sc || d.sc ? `${d.sc ?? c.sc} SC` : 'See site')),
         sc: Number(d.sc ?? c.sc ?? 0) || 0,
         dailyRating: rating && rating !== 'None' ? rating : null,
         dailyAmt: d.dailyAmt || (rating && rating !== 'None' ? `${rating} daily freebie` : null),
         dailySc: Number(d.dailySc || 0),
-        link, sponsored, linkDown,
+        link, sponsored, linkDown, excluded, inactive,
         added: added[c.id] || null,
       };
     });
+    const list = directory.filter(c => !c.inactive);
     mountGoat(site);
-    DATA = { list, byId: Object.fromEntries(list.map(c => [c.id, c])), daily, states: states || { restricted: [] }, drops: drops?.items || [], spotlight, updated: daily?.updated };
+    DATA = { list, directory, byId: Object.fromEntries(directory.map(c => [c.id, c])), daily, states: states || { restricted: [] }, drops: drops?.items || [], spotlight, updated: daily?.updated };
     return DATA;
   }
 
@@ -104,6 +107,16 @@
   const monoColor = id => { let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const a = COLORS[h % COLORS.length], b = COLORS[(h >> 4) % COLORS.length]; return `linear-gradient(135deg,${a},${b === a ? '#22094a' : b})`; };
   const initials = n => n.replace(/[^A-Za-z0-9 ]/g, '').split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?';
   const mono = c => `<span class="mono" style="background:${monoColor(c.id)}" aria-hidden="true">${esc(initials(c.name))}</span>`;
+  const logoSrc = c => {
+    const raw = String(c.logo || c.icon || c.favicon || '').trim();
+    if (!raw || /^https?:/i.test(raw) || raw.includes('..')) return '';
+    return raw;
+  };
+  const logoMark = (c, cls = 'logo') => {
+    const src = logoSrc(c);
+    if (!src) return `<span class="${cls}" style="background:${monoColor(c.id)}" aria-hidden="true">${esc(initials(c.name))}</span>`;
+    return `<span class="${cls}" style="background:${monoColor(c.id)}"><img src="${esc(src)}" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${esc(initials(c.name))}'}))"></span>`;
+  };
   const ratingTag = r => r ? `<span class="tag ${r === 'High' ? 'hi' : r === 'Med' ? 'med' : 'lo'}">${r === 'Med' ? 'Medium' : esc(r)} daily</span>` : '';
   const isNew = c => c.isNew || (c.added && (Date.now() - new Date(c.added + 'T12:00:00Z')) < 14 * 864e5);
   /* A pin of 1 sits first. Blank pins keep the affiliate-first order. */
@@ -140,7 +153,8 @@
       <div><b>18+ (21+ where required). No purchase necessary. Void where prohibited.</b> Sweepstakes casinos are not available in ${esc((DATA?.states.restricted || []).join(', '))}, and rules change often. Always read each casino's sweepstakes rules.</div>
       <div>Play for fun, not for rent money. Need help? Call or text <b>1-800-GAMBLER</b>.</div>
       <div class="row"><a class="tg" href="${TG}" target="_blank" rel="noopener">Join the Telegram for drops</a> · <a href="partner.html">Legal &amp; partners</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:cassie@chumpchange.win">cassie@chumpchange.win</a></div>
-      <div>Bonuses checked nightly at 1 AM Central${DATA?.updated ? ` · last check ${esc(DATA.updated)}` : ''}. © 2026 Chump Change</div></div>`;
+      <div>Bonuses checked nightly at 1 AM Central${DATA?.updated ? ` · last check ${esc(DATA.updated)}` : ''}. © ${new Date().getFullYear()} Chump Change · December ${new Date().getFullYear()}</div></div>`;
+    mountBackToTop();
     const tk = $('#ticker');
     if (tk && DATA) {
       const items = DATA.list.filter(c => c.sc > 0).sort((a, b) => b.sc - a.sc).slice(0, 12)
@@ -241,24 +255,106 @@
   }
 
 
+  const CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  const dash = v => (v == null || v === '' || v === '-' ? '—' : String(v));
+  const speedLabel = s => {
+    const v = String(s || '').trim();
+    if (!v) return '';
+    if (/^instant$/i.test(v)) return 'INSTANT';
+    if (/^fast$/i.test(v)) return 'FAST';
+    if (/^normal$/i.test(v) || /^med$/i.test(v)) return 'MED';
+    if (/^slow$/i.test(v)) return 'SLOW';
+    return v.toUpperCase();
+  };
+  const speedClass = s => {
+    const lab = speedLabel(s);
+    return lab === 'INSTANT' ? 'instant' : lab === 'FAST' ? 'fast' : lab === 'MED' ? 'med' : lab === 'SLOW' ? 'slow' : '';
+  };
+  const claimBtn = c => {
+    if (c.inactive) return `<span class="claim-off">${c.excluded ? 'Excluded' : 'Closed'}</span>`;
+    if (restricted()) return '<span class="claim-off">No state</span>';
+    if (c.linkDown || !c.link) return '<span class="claim-off">Link down</span>';
+    return `<a class="claim-pill" href="${esc(c.link)}" target="_blank" rel="${c.sponsored ? 'sponsored ' : ''}noopener" data-claim="${esc(c.id)}">Claim</a>`;
+  };
+  function detailBlock(c) {
+    const extras = Array.isArray(c.extraInvites) ? c.extraInvites.filter(x => x && x.url) : [];
+    const redeem = c.redeem && typeof c.redeem === 'object' ? c.redeem : null;
+    return `<div class="dir-details"><dl>
+      <dt>Signup bonus</dt><dd>${esc(c.signup)}</dd>
+      ${c.dailyAmt ? `<dt>Daily bonus</dt><dd>${esc(c.dailyAmt)}</dd>` : ''}
+      ${c.note ? `<dt>Note</dt><dd>${esc(c.note)}</dd>` : ''}
+      ${c.parent ? `<dt>Parent</dt><dd>${esc(c.parent)}</dd>` : ''}
+      ${c.loc ? `<dt>Located</dt><dd>${esc(c.loc)}</dd>` : ''}
+      ${c.cash && c.cash !== '-' ? `<dt>Cash redeem</dt><dd>from ${esc(c.cash)}</dd>` : ''}
+      ${c.gift && c.gift !== '-' ? `<dt>Gift cards</dt><dd>from ${esc(c.gift)}</dd>` : ''}
+      ${c.crypto && c.crypto !== '-' ? `<dt>Crypto</dt><dd>from ${esc(c.crypto)}</dd>` : ''}
+      ${c.vip ? `<dt>VIP</dt><dd>${esc(c.vip)}${c.vipGC ? ' · Gold Coins can level VIP' : ''}</dd>` : ''}
+      ${c.promo ? `<dt>Promo value</dt><dd>${esc(c.promo)}</dd>` : ''}
+      ${c.speed ? `<dt>Redeem speed</dt><dd>${esc(c.speed)}${c.slow != null && c.slow !== '' ? ` · ${esc(c.slow)}% say cashout is slow` : ''}</dd>` : ''}
+      ${redeem?.cash ? `<dt>Verified cash</dt><dd>${esc(redeem.cash)}</dd>` : ''}
+      ${redeem?.gift ? `<dt>Verified gift</dt><dd>${esc(redeem.gift)}</dd>` : ''}
+      ${redeem?.speed ? `<dt>Verified speed</dt><dd>${esc(redeem.speed)}</dd>` : ''}
+      ${c.sponsored ? '<dt>Link</dt><dd>Sponsored invite link</dd>' : ''}
+      ${c.inactive ? `<dt>Status</dt><dd>${c.excluded ? 'Removed from the public list' : 'Closed to new signups'}</dd>` : ''}
+      ${c.url ? `<dt>Casino site</dt><dd><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.url)}</a></dd>` : ''}
+      ${extras.map(x => `<dt>${esc(x.label || 'Extra invite')}</dt><dd><a href="${esc(x.url)}" target="_blank" rel="sponsored noopener">${esc(x.url)}</a></dd>`).join('')}
+    </dl></div>`;
+  }
+  function casinoLine(c, simple) {
+    const tier = c.t ? `<span class="rank ${esc(c.t)}">${esc(c.t)}</span>` : '<span class="rank na">—</span>';
+    const welcome = c.w && c.w !== '-' ? c.w : (c.sc ? `${c.sc} SC` : 'See site');
+    const daily = c.dailyAmt || c.dailyRating || '';
+    const speed = c.speed ? speedLabel(c.speed) : '';
+    return `<article class="cc-row${simple ? ' simple' : ''}${c.inactive ? ' inactive' : ''}${c.sponsored ? ' feat' : ''}" data-id="${esc(c.id)}">
+      <div class="cc-line" data-expand="${esc(c.id)}" role="button" tabindex="0" aria-expanded="false">
+        ${logoMark(c)}
+        <span class="nm">${esc(c.name)}${isNew(c) ? ' <span class="newtag">NEW</span>' : ''}</span>
+        <span class="bonus">${esc(welcome)}</span>
+        ${simple ? '' : `<span class="meta">${esc([daily, speed].filter(Boolean).join(' · ') || '—')}</span>`}
+        ${tier}
+        ${CHEV}
+      </div>
+      ${claimBtn(c)}
+      ${detailBlock(c)}</article>`;
+  }
+
   pages.casinos = () => {
-    const state = { q: '', f: new URLSearchParams(location.search).get('f') || 'all', sort: 'best' };
-    const chips = [['all', 'All casinos'], ['nodeposit', 'No-deposit bonus'], ['daily', 'Daily bonus'], ['high', 'Best daily'], ['new', 'New'], ['sponsored', 'Chump picks']];
-    $('#chips').innerHTML = chips.map(([k, l]) => `<button class="chip" data-f="${k}" aria-pressed="${state.f === k}">${l}</button>`).join('');
+    const params = new URLSearchParams(location.search);
+    const state = { q: '', f: params.get('f') || 'all', sort: 'best', view: store.get('cc_view', 'detailed') === 'simple' ? 'simple' : 'detailed' };
+    if ($('#filter') && [...$('#filter').options].some(o => o.value === state.f)) $('#filter').value = state.f;
+    const syncView = () => $$('.view-toggle [data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === state.view));
+    const source = () => state.f === 'inactive' ? DATA.directory.filter(c => c.inactive) : state.f === 'all' ? DATA.directory : DATA.directory.filter(c => !c.inactive);
     const render = () => {
-      let L = DATA.list.filter(c => {
-        if (state.q && !c.name.toLowerCase().includes(state.q)) return false;
-        return state.f === 'all' || (state.f === 'nodeposit' && c.sc > 0) || (state.f === 'daily' && c.dailyRating) || (state.f === 'high' && c.dailyRating === 'High') || (state.f === 'new' && isNew(c)) || (state.f === 'sponsored' && c.sponsored);
+      let L = source().filter(c => {
+        if (state.q && !c.name.toLowerCase().includes(state.q) && !String(c.id).includes(state.q)) return false;
+        if (state.f === 'all' || state.f === 'inactive') return true;
+        return (state.f === 'nodeposit' && c.sc > 0) || (state.f === 'daily' && c.dailyRating) || (state.f === 'high' && c.dailyRating === 'High') || (state.f === 'new' && isNew(c)) || (state.f === 'sponsored' && c.sponsored) || (state.f === 'instant' && /^instant$/i.test(c.speed || ''));
       });
       const rv = r => ({ High: 3, Med: 2, Low: 1 }[r] || 0);
-      L.sort(state.sort === 'sc' ? (a, b) => b.sc - a.sc : state.sort === 'daily' ? (a, b) => rv(b.dailyRating) - rv(a.dailyRating) || b.sc - a.sc : state.sort === 'az' ? (a, b) => a.name.localeCompare(b.name)
-        : featuredFirst((a, b) => rv(b.dailyRating) - rv(a.dailyRating) || b.sc - a.sc));
-      $('#count').textContent = `Showing ${L.length} of ${DATA.list.length} sweepstakes casinos`;
-      $('#clist').innerHTML = L.length ? L.map(c => casinoCard(c, { more: true })).join('') : '<div class="empty">No casinos match that. Try another filter.</div>';
+      const tv = t => ({ S: 4, A: 3, B: 2, C: 1 }[t] || 0);
+      const sv = s => ({ Instant: 4, Fast: 3, Normal: 2, Slow: 1 }[s] || 0);
+      const bySort = state.sort === 'sc' ? (a, b) => b.sc - a.sc : state.sort === 'daily' ? (a, b) => rv(b.dailyRating) - rv(a.dailyRating) || b.sc - a.sc : state.sort === 'az' ? (a, b) => a.name.localeCompare(b.name)
+        : state.sort === 'tier' ? (a, b) => tv(b.t) - tv(a.t) || a.name.localeCompare(b.name)
+        : state.sort === 'speed' ? (a, b) => sv(b.speed) - sv(a.speed) || a.name.localeCompare(b.name)
+        : featuredFirst((a, b) => rv(b.dailyRating) - rv(a.dailyRating) || b.sc - a.sc);
+      L.sort((a, b) => (a.inactive - b.inactive) || bySort(a, b));
+      const total = source().length;
+      $('#count').textContent = `Showing ${L.length} of ${total} sweepstakes casinos`;
+      if (!L.length) { $('#clist').innerHTML = '<div class="empty">No casinos match that. Try another filter.</div>'; return; }
+      $('#clist').innerHTML = L.map(c => casinoLine(c, state.view === 'simple')).join('');
     };
+    syncView();
     $('#q').addEventListener('input', e => { state.q = e.target.value.trim().toLowerCase(); render(); });
     $('#sort').addEventListener('change', e => { state.sort = e.target.value; render(); });
-    $('#chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; state.f = b.dataset.f; $$('.chip').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
+    $('#filter').addEventListener('change', e => { state.f = e.target.value; render(); });
+    $('.view-toggle').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (!b) return; state.view = b.dataset.view; store.set('cc_view', state.view); syncView(); render(); });
+    $('#clist').addEventListener('click', e => {
+      if (e.target.closest('[data-claim]')) return;
+      const btn = e.target.closest('[data-expand]'); if (!btn) return;
+      const item = btn.closest('.cc-row'); if (!item) return;
+      const open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
     render();
   };
 
@@ -302,6 +398,22 @@
       }
     }));
   };
+
+  function mountBackToTop() {
+    let btn = $('.to-top');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.className = 'to-top';
+      btn.type = 'button';
+      btn.setAttribute('aria-label', 'Back to top');
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>';
+      btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      document.body.append(btn);
+      const onScroll = () => btn.classList.toggle('show', window.scrollY > 280);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+  }
 
   /* ---------- boot ---------- */
   load().then(() => { shell(); pages[document.body.dataset.page]?.(); });
