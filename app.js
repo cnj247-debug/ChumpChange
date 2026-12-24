@@ -36,6 +36,8 @@
     return { ids, names };
   }
   const urlDead = (health, url) => !!(url && health?.links?.[url]?.status === 'dead');
+  // Newest YYYY-MM-DD across the data files. The nightly refresh stamps site.json and link-health.json.
+  const latestDate = (...vals) => vals.map(v => String(v || '').slice(0, 10)).filter(v => /^\d{4}-\d{2}-\d{2}$/.test(v)).sort().pop() || '';
   async function load() {
     if (DATA) return DATA;
     const [casinos, daily, meta, states, drops, spotlight, site, excludes, health] = await Promise.all(
@@ -70,7 +72,7 @@
     });
     const list = directory.filter(c => !c.inactive);
     mountGoat(site);
-    DATA = { list, directory, byId: Object.fromEntries(directory.map(c => [c.id, c])), daily, states: states || { restricted: [] }, drops: drops?.items || [], spotlight, updated: daily?.updated };
+    DATA = { list, directory, byId: Object.fromEntries(directory.map(c => [c.id, c])), daily, states: states || { restricted: [] }, drops: drops?.items || [], spotlight, updated: latestDate(site?.updated, health?.updated, daily?.updated) };
     return DATA;
   }
 
@@ -136,7 +138,7 @@
   function shell() {
     const page = document.body.dataset.page;
     const p = profile(); const s = streak();
-    const nav = [['index.html', 'home', 'Home'], ['school.html', 'school', 'School'], ['casinos.html', 'casinos', 'Casinos'], ['drops.html', 'drops', 'Drops']];
+    const nav = [['index.html', 'home', 'Home'], ['school.html', 'school', 'School'], ['casinos.html', 'casinos', 'Casinos'], ['drops.html', 'drops', 'Drops'], ['partner.html#sponsors', 'partner', 'Sponsors & Partners']];
     const cur = k => page === k ? ' aria-current="page"' : '';
     $('#top').innerHTML = `<div class="wrap">
       <a class="brand" href="index.html" aria-label="Chump Change home"><img src="assets/chimp-head.jpg" alt="" width="40" height="40"><b><span class="c1">CHUMP</span><span class="c2">CHANGE</span></b></a>
@@ -150,10 +152,29 @@
       <a href="index.html#profile"${page === 'profile' ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span>Me</span></a>`;
     $('#foot').innerHTML = `<div class="wrap">
       <div><b>Chump Change</b> is an independent directory of free sweepstakes casino offers. We're not a casino and never handle your money or coins. Many links are affiliate or invite links marked <b>Sponsored</b>; we may earn a commission at no cost to you. It never changes the bonus you get.</div>
-      <div><b>18+ (21+ where required). No purchase necessary. Void where prohibited.</b> Sweepstakes casinos are not available in ${esc((DATA?.states.restricted || []).join(', '))}, and rules change often. Always read each casino's sweepstakes rules.</div>
-      <div>Play for fun, not for rent money. Need help? Call or text <b>1-800-GAMBLER</b>.</div>
-      <div class="row"><a class="tg" href="${TG}" target="_blank" rel="noopener">Join the Telegram for drops</a> · <a href="partner.html">Legal &amp; partners</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:cassie@chumpchange.win">cassie@chumpchange.win</a></div>
-      <div>Bonuses checked nightly at 1 AM Central${DATA?.updated ? ` · last check ${esc(DATA.updated)}` : ''}. © ${new Date().getFullYear()} Chump Change · December ${new Date().getFullYear()}</div></div>`;
+      <div class="row"><a class="tg" href="${TG}" target="_blank" rel="noopener">Join the Telegram for drops</a></div>
+      <section class="foot-sponsor card glow" aria-labelledby="footSponsorH">
+        <div><div class="kicker">Partner with us</div><h2 id="footSponsorH" class="foot-h">Buy a sponsor spot or become an affiliate</h2>
+        <p>Casinos, brands, streamers, and gamers: sponsor a spot on Chump Change or partner with us as an affiliate.</p></div>
+        <a class="pill orange sm" href="partner.html#sponsors">Sponsors &amp; Partners</a>
+      </section>
+      <nav class="foot-legal" aria-labelledby="footLegalH">
+        <h2 id="footLegalH" class="foot-h">Legal</h2>
+        <ul>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="partner.html#disclosure">Affiliate Disclosure</a></li>
+          <li><a href="partner.html#sponsors">Sponsors &amp; Partners</a></li>
+          <li><a href="partner.html#legal">Terms &amp; Disclaimer</a></li>
+        </ul>
+      </nav>
+      <section class="foot-notice" aria-label="Sweepstakes legal notice">
+        <div class="foot-badges"><span>18+ (21+ where required)</span><span>No Purchase Necessary</span><span>Void Where Prohibited</span><span>Sweepstakes Entertainment Only</span><span><a href="partner.html#disclosure">Affiliate Disclosure</a></span><span>Responsible Play</span></div>
+        <p><b>No purchase necessary.</b> A purchase will not increase your chances of winning. You must be 18+ (21+ where required). Void where prohibited. Sweepstakes casinos are not available in ${esc((DATA?.states.restricted || []).join(', '))}, and rules change often. Always read each casino's sweepstakes rules.</p>
+        <p><b>Sweepstakes entertainment only.</b> Play for fun, not for rent money. Need help? Call or text <b>1-800-GAMBLER</b>.</p>
+        <p><b>Affiliate disclosure:</b> some links are affiliate or referral links marked Sponsored. We may earn a commission at no cost to you. <a href="partner.html#disclosure">Read the full disclosure</a>.</p>
+      </section>
+      <div class="row"><a href="mailto:cassie@chumpchange.win">Contact: Cassie Holifield &middot; cassie@chumpchange.win</a></div>
+      <div>Bonuses checked nightly at 1 AM Central${DATA?.updated ? ` &middot; last check ${esc(DATA.updated)}` : ''}. &copy; ${new Date().getFullYear()} Chump Change &middot; December ${new Date().getFullYear()}</div></div>`;
     mountBackToTop();
     const tk = $('#ticker');
     if (tk && DATA) {

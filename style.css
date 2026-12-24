@@ -287,3 +287,23 @@ body[data-page=casinos] .clist{display:grid;gap:5px;margin-top:10px}
   .cc-line .nm{font-size:13px}
   .cc-line .bonus{font-size:11px}
 }
+
+/* ---------- footer: sponsor callout + legal ---------- */
+footer .foot-h{font-family:var(--display);font-weight:400;font-size:18px;color:var(--gold);margin:0 0 8px}
+footer .foot-sponsor{display:grid;gap:12px;align-items:center;color:var(--text);margin-top:6px}
+footer .foot-sponsor p{margin-top:4px;color:var(--muted)}
+footer .foot-sponsor .pill{justify-self:start}
+@media(min-width:700px){footer .foot-sponsor{grid-template-columns:1fr auto}footer .foot-sponsor .pill{justify-self:end}}
+footer .foot-legal ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 10px}
+footer .foot-legal li a{display:inline-block;padding:6px 12px;border:1px solid rgba(255,199,44,.45);border-radius:999px;text-decoration:none;font-weight:700;color:var(--gold);background:rgba(255,199,44,.06)}
+footer .foot-legal li a:hover{border-color:var(--lime);color:var(--lime)}
+footer .foot-notice{display:grid;gap:8px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(0,0,0,.18)}
+footer .foot-badges{display:flex;flex-wrap:wrap;gap:6px}
+footer .foot-badges span{font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#1d0b33;background:linear-gradient(90deg,var(--gold),var(--lime));border-radius:999px;padding:3px 9px}
+footer .foot-badges span a{color:#1d0b33}
+
+/* ---------- partner page ---------- */
+.partner-jump{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.partner-list{margin:10px 0 0 20px;display:grid;gap:6px;color:var(--muted)}
+.partner-list b{color:var(--text)}
+#sponsors,#affiliate-partner,#creators,#legal,#disclosure{scroll-margin-top:76px;margin-top:16px}
