@@ -23,6 +23,9 @@ import xml.sax.saxutils
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from zoneinfo import ZoneInfo
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import bonus_pages  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CENTRAL = ZoneInfo('America/Chicago')
 SITE = 'https://chumpchange.win'
@@ -572,10 +575,21 @@ def step_feed(today, now):
         warn('Could not rebuild feed.xml. Keeping the last feed.')
 
 
+def step_bonus_pages():
+    try:
+        ids, names = load_excludes()
+        daily = daily_map(read_json(ROOT / 'data' / 'daily.json', {}) or {})
+        pages = bonus_pages.build(ROOT, daily, lambda row: is_excluded(row, ids, names), atomic_write)
+        print(f'Bonus pages: {len(pages)}')
+    except Exception:
+        traceback.print_exc()
+        warn('Could not rebuild the bonus pages. Keeping the last pages.')
+
+
 def render_sitemap(today):
     urls = '\n'.join(
         f'  <url><loc>{page}</loc><lastmod>{today.isoformat()}</lastmod></url>'
-        for page in SITEMAP_PAGES
+        for page in SITEMAP_PAGES + bonus_pages.urls(ROOT)
     )
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -786,6 +800,7 @@ def maintain():
     step_meta(today)
     step_links(today)
     step_feed(today, now)
+    step_bonus_pages()
     step_sitemap(today)
     step_site(today)
     return 0

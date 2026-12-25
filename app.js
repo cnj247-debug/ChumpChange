@@ -92,6 +92,8 @@
         dailySc: Number(d.dailySc || 0),
         link, sponsored, linkDown, excluded, inactive,
         added: added[c.id] || null,
+        // Same rule as eligible() in scripts/bonus_pages.py.
+        bonusPage: !inactive && /^[a-z0-9]+$/.test(c.id) && !!(d.dailyAmt || (d.w && d.w !== '-' ? d.w !== 'See site' : (c.w && c.w !== '-' ? !/see site/i.test(c.w) : (d.sc || c.sc)))),
       };
     });
     const list = directory.filter(c => !c.inactive);
@@ -336,7 +338,7 @@
   function detailBlock(c) {
     const extras = Array.isArray(c.extraInvites) ? c.extraInvites.filter(x => x && x.url) : [];
     const redeem = c.redeem && typeof c.redeem === 'object' ? c.redeem : null;
-    return `<div class="dir-details"><dl>
+    return `<div class="dir-details">${c.bonusPage ? `<p><a href="bonus/${esc(c.id)}.html">${esc(c.name)} bonus page</a></p>` : ''}<dl>
       <dt>Signup bonus</dt><dd>${esc(c.signup)}</dd>
       ${c.dailyAmt ? `<dt>Daily bonus</dt><dd>${esc(c.dailyAmt)}</dd>` : ''}
       ${c.note ? `<dt>Note</dt><dd>${esc(c.note)}</dd>` : ''}
@@ -454,6 +456,12 @@
         box.classList.add('show'); if (score === $$('.quiz .q').length) store.set('cc_badge', true);
       }
     }));
+  };
+
+  /* Bonus pages are static. Hide the claim button when the visitor's saved state is restricted. */
+  pages.bonus = () => {
+    const box = $('[data-claim-box]');
+    if (box && restricted()) box.innerHTML = '<span class="tag lo">Not in your state</span>';
   };
 
   function mountBackToTop() {
