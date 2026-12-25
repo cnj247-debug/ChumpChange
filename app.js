@@ -3,7 +3,19 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const BASE = new URL('.', document.currentScript.src);
+  const BASE = (() => {
+    try {
+      const src = document.currentScript && document.currentScript.src;
+      if (src) return new URL('.', src);
+    } catch {}
+    try { return new URL('/', location.origin); } catch { return new URL('https://chumpchange.win/'); }
+  })();
+  const asset = path => {
+    const clean = String(path || '').replace(/^\/+/, '');
+    try { return new URL(clean, BASE).href; }
+    catch { return '/' + clean; }
+  };
+  const MASCOT = asset('assets/chimp-head.jpg');
   const TZ = 'America/Chicago';
   const TG = 'https://t.me/chumpchange_win';
   const BREVO = 'https://e62230fb.sibforms.com/v2/serve/MUIFANHfSfizc7D9NFluEH9bFm5YSnXITM5FRcqjB9JdY8ki7xVSRFh3FGB6RMDr4cEyXQ3T0xU-sfXHdj-wSQYSJ3otkeS76JOMXbZxzI1zhUhx7SQHSzrRo8zdcLSb8VOLTqw9JXjVkhfG7ncu473vAl3vzsq6Yg9Qe8Rf70VQfnLGcqhK_zRKJs_KoAwIxwCmhHb4GKE1gujlHQ==';
@@ -11,7 +23,15 @@
   /* ---------- storage (safe) ---------- */
   const mem = {};
   const store = {
-    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return k in mem ? mem[k] : d; } },
+    get(k, d) {
+      try {
+        const v = localStorage.getItem(k);
+        if (v == null) return k in mem ? mem[k] : d;
+        return JSON.parse(v);
+      } catch {
+        try { return k in mem ? mem[k] : d; } catch { return d; }
+      }
+    },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { mem[k] = v; } }
   };
 
@@ -23,7 +43,11 @@
   const prettyTime = hm => { const [h, m] = hm.split(':').map(Number); const ap = h >= 12 ? 'PM' : 'AM'; return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${ap}`; };
 
   /* ---------- data ---------- */
-  const getJSON = u => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+  const getJSON = u => {
+    let url = u;
+    try { const x = new URL(u, BASE); x.searchParams.set('v', '20261225'); url = x.href; } catch {}
+    return fetch(url, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+  };
   let DATA;
   const normName = s => String(s || '').toLowerCase().replace(/casino|social|sweeps|\.us|\.com|\.cc|[^a-z0-9]/g, '');
   function excludedSets(excludes) {
@@ -45,7 +69,7 @@
     const dmap = Object.fromEntries((daily?.casinos || []).map(c => [c.id, c]));
     const added = meta?.added || {};
     const ex = excludedSets(excludes);
-    const directory = (casinos || []).filter(c => c && c.id).map(c => {
+    const directory = (Array.isArray(casinos) ? casinos : []).filter(c => c && c.id).map(c => {
       const d = dmap[c.id] || {};
       const rating = d.daily || c.daily || null;
       const aff = String(c.affiliate || '').trim();
@@ -85,8 +109,14 @@
   function trackClick(id, place) { try { const c = DATA.byId[id]; window.goatcounter?.count?.({ path: `click/${id}-${place}`, title: `${c ? c.name : id} · ${place}`, event: true }); } catch {} }
 
   /* ---------- profile, streak, claims ---------- */
-  const profile = () => store.get('cc_profile', null);
-  const claimsFor = k => store.get('cc_claims_' + k, []);
+  const profile = () => {
+    const p = store.get('cc_profile', null);
+    return p && typeof p === 'object' && !Array.isArray(p) ? p : null;
+  };
+  const claimsFor = k => {
+    const c = store.get('cc_claims_' + k, []);
+    return Array.isArray(c) ? c : [];
+  };
   function markClaim(id) {
     const k = dayKey(); const c = claimsFor(k);
     if (!c.includes(id)) { c.push(id); store.set('cc_claims_' + k, c); }
@@ -94,13 +124,19 @@
   }
   function unmarkClaim(id) { const k = dayKey(); store.set('cc_claims_' + k, claimsFor(k).filter(x => x !== id)); }
   function bumpStreak() {
-    const s = store.get('cc_streak', { n: 0, last: null }); const t = dayKey();
+    let s = store.get('cc_streak', { n: 0, last: null });
+    if (!s || typeof s !== 'object') s = { n: 0, last: null };
+    const t = dayKey();
     if (s.last === t) return s;
     s.n = s.last === prevDay(t) ? s.n + 1 : 1; s.last = t; s.best = Math.max(s.best || 0, s.n);
     store.set('cc_streak', s); return s;
   }
-  const streak = () => { const s = store.get('cc_streak', { n: 0, last: null }); const t = dayKey();
-    return (s.last === t || s.last === prevDay(t)) ? s.n : 0; };
+  const streak = () => {
+    const s = store.get('cc_streak', { n: 0, last: null });
+    if (!s || typeof s !== 'object') return 0;
+    const t = dayKey();
+    return (s.last === t || s.last === prevDay(t)) ? (Number(s.n) || 0) : 0;
+  };
   const rankFor = n => n >= 30 ? 'High Roller Chump' : n >= 14 ? 'Coin Collector' : n >= 7 ? 'Street Smart' : n >= 3 ? 'Hustler' : 'Rookie';
   const restricted = () => { const p = profile(); return p && DATA && DATA.states.restricted?.includes(p.state); };
 
@@ -141,13 +177,13 @@
     const nav = [['index.html', 'home', 'Home'], ['school.html', 'school', 'School'], ['casinos.html', 'casinos', 'Casinos'], ['drops.html', 'drops', 'Drops'], ['partner.html#sponsors', 'partner', 'Sponsors & Partners']];
     const cur = k => page === k ? ' aria-current="page"' : '';
     $('#top').innerHTML = `<div class="wrap">
-      <a class="brand" href="index.html" aria-label="Chump Change home"><img src="assets/chimp-head.jpg" alt="" width="40" height="40"><b><span class="c1">CHUMP</span><span class="c2">CHANGE</span></b></a>
+      <a class="brand" href="index.html" aria-label="Chump Change home"><img src="${MASCOT}" alt="" width="40" height="40"><b><span class="c1">CHUMP</span><span class="c2">CHANGE</span></b></a>
       <nav class="topnav" aria-label="Main">${nav.map(([h, k, l]) => `<a href="${h}"${cur(k)}>${l}</a>`).join('')}</nav>
       <a class="me-chip" href="index.html#profile">${p ? `<span class="flame">${FLAME}${s}</span>${esc(p.name)}` : 'Create profile'}</a></div>`;
     $('#bot').innerHTML = `
       <a href="index.html"${cur('home')}>${ICONS.home}<span>Home</span></a>
       <a href="school.html"${cur('school')}>${ICONS.school}<span>School</span></a>
-      <a class="mid" href="drops.html" aria-label="Today's drops"><img src="assets/chimp-head.jpg" alt=""><span>Drops</span></a>
+      <a class="mid" href="drops.html" aria-label="Today's drops"><img src="${MASCOT}" alt=""><span>Drops</span></a>
       <a href="casinos.html"${cur('casinos')}>${ICONS.casinos}<span>Casinos</span></a>
       <a href="index.html#profile"${page === 'profile' ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span>Me</span></a>`;
     $('#foot').innerHTML = `<div class="wrap">
@@ -215,7 +251,7 @@
     for (const d of items) {
       if (d.date !== last) { out += `<div class="day-sep">${prettyDay(d.date)}</div>`; last = d.date; }
       const c = DATA.byId[d.casino]; const [label, cls] = TYPE[d.type] || TYPE.promo;
-      out += `<div class="post ${cls}"><img src="assets/chimp-head.jpg" alt="" width="44" height="44">
+      out += `<div class="post ${cls}"><img src="${MASCOT}" alt="" width="44" height="44">
         <div><div class="who"><b>Chump Bot</b><span class="tag ${d.type === 'spins' ? 'new' : 'sp'}">${label}</span><time>${prettyTime(d.time)} CT</time></div>
         <div class="msg"><h4>${esc(c ? c.name : d.title || 'Drop')}</h4><p>${esc(d.text)}</p>
         ${c && !restricted() && !c.linkDown ? `<a class="pill sm ${c.sponsored ? 'orange' : 'blue'}" href="${esc(c.link)}" target="_blank" rel="${c.sponsored ? 'sponsored ' : ''}noopener" data-claim="${esc(c.id)}">Grab it</a>` : ''}</div></div></div>`;
@@ -266,7 +302,7 @@
     const s = streak(); const today = claimsFor(dayKey()).length; const dailyN = DATA.list.filter(c => c.dailyRating).length;
     const lessons = store.get('cc_lessons', []).length; const blocked = restricted();
     const next = s >= 30 ? 30 : s >= 14 ? 30 : s >= 7 ? 14 : s >= 3 ? 7 : 3;
-    box.innerHTML = `<div class="prof-head"><img class="avatar" src="assets/chimp-head.jpg" alt="">
+    box.innerHTML = `<div class="prof-head"><img class="avatar" src="${MASCOT}" alt="">
         <div><h3>${esc(p.name)}</h3><span class="rank">${rankFor(s)}</span><div class="sub" style="font-size:13px;margin-top:4px">${esc(p.state)} · member since ${esc(p.created)}</div></div></div>
       <div class="stats"><div class="stat"><b>${FLAME}${s}</b><span>day streak</span></div><div class="stat"><b>${today}</b><span>claimed today</span></div><div class="stat"><b>${lessons}/8</b><span>lessons</span></div></div>
       <div style="margin-top:14px;font-size:14px;font-weight:700">Next rank at a ${next}-day streak</div><div class="bar"><i style="width:${Math.min(100, s / next * 100)}%"></i></div>
@@ -437,5 +473,16 @@
   }
 
   /* ---------- boot ---------- */
-  load().then(() => { shell(); pages[document.body.dataset.page]?.(); });
+  load().then(() => {
+    try { shell(); } catch (err) { try { console.error(err); } catch {} }
+    try { pages[document.body.dataset.page]?.(); } catch (err) {
+      try { console.error(err); } catch {}
+      const box = document.getElementById('clist');
+      if (box && !box.querySelector('.cc-row')) box.innerHTML = '<div class="empty">The casino list could not load. Pull down to refresh.</div>';
+    }
+  }).catch(err => {
+    try { console.error(err); } catch {}
+    const box = document.getElementById('clist');
+    if (box) box.innerHTML = '<div class="empty">The casino list could not load. Pull down to refresh.</div>';
+  });
 })();
