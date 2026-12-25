@@ -54,6 +54,12 @@ class BonusPageTests(unittest.TestCase):
         self.assertNotIn('See site', beta)
         self.assertNotIn('5 SC', beta)
 
+    def test_paid_offer_is_not_called_a_signup_bonus(self):
+        self.casinos[0]['w'] = '50 for $10'
+        self.build()
+        self.assertIn('Purchase offer: 50 for $10', self.page('alpha.html'))
+        self.assertNotIn('Signup bonus', self.page('alpha.html'))
+
     def test_dead_referral_falls_back(self):
         self.put('link-health.json', {'links': {'https://a.test/?r=1': {'status': 'dead'}}})
         self.build()
