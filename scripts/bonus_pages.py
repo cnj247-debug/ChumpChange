@@ -83,10 +83,16 @@ def shell(title, description, path, version, body, schema=None):
 '''
 
 
+def is_purchase(text):
+    """'50 for $10' costs money, so it is not a free signup bonus."""
+    return bool(re.search(r'\bfor \$\d', text))
+
+
 def summary(item):
     parts = []
     if item['signup']:
-        parts.append(f"signup bonus: {item['signup']}")
+        label = 'purchase offer' if is_purchase(item['signup']) else 'signup bonus'
+        parts.append(f"{label}: {item['signup']}")
     if item['per_day']:
         parts.append(f"daily bonus: {item['per_day']}")
     return ', '.join(parts)
@@ -110,7 +116,7 @@ def casino_page(item, everyone, health, states, checked, version):
         if known(value):
             facts.append(f'<dt>{esc(label)}</dt><dd>{esc(value)}</dd>')
 
-    fact('Signup bonus', item['signup'])
+    fact('Purchase offer' if is_purchase(item['signup']) else 'Signup bonus', item['signup'])
     fact('Daily bonus', item['per_day'])
     source = re.match(r'https?://(?:www\.)?([^/]+)', str(extra.get('dailySource') or ''))
     if item['per_day'] and source:
