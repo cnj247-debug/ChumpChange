@@ -88,7 +88,7 @@
         signup: (d.w && d.w !== '-') ? d.w : (c.w && c.w !== '-' ? c.w : (c.sc || d.sc ? `${d.sc ?? c.sc} SC` : 'See site')),
         sc: Number(d.sc ?? c.sc ?? 0) || 0,
         dailyRating: rating && rating !== 'None' ? rating : null,
-        dailyAmt: d.dailyAmt || (rating && rating !== 'None' ? `${rating} daily freebie` : null),
+        dailyAmt: d.dailyAmt || (rating && rating !== 'None' ? `${rating === "Med" ? "Medium" : rating} daily freebie` : null),
         dailySc: Number(d.dailySc || 0),
         link, sponsored, linkDown, excluded, inactive,
         added: added[c.id] || null,
@@ -144,7 +144,7 @@
 
   /* ---------- visuals ---------- */
   const COLORS = ['#ff3fb4', '#2d8cff', '#8b3dff', '#ff7a00', '#14b86a', '#e0306b', '#0fb5c9', '#c9a100', '#6b46ff', '#ff4d4d'];
-  const monoColor = id => { let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const a = COLORS[h % COLORS.length], b = COLORS[(h >> 4) % COLORS.length]; return `linear-gradient(135deg,${a},${b === a ? '#22094a' : b})`; };
+  const monoColor = id => { let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const a = COLORS[h % COLORS.length], b = COLORS[(h >>> 4) % COLORS.length]; return `linear-gradient(135deg,${a},${b === a ? '#22094a' : b})`; };
   const initials = n => n.replace(/[^A-Za-z0-9 ]/g, '').split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?';
   const mono = c => `<span class="mono" style="background:${monoColor(c.id)}" aria-hidden="true">${esc(initials(c.name))}</span>`;
   const logoSrc = c => {
@@ -211,7 +211,7 @@
         <p><b>Sweepstakes entertainment only.</b> Play for fun, not for rent money. Need help? Call or text <b>1-800-GAMBLER</b>.</p>
         <p><b>Affiliate disclosure:</b> some links are affiliate or referral links marked Sponsored. We may earn a commission at no cost to you. <a href="partner.html#disclosure">Read the full disclosure</a>.</p>
       </section>
-      <div class="row"><a href="mailto:cassie@chumpchange.win">Contact: Cassie Holifield &middot; cassie@chumpchange.win</a></div>
+      <div class="row"><a href="mailto:cassie@chumpchange.win">Contact: Cassie &middot; cassie@chumpchange.win</a></div>
       <div>Bonuses checked nightly at 1 AM Central${DATA?.updated ? ` &middot; last check ${esc(DATA.updated)}` : ''}. &copy; ${new Date().getFullYear()} Chump Change &middot; December ${new Date().getFullYear()}</div></div>`;
     mountBackToTop();
     const tk = $('#ticker');
@@ -417,8 +417,72 @@
     render();
   };
 
+  /* ---------- drops page ---------- */
+  const dropLink = (c, label) => c && !restricted() && !c.linkDown && !c.inactive
+    ? `<a class="pill sm ${c.sponsored ? 'orange' : 'lime'}" href="${esc(c.link)}" target="_blank" rel="${c.sponsored ? 'sponsored ' : ''}noopener" data-claim="${esc(c.id)}">${label}</a>` : '';
+  const sponsorTag = c => c && c.sponsored ? '<span class="tag sp">Sponsored</span>' : '';
+  const dropName = (d, c) => esc(c ? c.name : d.title || 'Drop');
+  const dropText = d => String(d.text || '').replace(/^Daily login is live:\s*/i, '').replace(/\.$/, '');
+  function ticketHTML(d) {
+    const c = DATA.byId[d.casino]; const [label, cls] = TYPE[d.type] || TYPE.promo;
+    return `<article class="tk ${cls}">
+      ${c ? mono(c) : `<img class="mono" src="${MASCOT}" alt="">`}
+      <div class="tk-body"><div class="tk-meta"><b>${label}</b><time>${prettyTime(d.time)} CT</time></div>
+        <h3>${dropName(d, c)}</h3><p>${esc(dropText(d))}</p>${sponsorTag(c)}</div>
+      <div class="tk-stub">${dropLink(c, 'Grab it') || '<span class="tag lo">Not available</span>'}</div></article>`;
+  }
+  function dropsFeed(items) {
+    if (!items.length) return '<div class="empty">No drops posted yet today. The 1 AM check posts the first batch.</div>';
+    const days = [...new Set(items.map(d => d.date))];
+    const day = k => `<div class="day-sep">${prettyDay(k)}</div>${items.filter(d => d.date === k).map(ticketHTML).join('')}`;
+    const old = items.filter(d => !days.slice(0, 2).includes(d.date));
+    return days.slice(0, 2).map(day).join('') + (old.length ? `<details class="tk-old"><summary>Earlier drops (${old.length})</summary>${days.slice(2).map(k => `<div class="day-sep">${prettyDay(k)}</div>${items.filter(d => d.date === k).map(d => `<div class="tk-line"><b>${dropName(d, DATA.byId[d.casino])}</b><span>${esc(dropText(d))}</span></div>`).join('')}`).join('')}</details>` : '');
+  }
+  const untilReset = () => {
+    const [h, m] = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date()).split(':').map(Number);
+    const left = 1440 - h * 60 - m; return `${Math.floor(left / 60)}h ${left % 60}m`;
+  };
+  function mountPicker(pool) {
+    const reels = $$('#slotReels .dp-reel'), out = $('#slotResult'), btn = $('#slotSpin');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const all = pool(); let busy = false, lastId = '';
+    const face = c => c ? mono(c) : `<img src="${MASCOT}" alt="">`;
+    reels.forEach(r => { r.innerHTML = face(null); });
+    if (restricted()) { btn.disabled = true; out.textContent = 'Claim buttons are off in your state.'; return; }
+    btn.addEventListener('click', () => {
+      if (busy) return;
+      const done = claimsFor(dayKey());
+      const left = pool().filter(c => !done.includes(c.id) && !c.linkDown);
+      if (!left.length) { out.textContent = "You've claimed every one today. Go outside, Chump."; return; }
+      const fresh = left.length > 1 ? left.filter(c => c.id !== lastId) : left;
+      const win = fresh[Math.floor(Math.random() * fresh.length)]; lastId = win.id; busy = true; btn.disabled = true;
+      out.textContent = '';
+      const stop = (r, i) => { r.classList.remove('go'); r.innerHTML = face(win); r.classList.add('hit');
+        if (i < reels.length - 1) return;
+        out.innerHTML = `<div><b>${esc(win.name)}</b><span>${esc(win.dailyAmt)}</span>${sponsorTag(win)}</div>${dropLink(win, 'Claim')}`;
+        btn.textContent = 'Pick another'; btn.disabled = false; busy = false; };
+      reels.forEach((r, i) => {
+        r.classList.remove('hit'); if (calm) return stop(r, i);
+        r.classList.add('go'); let n = i;
+        const t = setInterval(() => { r.innerHTML = face(all[(n += 3) % all.length]); }, 90);
+        setTimeout(() => { clearInterval(t); stop(r, i); }, 700 + i * 350);
+      });
+    });
+  }
+
   pages.drops = () => {
-    $('#feed').innerHTML = feedHTML();
+    const items = [...DATA.drops].sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+    const lead = items.find(d => d.date === items[0]?.date && d.type !== 'daily') || items[0];
+    $('#feed').innerHTML = dropsFeed(items.filter(d => d !== lead));
+    if (lead) {
+      const c = DATA.byId[lead.casino]; const [label] = TYPE[lead.type] || TYPE.promo;
+      $('#dpHeadline').innerHTML = `<div class="tk-meta"><b>${label}</b><time>${prettyDay(lead.date)}, ${prettyTime(lead.time)} CT</time></div>
+        <h2 class="display">${dropName(lead, c)}</h2><p>${esc(dropText(lead))}</p>${dropLink(c, 'Grab this drop')}${sponsorTag(c)}`;
+    } else $('#dpHeadline').hidden = true;
+    const facts = () => { const s = streak(); $('#dpFacts').innerHTML = `<span>Resets in <b>${untilReset()}</b></span>${s ? `<span>${FLAME}<b>${s}</b> day streak</span>` : ''}`; };
+    facts(); setInterval(facts, 30000);
+    mountPicker(() => DATA.list.filter(c => c.dailyRating));
+    let wasDone = null;
     const st = { f: 'all' };
     const render = () => {
       const done = claimsFor(dayKey());
@@ -426,6 +490,9 @@
       const L = all.filter(c => st.f === 'all' || (st.f === 'left' && !done.includes(c.id)) || (st.f === 'High' && c.dailyRating === 'High'));
       const n = all.filter(c => done.includes(c.id)).length;
       $('#clCount').textContent = `${n} / ${all.length}`; $('#clBar').style.width = `${all.length ? n / all.length * 100 : 0}%`;
+      const full = all.length > 0 && n === all.length;
+      if (full && wasDone === false) toast('Clean sweep. Every daily claimed.');
+      wasDone = full; $('#checklist').classList.toggle('full', full); facts();
       const blocked = restricted();
       $('#clList').innerHTML = L.map(c => { const d = done.includes(c.id); return `<div class="cl${d ? ' done' : ''}">
         <input type="checkbox" ${d ? 'checked' : ''} data-tick="${esc(c.id)}" aria-label="Claimed ${esc(c.name)} today">${mono(c)}
