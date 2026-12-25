@@ -22,3 +22,6 @@ The job commits only when a generated file changed. If a step fails, that file i
 - `data/site.json` — the date behind the homepage "Updated today" line, and the GoatCounter site code (`goatcounter`). The nightly job keeps that code when it refreshes the date.
 - `feed.xml` — RSS 2.0 at https://chumpchange.win/feed.xml, one item per Central-time day, for Mailchimp RSS-to-email. Item links point at https://chumpchange.win/.
 - `sitemap.xml` and `robots.txt` — sitemap lastmod follows the same Central date. `robots.txt` is already present and is only created if it is missing.
+
+## Bonus pages
+`scripts/bonus_pages.py` writes one page per casino in `bonus/`, plus an A to Z index. The nightly job rebuilds them from `data/casinos.json` and `data/daily.json`, so do not edit them by hand. A casino needs a signup or daily bonus on file to get a page.

@@ -307,3 +307,21 @@ footer .foot-badges span a{color:#1d0b33}
 .partner-list{margin:10px 0 0 20px;display:grid;gap:6px;color:var(--muted)}
 .partner-list b{color:var(--text)}
 #sponsors,#affiliate-partner,#creators,#legal,#disclosure{scroll-margin-top:76px;margin-top:16px}
+
+/* ---------- bonus pages ---------- */
+.bonus-page{display:grid;gap:16px;padding-top:16px;padding-bottom:24px}
+.bonus-page .card{display:grid;gap:12px;justify-items:start}
+.bonus-page h1{font-size:clamp(28px,7vw,44px)}
+.bonus-page h2{font-size:20px}
+.bonus-lead{font-size:18px;font-weight:700}
+.bonus-page [data-claim-box]{display:grid;gap:10px;justify-items:start}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a,.bonus-page li a,.bonus-more a{color:var(--gold)}
+.bonus-facts{display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:8px 16px}
+.bonus-facts dt{font-weight:700}
+.bonus-facts dd{color:var(--muted);overflow-wrap:anywhere}
+.bonus-links{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px}
+.bonus-links a,.bonus-index a{display:inline-block;padding:6px 0}
+.bonus-index{list-style:none;display:grid;gap:6px;width:100%}
+.bonus-index span{color:var(--muted);display:block;font-size:14px}
+.bonus-more{margin:18px 0;text-align:center}
