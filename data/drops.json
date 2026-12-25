@@ -3,6 +3,638 @@
  "items": [
   {
    "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "coinsbackcasino",
+   "text": "Daily bonus update: Med.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "novig",
+   "text": "New signup bonus: 50 for $10.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "fortunarush",
+   "text": "New signup bonus: 0.50.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "goldenhearts",
+   "text": "Daily bonus update: Low.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "goldenhearts",
+   "text": "New signup bonus: 2.5 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "retrowins",
+   "text": "Daily bonus update: Low.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "retrowins",
+   "text": "New signup bonus: 2.5 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "onyxodds",
+   "text": "Daily bonus update: None.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "onyxodds",
+   "text": "New signup bonus: 50 for $10.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "peakplay",
+   "text": "Daily bonus update: None.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "peakplay",
+   "text": "New signup bonus: 2 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "reelzappy",
+   "text": "Daily bonus update: Low.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "sweetsweeps",
+   "text": "Daily bonus update: None.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "sweetsweeps",
+   "text": "New signup bonus: 1 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "ace",
+   "text": "Daily bonus update: Low.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "ace",
+   "text": "New signup bonus: 2.5 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "fliff",
+   "text": "Daily bonus update: High.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "fliff",
+   "text": "New signup bonus: 1 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "thrillz",
+   "text": "Daily bonus update: None.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "thrillz",
+   "text": "New signup bonus: 2 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "globalpoker",
+   "text": "Daily bonus update: Low.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "globalpoker",
+   "text": "New signup bonus: 5 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "polycasino",
+   "text": "Daily bonus update: Med.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "americanluck",
+   "text": "Daily bonus update: High.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "americanluck",
+   "text": "New signup bonus: 6 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "winbonanza",
+   "text": "Daily bonus update: High.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "winbonanza",
+   "text": "New signup bonus: 2 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "taosweeps",
+   "text": "Daily bonus update: Low.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "taosweeps",
+   "text": "New signup bonus: 1.2 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "high5",
+   "text": "Daily bonus update: Low.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "high5",
+   "text": "New signup bonus: 5 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "luckybitsvegas",
+   "text": "Daily bonus update: Low.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "luckybitsvegas",
+   "text": "New signup bonus: 2 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "luckparty",
+   "text": "Daily bonus update: High.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "luckparty",
+   "text": "New signup bonus: 2 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "acornfun",
+   "text": "Daily bonus update: None.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "acornfun",
+   "text": "New signup bonus: 0.3 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "moozi",
+   "text": "Daily bonus update: High.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "moozi",
+   "text": "New signup bonus: 1 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "coinsroyale",
+   "text": "Daily bonus update: Low.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "coinsroyale",
+   "text": "New signup bonus: 1 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "lunaland",
+   "text": "Daily bonus update: Low.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "lunaland",
+   "text": "New signup bonus: 3 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "blitzmania",
+   "text": "Daily bonus update: High.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "blitzmania",
+   "text": "New signup bonus: 2 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "rubysweeps",
+   "text": "Daily bonus update: Med.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "rubysweeps",
+   "text": "New signup bonus: 10 Emeralds.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "betr",
+   "text": "Daily bonus update: None.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "betr",
+   "text": "New signup bonus: $10 Bonus.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "spinpals",
+   "text": "Daily bonus update: Med.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "spinpals",
+   "text": "New signup bonus: 3 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "sorceryreels",
+   "text": "Daily bonus update: Low.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "sorceryreels",
+   "text": "New signup bonus: 0.4 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "clash5",
+   "text": "Daily bonus update: None.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "legacyarcade",
+   "text": "Daily bonus update: None.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "sidepot",
+   "text": "Daily bonus update: Med.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "sidepot",
+   "text": "New signup bonus: 1 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "scrooge",
+   "text": "Daily bonus update: Low.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "scrooge",
+   "text": "New signup bonus: 2.5 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "chanced",
+   "text": "Daily bonus update: Med.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "chanced",
+   "text": "New signup bonus: 2 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "punt",
+   "text": "Daily bonus update: Med.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "punt",
+   "text": "New signup bonus: 2 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "spindoo",
+   "text": "Daily bonus update: Low.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "spindoo",
+   "text": "New signup bonus: 2 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "victoryrush",
+   "text": "Daily bonus update: None.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "victoryrush",
+   "text": "New signup bonus: 3 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "yayz",
+   "text": "Daily bonus update: High.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "yayz",
+   "text": "New signup bonus: 5 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "bigpirate",
+   "text": "Daily bonus update: None.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "bigpirate",
+   "text": "New signup bonus: 2 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "yotta",
+   "text": "Daily bonus update: Low.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "yotta",
+   "text": "New signup bonus: 0.1 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "goldmachine",
+   "text": "Daily bonus update: Med.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "goldmachine",
+   "text": "New signup bonus: 1 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "spinsaga",
+   "text": "Daily bonus update: Low.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "spinsaga",
+   "text": "New signup bonus: 0.5 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "daily",
+   "casino": "sheesh",
+   "text": "Daily bonus update: Med.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
+   "time": "14:21",
+   "type": "nodeposit",
+   "casino": "sheesh",
+   "text": "New signup bonus: 2.5 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-25",
    "time": "08:25",
    "type": "spins",
    "casino": "fortunewins",
