@@ -814,8 +814,8 @@
  {
   "id": "fortunarush",
   "n": "FortunaRush",
-  "sc": 1.2,
-  "w": "1.2 SC",
+  "sc": 0,
+  "w": "0.50",
   "t": "B",
   "daily": "Med",
   "speed": "Normal",

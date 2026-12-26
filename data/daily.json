@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "source": "sweepsgrail.com",
  "casinos": [
   {
@@ -390,7 +390,7 @@
   {
    "id": "fortunarush",
    "daily": "Med",
-   "w": "1.2 SC",
+   "w": "0.50",
    "sc": 1.2,
    "dailyAmt": "Streak up to 0.2 SC",
    "dailyManual": true,
@@ -873,6 +873,14 @@
   }
  ],
  "changes": [
+  {
+   "id": "fortunarush",
+   "n": "FortunaRush",
+   "field": "signup",
+   "from": "1.2 SC",
+   "to": "0.50",
+   "day": "2026-12-26"
+  },
   {
    "id": "coinsbackcasino",
    "n": "CoinsBack Casino",
