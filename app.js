@@ -176,18 +176,18 @@
   function shell() {
     const page = document.body.dataset.page;
     const p = profile(); const s = streak();
-    const nav = [['index.html', 'home', 'Home'], ['school.html', 'school', 'School'], ['casinos.html', 'casinos', 'Casinos'], ['drops.html', 'drops', 'Drops'], ['partner.html#sponsors', 'partner', 'Sponsors & Partners']];
+    const nav = [['/', 'home', 'Home'], ['school.html', 'school', 'School'], ['casinos.html', 'casinos', 'Casinos'], ['drops.html', 'drops', 'Drops'], ['partner.html#sponsors', 'partner', 'Sponsors & Partners']];
     const cur = k => page === k ? ' aria-current="page"' : '';
     $('#top').innerHTML = `<div class="wrap">
-      <a class="brand" href="index.html" aria-label="Chump Change home"><img src="${MASCOT}" alt="" width="40" height="40"><b><span class="c1">CHUMP</span><span class="c2">CHANGE</span></b></a>
+      <a class="brand" href="/" aria-label="Chump Change home"><img src="${MASCOT}" alt="" width="40" height="40"><b><span class="c1">CHUMP</span><span class="c2">CHANGE</span></b></a>
       <nav class="topnav" aria-label="Main">${nav.map(([h, k, l]) => `<a href="${h}"${cur(k)}>${l}</a>`).join('')}</nav>
-      <a class="me-chip" href="index.html#profile">${p ? `<span class="flame">${FLAME}${s}</span>${esc(p.name)}` : 'Create profile'}</a></div>`;
+      <a class="me-chip" href="/#profile">${p ? `<span class="flame">${FLAME}${s}</span>${esc(p.name)}` : 'Create profile'}</a></div>`;
     $('#bot').innerHTML = `
-      <a href="index.html"${cur('home')}>${ICONS.home}<span>Home</span></a>
+      <a href="/"${cur('home')}>${ICONS.home}<span>Home</span></a>
       <a href="school.html"${cur('school')}>${ICONS.school}<span>School</span></a>
       <a class="mid" href="drops.html" aria-label="Today's drops"><img src="${MASCOT}" alt=""><span>Drops</span></a>
       <a href="casinos.html"${cur('casinos')}>${ICONS.casinos}<span>Casinos</span></a>
-      <a href="index.html#profile"${page === 'profile' ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span>Me</span></a>`;
+      <a href="/#profile"${page === 'profile' ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span>Me</span></a>`;
     $('#foot').innerHTML = `<div class="wrap">
       <div><b>Chump Change</b> is an independent directory of free sweepstakes casino offers. We're not a casino and never handle your money or coins. Many links are affiliate or invite links marked <b>Sponsored</b>; we may earn a commission at no cost to you. It never changes the bonus you get.</div>
       <div class="row"><a class="tg" href="${TG}" target="_blank" rel="noopener">Join the Telegram for drops</a></div>
@@ -212,7 +212,7 @@
         <p><b>Affiliate disclosure:</b> some links are affiliate or referral links marked Sponsored. We may earn a commission at no cost to you. <a href="partner.html#disclosure">Read the full disclosure</a>.</p>
       </section>
       <div class="row"><a href="mailto:cassie@chumpchange.win">Contact: Cassie &middot; cassie@chumpchange.win</a></div>
-      <div>Bonuses checked nightly at 1 AM Central${DATA?.updated ? ` &middot; last check ${esc(DATA.updated)}` : ''}. &copy; ${new Date().getFullYear()} Chump Change &middot; December ${new Date().getFullYear()}</div></div>`;
+      <div>Bonuses checked nightly at 1 AM Central${DATA?.updated ? ` &middot; last check ${esc(DATA.updated)}` : ''}. &copy; ${new Date().getFullYear()} Chump Change &middot; ${new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: TZ })}</div></div>`;
     mountBackToTop();
     const tk = $('#ticker');
     if (tk && DATA) {
@@ -255,7 +255,7 @@
       const c = DATA.byId[d.casino]; const [label, cls] = TYPE[d.type] || TYPE.promo;
       out += `<div class="post ${cls}"><img src="${MASCOT}" alt="" width="44" height="44">
         <div><div class="who"><b>Chump Bot</b><span class="tag ${d.type === 'spins' ? 'new' : 'sp'}">${label}</span><time>${prettyTime(d.time)} CT</time></div>
-        <div class="msg"><h4>${esc(c ? c.name : d.title || 'Drop')}</h4><p>${esc(d.text)}</p>
+        <div class="msg"><h3>${esc(c ? c.name : d.title || 'Drop')}</h3><p>${esc(d.text)}</p>
         ${c && !restricted() && !c.linkDown ? `<a class="pill sm ${c.sponsored ? 'orange' : 'blue'}" href="${esc(c.link)}" target="_blank" rel="${c.sponsored ? 'sponsored ' : ''}noopener" data-claim="${esc(c.id)}">Grab it</a>` : ''}</div></div></div>`;
     }
     return out;
