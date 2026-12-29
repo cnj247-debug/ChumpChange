@@ -38,6 +38,7 @@ SITEMAP_PAGES = [
     f'{SITE}/',
     f'{SITE}/casinos.html',
     f'{SITE}/drops.html',
+    f'{SITE}/bonus-links.html',
     f'{SITE}/school.html',
     f'{SITE}/partner.html',
     f'{SITE}/privacy.html',
