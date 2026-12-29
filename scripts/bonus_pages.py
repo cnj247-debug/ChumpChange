@@ -160,8 +160,17 @@ def index_page(items, checked, version):
     body = f'''<nav class="crumbs" aria-label="Breadcrumb"><a href="casinos.html">Casinos</a> / Bonuses</nav>
 <section class="card glow"><h1 class="display grad-gold">Casino bonuses A to Z</h1><p class="sub">Signup and daily bonuses for {len(items)} sweepstakes casinos.{date}</p></section>
 <section class="card"><ul class="bonus-index">{rows}</ul></section>'''
-    return shell('Sweepstakes Casino Bonuses A to Z | Chump Change',
-                 f'Signup and daily bonuses for {len(items)} sweepstakes casinos, one page each. 18+.', '', version, body)
+    title = 'Sweepstakes Casino Bonuses A to Z | Chump Change'
+    text = f'Signup and daily bonuses for {len(items)} sweepstakes casinos, one page each. 18+.'
+    schema = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'CollectionPage', 'name': title, 'description': text, 'url': f'{SITE}/{FOLDER}/',
+         'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(items), 'itemListElement': [
+             {'@type': 'ListItem', 'position': n, 'name': i['name'], 'url': f"{SITE}/{FOLDER}/{i['id']}.html"}
+             for n, i in enumerate(items, 1)]}},
+        {'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Casinos', 'item': f'{SITE}/casinos.html'},
+            {'@type': 'ListItem', 'position': 2, 'name': 'Bonuses', 'item': f'{SITE}/{FOLDER}/'}]}]}
+    return shell(title, text, '', version, body, schema)
 
 
 def build(root, daily, excluded, write):
