@@ -46,7 +46,7 @@
   "id": "zula",
   "n": "Zula Casino",
   "sc": 10,
-  "w": "10 SC",
+  "w": "120,000 GC + 10 SC",
   "t": "A",
   "daily": "High",
   "speed": "Normal",
@@ -61,8 +61,9 @@
   "loc": "USA - Delaware",
   "isNew": false,
   "url": "https://www.zulacasino.com",
-  "note": "Instant free credit on phone & email verify.",
-  "affiliate": "https://www.zulacasino.com/signup/0b0b5410-6b88-4a01-bf59-7e5f019ef0ed"
+  "note": "Instant free credit on phone & email verify. 2,500+ games.",
+  "affiliate": "https://www.zulacasino.com/signup/0b0b5410-6b88-4a01-bf59-7e5f019ef0ed",
+  "pin": 2
  },
  {
   "id": "acebet",
@@ -90,7 +91,7 @@
   "id": "sportzino",
   "n": "Sportzino",
   "sc": 7,
-  "w": "7 SC",
+  "w": "170,000 GC + 7 SC",
   "t": "A",
   "daily": "High",
   "speed": "Normal",
@@ -105,7 +106,8 @@
   "loc": "USA - Delaware",
   "isNew": false,
   "url": "https://sportzino.com",
-  "note": "Sports picks & slots social sweepstakes."
+  "note": "Sports picks & slots social sweepstakes. 1,900+ games & 40+ sports.",
+  "pin": 3
  },
  {
   "id": "luckylandcasino",
@@ -1185,7 +1187,7 @@
   "id": "fortunewins",
   "n": "Fortune Wins",
   "sc": 0,
-  "w": "Up to 7,700 FC",
+  "w": "630,000 GC + 1,000 FC (Day 1); 3M GC + 3K FC (Week 1) + 20 Free Spins",
   "t": "B",
   "daily": "High",
   "speed": "Normal",
@@ -1200,7 +1202,7 @@
   "loc": "USA - Delaware",
   "isNew": false,
   "url": "https://fortunewins.com",
-  "note": "First week: up to 3M Gold Coins + 7,700 Fortune Coins + 20 free spins, no purchase needed. Day 1: up to 700K GC + 5,700 FC. Redeem from 5,000 FC ($50).",
+  "note": "Welcome bonus: 630,000 GC + 1,000 FC (Day 1); 3M GC + 3K FC (Week 1) + 20 Free Spins. 2,000+ games. Redeem from 5,000 FC ($50).",
   "affiliate": "https://track.fortunecoins.fun/click?o=1&a=102659&c=16",
   "pin": 1,
   "extraInvites": [
@@ -1293,8 +1295,8 @@
  {
   "id": "yaycasino",
   "n": "Yay Casino",
-  "sc": 0,
-  "w": "Up to 12 SC + 120K GC",
+  "sc": 8,
+  "w": "80,000 GC + 8 SC + 20 Free Spins",
   "t": "B",
   "daily": "Med",
   "speed": "Normal",
@@ -1309,8 +1311,9 @@
   "loc": "",
   "isNew": true,
   "url": "https://www.yaycasino.com",
-  "note": "Welcome pack plus a daily login bonus. 50 SC minimum to redeem.",
-  "affiliate": "https://www.yaycasino.com/signup/5a77d5d8-6992-4fbb-900e-9f195de2de12"
+  "note": "Welcome pack plus a daily login bonus. 50 SC minimum to redeem. 1,800+ games.",
+  "affiliate": "https://www.yaycasino.com/signup/5a77d5d8-6992-4fbb-900e-9f195de2de12",
+  "pin": 4
  },
  {
   "id": "newluck",
@@ -1403,7 +1406,8 @@
   "id": "reelzappy",
   "n": "Reel Zappy",
   "url": "https://reelzappy.com",
-  "daily": "Low"
+  "daily": "Low",
+  "pin": 7
  },
  {
   "id": "sweetsweeps",
@@ -1456,8 +1460,10 @@
   "n": "American Luck",
   "url": "https://americanluck.com",
   "daily": "High",
-  "w": "6 SC",
-  "sc": 6.0
+  "w": "70,000 GC + 6 SC",
+  "sc": 6.0,
+  "pin": 5,
+  "note": "1,500+ games."
  },
  {
   "id": "winbonanza",
@@ -1493,11 +1499,13 @@
  },
  {
   "id": "luckparty",
-  "n": "LuckParty",
+  "n": "Luck Party",
   "url": "https://luckparty.com",
   "daily": "High",
-  "w": "2 SC",
-  "sc": 2.0
+  "w": "200,000 GC + 20 SC",
+  "sc": 20.0,
+  "pin": 6,
+  "note": "1,000+ games."
  },
  {
   "id": "acornfun",

@@ -14,7 +14,7 @@
   {
    "id": "zula",
    "daily": "High",
-   "w": "10 SC",
+   "w": "120,000 GC + 10 SC",
    "sc": 10.0,
    "dailyAmt": "1 SC + 10K GC",
    "dailyManual": true,
@@ -36,7 +36,7 @@
   {
    "id": "sportzino",
    "daily": "High",
-   "w": "7 SC",
+   "w": "170,000 GC + 7 SC",
    "sc": 7.0,
    "dailyAmt": "1 SC + 20K GC, streak",
    "dailyManual": true,
@@ -563,7 +563,7 @@
   {
    "id": "fortunewins",
    "daily": "High",
-   "w": "3,000 FC",
+   "w": "630,000 GC + 1,000 FC (Day 1); 3M GC + 3K FC (Week 1) + 20 Free Spins",
    "sc": 0,
    "dailyAmt": "50 FC + 150K GC",
    "dailyManual": true,
@@ -614,8 +614,8 @@
   {
    "id": "yaycasino",
    "daily": "Med",
-   "w": "2 SC",
-   "sc": 2.0,
+   "w": "80,000 GC + 8 SC + 20 Free Spins",
+   "sc": 8.0,
    "dailyAmt": "1 SC + 10K GC",
    "dailyManual": true,
    "dailySc": 1.0,
@@ -706,7 +706,7 @@
   {
    "id": "americanluck",
    "daily": "High",
-   "w": "6 SC",
+   "w": "70,000 GC + 6 SC",
    "sc": 6.0
   },
   {
@@ -736,8 +736,8 @@
   {
    "id": "luckparty",
    "daily": "High",
-   "w": "2 SC",
-   "sc": 2.0
+   "w": "200,000 GC + 20 SC",
+   "sc": 20.0
   },
   {
    "id": "acornfun",
