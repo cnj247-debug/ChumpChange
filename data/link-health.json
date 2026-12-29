@@ -97,12 +97,12 @@
    "status": "ok"
   },
   "https://globalpoker.com": {
-   "detail": "HTTP 200",
-   "status": "ok"
-  },
-  "https://high5casino.com": {
    "detail": "HTTP 403",
    "status": "blocked"
+  },
+  "https://high5casino.com": {
+   "detail": "HTTP 200",
+   "status": "ok"
   },
   "https://jackpotgo.com": {
    "detail": "HTTP 200",
@@ -229,8 +229,8 @@
    "status": "ok"
   },
   "https://sidepot.us": {
-   "detail": "HTTP 200",
-   "status": "ok"
+   "detail": "HTTP 403",
+   "status": "blocked"
   },
   "https://slothub.us": {
    "detail": "HTTP 200",
@@ -292,7 +292,31 @@
    "detail": "HTTP 200",
    "status": "ok"
   },
+  "https://track.americanluck.com/click?o=7&a=102659": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
   "https://track.fortunecoins.fun/click?o=1&a=102659&c=16": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://track.fortunecoins.fun/click?o=11&a=102659": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://track.luckparty.com/click?o=8&a=102659": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://track.sportzino.fun/click?o=2&a=102659": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://track.yaycasino.fun/click?o=5&a=102659": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://track.zulacasino.fun/click?o=3&a=102659": {
    "detail": "HTTP 200",
    "status": "ok"
   },
@@ -321,8 +345,8 @@
    "status": "ok"
   },
   "https://www.babacasino.com": {
-   "detail": "HTTP 200",
-   "status": "ok"
+   "detail": "HTTP 403",
+   "status": "blocked"
   },
   "https://www.betr.app": {
    "detail": "HTTP 200",
@@ -341,8 +365,8 @@
    "status": "ok"
   },
   "https://www.chumbacasino.com": {
-   "detail": "HTTP 200",
-   "status": "ok"
+   "detail": "HTTP 403",
+   "status": "blocked"
   },
   "https://www.clash5.com": {
    "detail": "HTTP 200",
@@ -397,8 +421,8 @@
    "status": "ok"
   },
   "https://www.luckylandcasino.com": {
-   "detail": "HTTP 200",
-   "status": "ok"
+   "detail": "HTTP 403",
+   "status": "blocked"
   },
   "https://www.mcluck.com": {
    "detail": "HTTP 200",
@@ -472,10 +496,6 @@
    "detail": "HTTP 200",
    "status": "ok"
   },
-  "https://www.yaycasino.com/signup/5a77d5d8-6992-4fbb-900e-9f195de2de12": {
-   "detail": "HTTP 200",
-   "status": "ok"
-  },
   "https://www.yayz.com": {
    "detail": "HTTP 200",
    "status": "ok"
@@ -484,14 +504,10 @@
    "detail": "HTTP 200",
    "status": "ok"
   },
-  "https://www.zulacasino.com/signup/0b0b5410-6b88-4a01-bf59-7e5f019ef0ed": {
-   "detail": "HTTP 200",
-   "status": "ok"
-  },
   "https://zumbacards.com": {
    "detail": "HTTP 307",
    "status": "ok"
   }
  },
- "updated": "2026-12-28"
+ "updated": "2026-12-29"
 }
