@@ -3,6 +3,30 @@
  "items": [
   {
    "date": "2026-12-28",
+   "time": "18:00",
+   "type": "daily",
+   "casino": "shuffle",
+   "text": "Daily login is live: 0.3 SC, 7-day streak.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-28",
+   "time": "18:00",
+   "type": "daily",
+   "casino": "jackpotgo",
+   "text": "Daily login is live: 0.3-2 SC streak.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-28",
+   "time": "18:00",
+   "type": "daily",
+   "casino": "zula",
+   "text": "Daily login is live: 1 SC + 10K GC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-28",
    "time": "11:24",
    "type": "spins",
    "casino": "fortunewins",
