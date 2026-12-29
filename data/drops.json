@@ -3,6 +3,30 @@
  "items": [
   {
    "date": "2026-12-28",
+   "time": "20:07",
+   "type": "daily",
+   "casino": "rebet",
+   "text": "Daily login is live: 1 SC (low balance).",
+   "auto": true
+  },
+  {
+   "date": "2026-12-28",
+   "time": "20:07",
+   "type": "daily",
+   "casino": "legendz",
+   "text": "Daily login is live: 10 spins, up to 1.5 SC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-28",
+   "time": "20:07",
+   "type": "daily",
+   "casino": "crowncoins",
+   "text": "Daily login is live: Streak, 2.8 SC/week.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-28",
    "time": "18:00",
    "type": "daily",
    "casino": "shuffle",
