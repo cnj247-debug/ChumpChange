@@ -20,6 +20,8 @@
   const TG = 'https://t.me/chumpchange_win';
   const BREVO = 'https://e62230fb.sibforms.com/v2/serve/MUIFANHfSfizc7D9NFluEH9bFm5YSnXITM5FRcqjB9JdY8ki7xVSRFh3FGB6RMDr4cEyXQ3T0xU-sfXHdj-wSQYSJ3otkeS76JOMXbZxzI1zhUhx7SQHSzrRo8zdcLSb8VOLTqw9JXjVkhfG7ncu473vAl3vzsq6Yg9Qe8Rf70VQfnLGcqhK_zRKJs_KoAwIxwCmhHb4GKE1gujlHQ==';
 
+  const WEB3FORMS_ACCESS_KEY = 'd1441073-8a82-40c2-aadf-cfe22c32caed'; // Public Web3Forms form key
+
   /* ---------- storage (safe) ---------- */
   const mem = {};
   const store = {
@@ -284,20 +286,58 @@
           <div class="field"><label for="pfName">Nickname</label><input id="pfName" maxlength="24" placeholder="BigChump" autocomplete="nickname" required></div>
           <div class="field"><label for="pfEmail">Email</label><input id="pfEmail" type="email" placeholder="you@email.com" autocomplete="email" required></div>
           <div class="field"><label for="pfState">Your state</label><select id="pfState" required><option value="">Choose your state</option>${opts.map(s => `<option>${s}</option>`).join('')}</select></div>
+          <input type="checkbox" id="pfBotcheck" name="botcheck" style="display: none;" tabindex="-1" aria-hidden="true">
           <label class="check"><input type="checkbox" id="pfAge" required> I'm 18+ (21+ where required) and I'll play for fun.</label>
           <div class="err" id="pfErr" role="alert"></div>
           <button class="pill lime block" type="submit">Create my free profile</button>
           <p class="fine">We'll email daily drops. Unsubscribe anytime. Your streak saves on this device.</p>
         </form>`;
-      $('#profForm').addEventListener('submit', e => {
+      let sending = false;
+      const form = $('#profForm');
+      form.addEventListener('submit', async e => {
         e.preventDefault();
-        const name = $('#pfName').value.trim(), email = $('#pfEmail').value.trim(), state = $('#pfState').value, age = $('#pfAge').checked;
+        if (sending) return;
+        const name = $('#pfName', form).value.trim(), email = $('#pfEmail', form).value.trim(), state = $('#pfState', form).value, age = $('#pfAge', form).checked;
         const err = !name ? 'Pick a nickname.' : !/^\S+@\S+\.\S+$/.test(email) ? 'That email looks off.' : !state ? 'Choose your state so we only show casinos that work for you.' : !age ? 'You need to be 18+ (21+ where required).' : '';
-        $('#pfErr').textContent = err; if (err) return;
-        store.set('cc_profile', { name, email, state, created: dayKey() });
+        $('#pfErr', form).textContent = err; if (err) return;
+        const button = $('button[type="submit"]', form);
+        sending = true;
+        button.disabled = true;
         const fd = new FormData(); fd.append('EMAIL', email); fd.append('FIRSTNAME', name); fd.append('email_address_check', ''); fd.append('locale', 'en');
-        fetch(BREVO, { method: 'POST', body: fd, mode: 'no-cors' }).catch(() => {});
-        shell(); renderProfile(); toast(`Welcome to the crew, ${name}.`);
+        const confirmed = async (url, options) => {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 20000);
+          try {
+            const response = await fetch(url, { ...options, signal: controller.signal });
+            if (!response.ok || response.type === 'opaque') return false;
+            const data = await response.json();
+            return !!data && (data.success === true || (url !== 'https://api.web3forms.com/submit' && data.success === 'true'));
+          } catch { return false; }
+          finally { clearTimeout(timer); }
+        };
+        const results = await Promise.all([
+          confirmed(BREVO + '?isAjax=1', { method: 'POST', body: fd, mode: 'cors' }),
+          confirmed('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              access_key: WEB3FORMS_ACCESS_KEY,
+              subject: 'New Chump Change signup',
+              name,
+              email,
+              page: location.origin + location.pathname,
+              botcheck: $('#pfBotcheck', form).checked
+            })
+          })
+        ]);
+        if (results.some(Boolean)) {
+          store.set('cc_profile', { name, email, state, created: dayKey() });
+          shell(); renderProfile(); toast(`Welcome to the crew, ${name}.`);
+        } else {
+          $('#pfErr', form).textContent = 'We could not confirm your signup. Please try again.';
+          sending = false;
+          button.disabled = false;
+        }
       });
       return;
     }
