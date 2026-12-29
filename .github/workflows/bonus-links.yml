@@ -1,0 +1,41 @@
+name: Collect bonus links
+# Checks the casinos' own promotions pages and official public channels several
+# times a day, then updates data/bonus-links.json and bonus-links.html.
+# Times are Central (UTC-6 in winter; an hour later on the clock in summer).
+on:
+  schedule:
+    - cron: '30 12 * * *'  # 6:30 AM Central
+    - cron: '30 16 * * *'  # 10:30 AM Central
+    - cron: '30 20 * * *'  # 2:30 PM Central
+    - cron: '30 23 * * *'  # 5:30 PM Central
+    - cron: '30 3 * * *'   # 9:30 PM Central
+  workflow_dispatch:
+permissions:
+  contents: write
+# Same group as the nightly refresh and the daytime drops, so these jobs never
+# commit at the same time.
+concurrency:
+  group: daily-bonuses-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Collect bonus links and rebuild the page
+        run: python scripts/collect_bonus_links.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add data/bonus-links.json bonus-links.html
+          git diff --cached --quiet && { echo "No bonus link changes"; exit 0; }
+          git commit -m "Bonus links for $(TZ=America/Chicago date '+%F %H:%M') Central"
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep 3; done
+          exit 1
