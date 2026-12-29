@@ -1,0 +1,88 @@
+{
+ "_comment": "Sources the bonus-link collector checks. Add a casino by copying a block. type is 'promo_pages' (the casino's own promotions page; only promos that state an end date or time are kept) or 'telegram_codes' (a public t.me/s/ channel preview that posts bonus codes). allowedHosts lists the domains a bonus link may point to. enabled false turns a source off.",
+ "sources": [
+  {
+   "id": "fortunewins-promotions",
+   "casino": "fortunewins",
+   "type": "promo_pages",
+   "url": "https://fortunewins.com/promotions",
+   "allowedHosts": [
+    "fortunewins.com"
+   ],
+   "enabled": true
+  },
+  {
+   "id": "zula-promotions",
+   "casino": "zula",
+   "type": "promo_pages",
+   "url": "https://www.zulacasino.com/promotions",
+   "allowedHosts": [
+    "zulacasino.com"
+   ],
+   "enabled": true
+  },
+  {
+   "id": "sportzino-promotions",
+   "casino": "sportzino",
+   "type": "promo_pages",
+   "url": "https://sportzino.com/promotions",
+   "allowedHosts": [
+    "sportzino.com"
+   ],
+   "enabled": true
+  },
+  {
+   "id": "yaycasino-promotions",
+   "casino": "yaycasino",
+   "type": "promo_pages",
+   "url": "https://www.yaycasino.com/promotions",
+   "allowedHosts": [
+    "yaycasino.com"
+   ],
+   "enabled": true
+  },
+  {
+   "id": "reelzappy-promotions",
+   "casino": "reelzappy",
+   "type": "promo_pages",
+   "url": "https://reelzappy.com/promotions",
+   "allowedHosts": [
+    "reelzappy.com"
+   ],
+   "enabled": true
+  },
+  {
+   "id": "americanluck-promotions",
+   "casino": "americanluck",
+   "type": "promo_pages",
+   "url": "https://americanluck.com/promotions",
+   "allowedHosts": [
+    "americanluck.com"
+   ],
+   "enabled": true
+  },
+  {
+   "id": "luckparty-promotions",
+   "casino": "luckparty",
+   "type": "promo_pages",
+   "url": "https://luckparty.com/promotions",
+   "allowedHosts": [
+    "luckparty.com"
+   ],
+   "enabled": true
+  },
+  {
+   "id": "shuffle-telegram",
+   "casino": "shuffle",
+   "type": "telegram_codes",
+   "url": "https://t.me/s/shuffleus",
+   "channel": "shuffleus",
+   "allowedHosts": [
+    "t.me",
+    "shuffle.us"
+   ],
+   "keepHours": 48,
+   "enabled": false
+  }
+ ]
+}
