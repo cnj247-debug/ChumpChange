@@ -176,7 +176,7 @@
   function shell() {
     const page = document.body.dataset.page;
     const p = profile(); const s = streak();
-    const nav = [['/', 'home', 'Home'], ['school.html', 'school', 'School'], ['casinos.html', 'casinos', 'Casinos'], ['drops.html', 'drops', 'Drops'], ['partner.html#sponsors', 'partner', 'Sponsors & Partners']];
+    const nav = [['/', 'home', 'Home'], ['school.html', 'school', 'School'], ['casinos.html', 'casinos', 'Casinos'], ['drops.html', 'drops', 'Drops'], ['bonus-links.html', 'bonuslinks', 'Bonus Links'], ['partner.html#sponsors', 'partner', 'Sponsors & Partners']];
     const cur = k => page === k ? ' aria-current="page"' : '';
     $('#top').innerHTML = `<div class="wrap">
       <a class="brand" href="/" aria-label="Chump Change home"><img src="${MASCOT}" alt="" width="40" height="40"><b><span class="c1">CHUMP</span><span class="c2">CHANGE</span></b></a>
@@ -526,6 +526,11 @@
   };
 
   /* Bonus pages are static. Hide the claim button when the visitor's saved state is restricted. */
+  pages.bonuslinks = () => {
+    if (!restricted()) return;
+    for (const box of $$('[data-claim-box]')) box.innerHTML = '<span class="tag lo">Not in your state</span>';
+  };
+
   pages.bonus = () => {
     const box = $('[data-claim-box]');
     if (box && restricted()) box.innerHTML = '<span class="tag lo">Not in your state</span>';

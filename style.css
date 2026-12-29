@@ -382,3 +382,18 @@ footer .foot-badges span a{color:#1d0b33}
 .drops-grid>*,.dp-top>*{min-width:0;margin-top:0}
 @media(min-width:760px){.dp-hero::before{background:linear-gradient(90deg,#3a0f7c 58%,rgba(58,15,124,.45) 74%,transparent 90%)}}
 @media(max-width:360px){.tk{grid-template-columns:1fr auto;gap:10px}.tk>.mono{display:none}.dp-check .cl{grid-template-columns:auto 1fr auto}.dp-check .cl .mono{display:none}}
+
+/* Bonus links page */
+.bl-list{display:grid;gap:14px}
+.bl-item{display:grid;gap:10px;justify-items:start}
+.bl-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bl-head h2{font-size:20px}
+.bl-text{font-size:16px;overflow-wrap:anywhere}
+.bl-code{font-size:18px}
+.bl-code b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:1px;color:var(--gold);user-select:all}
+.bl-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.bl-meta a{color:var(--gold)}
+.bl-actions{display:flex;flex-wrap:wrap;gap:10px}
+.bl-sp{font-size:13px}
+.bl-empty p{margin:6px 0}
+@media(min-width:860px){.bl-list{grid-template-columns:1fr 1fr}.bl-empty{grid-column:1/-1}}
