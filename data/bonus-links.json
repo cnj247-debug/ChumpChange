@@ -1,83 +1,81 @@
 {
- "updated": "2026-12-29T05:17-06:00",
+ "updated": "2026-12-29T14:18-06:00",
  "sources": {
-  "fortunewins-promotions": "ok: 1 item(s)",
-  "zula-promotions": "ok: 2 item(s)",
-  "sportzino-promotions": "ok: 1 item(s)",
+  "fortunewins-promotions": "ok: 0 item(s)",
+  "zula-promotions": "ok: 3 item(s)",
+  "sportzino-promotions": "ok: 0 item(s)",
   "yaycasino-promotions": "ok: 2 item(s)",
   "reelzappy-promotions": "ok: 1 item(s)",
   "americanluck-promotions": "ok: 0 item(s)",
-  "luckparty-promotions": "ok: 0 item(s)",
+  "luckparty-promotions": "ok: 1 item(s)",
   "manual": "0 item(s)"
  },
  "items": [
   {
-   "casino": "fortunewins",
-   "kind": "promo",
-   "text": "Lucky Number Challenge",
-   "link": "https://fortunewins.com/promotions/promo/lucky-number-challenge",
-   "source": "https://fortunewins.com/promotions",
-   "sourceId": "fortunewins-promotions",
-   "found": "2026-12-29T04:46-06:00",
-   "expires": {
-    "at": "2026-12-29T10:59:00-05:00"
-   },
-   "expiresText": "ends on Dec 29 at 10:59 AM EST",
-   "prize": "total prize pool for this challenge is an exciting GC 60,000,000 + FC 300,000"
-  },
-  {
    "casino": "zula",
    "kind": "promo",
-   "text": "Frosted Fortune Tournament",
-   "link": "https://www.zulacasino.com/promotions/promo/frosted-fortune-tournament",
+   "text": "Snowbound Herd Tournament",
+   "link": "https://www.zulacasino.com/promotions/promo/snowbound-herd-tournament",
    "source": "https://www.zulacasino.com/promotions",
    "sourceId": "zula-promotions",
-   "found": "2026-12-29T04:46-06:00",
+   "found": "2026-12-29T14:18-06:00",
    "expires": {
-    "at": "2026-12-29T11:59:00-05:00"
+    "at": "2026-12-30T02:00:00-05:00"
    },
-   "expiresText": "runs from December 28, 2026, at 12:00 PM EST to December 29, 2026, at 11:59 AM EST",
+   "expiresText": "runs from December 29, 2026, at 5:00 PM EST to December 30, 2026, at 2:00 AM EST",
    "prize": "Total prize pool 75,000,000 GC + 500 SC"
   },
   {
    "casino": "zula",
    "kind": "promo",
-   "text": "The Zula Express Monthly",
-   "link": "https://www.zulacasino.com/promotions/promo/the-zula-express-monthly",
+   "text": "The 107 Free Spins Countdown",
+   "link": "https://www.zulacasino.com/promotions/promo/the-107-free-spins-countdown",
    "source": "https://www.zulacasino.com/promotions",
    "sourceId": "zula-promotions",
-   "found": "2026-12-29T04:46-06:00",
+   "found": "2026-12-29T14:18-06:00",
    "expires": {
-    "at": "2026-12-29T11:59:00-05:00"
+    "date": "2027-01-05"
    },
-   "expiresText": "runs from December 1 at 12 PM EST to December 29 at 11:59 AM EST"
-  },
-  {
-   "casino": "sportzino",
-   "kind": "promo",
-   "text": "CHRISTMAS PRIZE DROPS",
-   "link": "https://sportzino.com/promotions/promo/prize-drops-2",
-   "source": "https://sportzino.com/promotions",
-   "sourceId": "sportzino-promotions",
-   "found": "2026-12-29T04:46-06:00",
-   "expires": {
-    "at": "2026-12-29T11:59:00-05:00"
-   },
-   "expiresText": "END Dec 29th at 11:59 AM EST",
-   "prize": "6,000 SC Total Prize Pool"
+   "expiresText": "from Dec 29 to Jan 5"
   },
   {
    "casino": "yaycasino",
    "kind": "promo",
-   "text": "Daily Challenge: The Golden Fish Under The Ice",
-   "link": "https://www.yaycasino.com/promotions/promo/monday-daily-challenge",
+   "text": "Weekly GC Tournament",
+   "link": "https://www.yaycasino.com/promotions/promo/weekly-gc-tournament-2",
    "source": "https://www.yaycasino.com/promotions",
    "sourceId": "yaycasino-promotions",
-   "found": "2026-12-29T04:46-06:00",
+   "found": "2026-12-29T14:18-06:00",
    "expires": {
-    "at": "2026-12-29T12:59:00-05:00"
+    "at": "2027-01-04T12:59:00-05:00"
    },
-   "expiresText": "ends December 29th at 12:59 PM EST"
+   "expiresText": "ends January 4th at 12:59 PM EST"
+  },
+  {
+   "casino": "reelzappy",
+   "kind": "promo",
+   "text": "Highest Multiplier Challenge",
+   "link": "https://reelzappy.com/promotions/highest-multiplier-daily-event",
+   "source": "https://reelzappy.com/promotions",
+   "sourceId": "reelzappy-promotions",
+   "found": "2026-12-29T14:18-06:00",
+   "expires": {
+    "at": "2026-12-30T11:59:00-05:00"
+   },
+   "expiresText": "deadline is December 30 at 11:59 AM EST"
+  },
+  {
+   "casino": "luckparty",
+   "kind": "promo",
+   "text": "Max Spins: Featured Category",
+   "link": "https://luckparty.com/promotions/promo/max-spins-featured",
+   "source": "https://luckparty.com/promotions",
+   "sourceId": "luckparty-promotions",
+   "found": "2026-12-29T14:18-06:00",
+   "expires": {
+    "at": "2026-12-31T12:59:00-05:00"
+   },
+   "expiresText": "Ends on Dec 31 at 12:59 PM EST"
   },
   {
    "casino": "yaycasino",
@@ -91,19 +89,6 @@
     "date": "2027-01-04"
    },
    "expiresText": "runs from November 30th, 2026 through January 4th, 2027"
-  },
-  {
-   "casino": "reelzappy",
-   "kind": "promo",
-   "text": "Biggest Win Challenge",
-   "link": "https://reelzappy.com/promotions/biggest-win-daily-event",
-   "source": "https://reelzappy.com/promotions",
-   "sourceId": "reelzappy-promotions",
-   "found": "2026-12-29T04:46-06:00",
-   "expires": {
-    "at": "2026-12-29T11:59:00-05:00"
-   },
-   "expiresText": "deadline is December 29 at 11:59 AM EST"
   }
  ]
 }
