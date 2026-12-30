@@ -227,6 +227,22 @@
   }
 
   /* ---------- casino card ---------- */
+  function redemption(c, key) {
+    const r = c.redeem && typeof c.redeem === 'object' ? c.redeem : {};
+    const valid = v => v && String(v).trim() !== '' && String(v).trim() !== '-';
+    const verified = key !== 'crypto' && valid(r[key]) ? r[key] : '';
+    const v = verified || (valid(c[key]) ? c[key] : '');
+    if (!v) return '';
+    if (/\$|\bUSD\b|\bdollars?\b/i.test(String(v))) return 'See official site';
+    if (verified || v === 'See official site') return String(v);
+    return `from ${v}`;
+  }
+  function redemptionCard(c) {
+    const v = redemption(c, 'cash');
+    if (!v) return 'Free to join';
+    return v === 'See official site' ? 'Check official site for redemption minimum' : `Redemption minimum: ${v.replace(/^from /, '')}`;
+  }
+
   function casinoCard(c, opts = {}) {
     const blocked = restricted(c);
     return `<article class="cc${c.hasAffiliate ? ' feat' : ' no-aff'}">
@@ -234,11 +250,11 @@
       <div><h3>${esc(c.name)} ${isNew(c) ? '<span class="tag new">New</span>' : ''}</h3>
         <div class="meta">${c.sponsored ? '<span class="tag sp">Sponsored</span>' : ''}${ratingTag(c.dailyRating)}${c.speed ? `<span class="tag lo">${esc(c.speed)} redeem</span>` : ''}${c.age && /21\+/.test(c.age) ? '<span class="tag lo">21+</span>' : ''}</div></div>
       <div class="bon"><div><small>Sign-up offer</small><b>${esc(c.signup)}</b></div><div><small>Daily offer</small><b>${esc(c.dailyAmt || 'Check site')}</b></div></div>
-      <div class="act"><span class="info">${c.cash && c.cash !== '-' ? `Redeem from ${esc(c.cash)}` : 'Free to join'}</span>
+      <div class="act"><span class="info">${esc(redemptionCard(c))}</span>
         ${blocked ? '<span class="tag lo">Not in your state</span>' : c.linkDown ? '<span class="tag lo">Link down</span>' : `<a class="pill sm ${c.hasAffiliate ? 'blue' : 'grey'}" href="${esc(c.link)}" target="_blank" rel="${c.sponsored ? 'sponsored ' : ''}noopener" data-claim="${esc(c.id)}">Claim</a>`}</div>
       ${opts.more ? `<details class="more"><summary>More about ${esc(c.name)}</summary><dl>
         ${c.note ? `<dt>Note</dt><dd>${esc(c.note)}</dd>` : ''}${c.parent ? `<dt>Owner</dt><dd>${esc(c.parent)}</dd>` : ''}
-        ${c.gift && c.gift !== '-' ? `<dt>Gift cards</dt><dd>from ${esc(c.gift)}</dd>` : ''}${c.crypto && c.crypto !== '-' ? `<dt>Crypto</dt><dd>from ${esc(c.crypto)}</dd>` : ''}
+        ${redemption(c, 'gift') ? `<dt>Gift cards</dt><dd>${esc(redemption(c, 'gift'))}</dd>` : ''}${redemption(c, 'crypto') ? `<dt>Crypto</dt><dd>${esc(redemption(c, 'crypto'))}</dd>` : ''}
         ${c.vip ? `<dt>VIP</dt><dd>${esc(c.vip)}</dd>` : ''}</dl></details>` : ''}
     </article>`;
   }
@@ -388,14 +404,12 @@
       ${c.note ? `<dt>Note</dt><dd>${esc(c.note)}</dd>` : ''}
       ${c.parent ? `<dt>Parent</dt><dd>${esc(c.parent)}</dd>` : ''}
       ${c.loc ? `<dt>Located</dt><dd>${esc(c.loc)}</dd>` : ''}
-      ${c.cash && c.cash !== '-' ? `<dt>Prize redeem</dt><dd>from ${esc(c.cash)}</dd>` : ''}
-      ${c.gift && c.gift !== '-' ? `<dt>Gift cards</dt><dd>from ${esc(c.gift)}</dd>` : ''}
-      ${c.crypto && c.crypto !== '-' ? `<dt>Crypto</dt><dd>from ${esc(c.crypto)}</dd>` : ''}
+      ${redemption(c, 'cash') ? `<dt>Prize redeem</dt><dd>${esc(redemption(c, 'cash'))}</dd>` : ''}
+      ${redemption(c, 'gift') ? `<dt>Gift cards</dt><dd>${esc(redemption(c, 'gift'))}</dd>` : ''}
+      ${redemption(c, 'crypto') ? `<dt>Crypto</dt><dd>${esc(redemption(c, 'crypto'))}</dd>` : ''}
       ${c.vip ? `<dt>VIP</dt><dd>${esc(c.vip)}${c.vipGC ? ' · Gold Coins can level VIP' : ''}</dd>` : ''}
       ${c.promo ? `<dt>Promo value</dt><dd>${esc(c.promo)}</dd>` : ''}
       ${c.speed ? `<dt>Redeem speed</dt><dd>${esc(c.speed)}${c.slow != null && c.slow !== '' ? ` · ${esc(c.slow)}% say redemptions are slow` : ''}</dd>` : ''}
-      ${redeem?.cash ? `<dt>Verified prize</dt><dd>${esc(redeem.cash)}</dd>` : ''}
-      ${redeem?.gift ? `<dt>Verified gift</dt><dd>${esc(redeem.gift)}</dd>` : ''}
       ${redeem?.speed ? `<dt>Verified speed</dt><dd>${esc(redeem.speed)}</dd>` : ''}
       ${c.sponsored ? '<dt>Link</dt><dd>Sponsored affiliate link</dd>' : ''}
       ${c.inactive ? `<dt>Status</dt><dd>${c.excluded ? 'Removed from the public list' : 'Closed to new sign-ups'}</dd>` : ''}

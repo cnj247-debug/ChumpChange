@@ -145,9 +145,20 @@ def casino_page(item, everyone, health, states, checked, version):
         fact('Not available in', ', '.join(str(s) for s in brand_restricted))
     fact('Good to know', row.get('note'))
     redeem = row.get('redeem') if isinstance(row.get('redeem'), dict) else {}
-    fact('Prize redeem', redeem.get('cash') or (f"from {row['cash']}" if known(row.get('cash')) else ''))
-    fact('Gift cards', redeem.get('gift') or (f"from {row['gift']}" if known(row.get('gift')) else ''))
-    fact('Crypto', f"from {row['crypto']}" if known(row.get('crypto')) else '')
+    def redemption(key):
+        verified = known(redeem.get(key)) if key != 'crypto' else ''
+        value = verified or known(row.get(key))
+        if not value:
+            return ''
+        if re.search(r'\$|\bUSD\b|\bdollars?\b', value, re.I):
+            return 'See official site'
+        if verified or value == 'See official site':
+            return value
+        return f'from {value}'
+
+    fact('Prize redeem', redemption('cash'))
+    fact('Gift cards', redemption('gift'))
+    fact('Crypto', redemption('crypto'))
     fact('Redeem speed', redeem.get('speed') or row.get('speed'))
     fact('Run by', row.get('parent'))
     fact('Located', row.get('loc'))
