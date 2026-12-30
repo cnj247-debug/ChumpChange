@@ -100,6 +100,130 @@
    "detail": "HTTP 403",
    "status": "blocked"
   },
+  "https://go.sweepsaffiliate.com/c/3fj5sj2k": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://go.sweepsaffiliate.com/c/3xczyfr2": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://go.sweepsaffiliate.com/c/4q5p7ugr": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://go.sweepsaffiliate.com/c/5ch3ruta": {
+   "detail": "HTTP 403",
+   "status": "blocked"
+  },
+  "https://go.sweepsaffiliate.com/c/5d856azd": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://go.sweepsaffiliate.com/c/5pjxvtuw": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://go.sweepsaffiliate.com/c/5sbew3t3": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://go.sweepsaffiliate.com/c/5sfjjsm4": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://go.sweepsaffiliate.com/c/5yh25kg5": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://go.sweepsaffiliate.com/c/833nah9k": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://go.sweepsaffiliate.com/c/a9ghnhc2": {
+   "detail": "HTTP 403",
+   "status": "blocked"
+  },
+  "https://go.sweepsaffiliate.com/c/at4yq7eu": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://go.sweepsaffiliate.com/c/b7zj2xa6": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://go.sweepsaffiliate.com/c/cmxs8fzn": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://go.sweepsaffiliate.com/c/edt5c932": {
+   "detail": "HTTP 403",
+   "status": "blocked"
+  },
+  "https://go.sweepsaffiliate.com/c/fwv4sr5w": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://go.sweepsaffiliate.com/c/g3syhmts": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://go.sweepsaffiliate.com/c/jyg8pgwz": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://go.sweepsaffiliate.com/c/kvcx73zd": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://go.sweepsaffiliate.com/c/kxp53khb": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://go.sweepsaffiliate.com/c/ky9wn9ga": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://go.sweepsaffiliate.com/c/mm8ebthk": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://go.sweepsaffiliate.com/c/mtz2ehd6": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://go.sweepsaffiliate.com/c/mux5uja2": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://go.sweepsaffiliate.com/c/p8ptsmda": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://go.sweepsaffiliate.com/c/qw5mmvvj": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://go.sweepsaffiliate.com/c/t3fe5r6k": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://go.sweepsaffiliate.com/c/vy7eh2xk": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://go.sweepsaffiliate.com/c/w4fkjcuv": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://go.sweepsaffiliate.com/c/we6q3c78": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
+  "https://go.sweepsaffiliate.com/c/wwqvp8ks": {
+   "detail": "HTTP 200",
+   "status": "ok"
+  },
   "https://high5casino.com": {
    "detail": "HTTP 200",
    "status": "ok"
@@ -356,10 +480,6 @@
    "detail": "HTTP 200",
    "status": "ok"
   },
-  "https://www.cardcrush.com/lp/raf?r=6117fcba%2F118448001": {
-   "detail": "HTTP 200",
-   "status": "ok"
-  },
   "https://www.cardcrush.com/lp/raf?r=c48a0daa%2F114744153": {
    "detail": "HTTP 200",
    "status": "ok"
@@ -488,10 +608,6 @@
    "detail": "HTTP 200",
    "status": "ok"
   },
-  "https://www.wowvegas.com/?raf=13106553": {
-   "detail": "HTTP 200",
-   "status": "ok"
-  },
   "https://www.yaycasino.com": {
    "detail": "HTTP 200",
    "status": "ok"
@@ -509,5 +625,5 @@
    "status": "ok"
   }
  },
- "updated": "2026-12-29"
+ "updated": "2026-12-30"
 }

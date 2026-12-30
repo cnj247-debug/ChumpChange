@@ -2,6 +2,30 @@
  "note": "Add a drop: copy one item, set time (Central, 24h), casino id from casinos.json, type (spins|daily|nodeposit|promo|new), and text. Newest shows first.",
  "items": [
   {
+   "date": "2026-12-30",
+   "time": "08:49",
+   "type": "new",
+   "casino": "amazonjackpots",
+   "text": "Fresh on the list. Tap to see what they give new players.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-30",
+   "time": "08:49",
+   "type": "spins",
+   "casino": "fortunewins",
+   "text": "630,000 GC + 1,000 FC (Day 1); 3M GC + 3K FC (Week 1) + 20 Free Spins, no purchase needed.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-30",
+   "time": "08:49",
+   "type": "daily",
+   "casino": "zula",
+   "text": "Daily login is live: 1 SC + 10K GC.",
+   "auto": true
+  },
+  {
    "date": "2026-12-29",
    "time": "23:21",
    "type": "daily",
@@ -1276,102 +1300,6 @@
   {
    "date": "2026-12-23",
    "time": "08:31",
-   "type": "daily",
-   "casino": "spinquest",
-   "text": "Daily login is live: 1 SC + 10K GC.",
-   "auto": true
-  },
-  {
-   "date": "2026-12-22",
-   "time": "23:05",
-   "type": "daily",
-   "casino": "sportzino",
-   "text": "Daily login is live: 1 SC + 20K GC, streak.",
-   "auto": true
-  },
-  {
-   "date": "2026-12-22",
-   "time": "23:05",
-   "type": "daily",
-   "casino": "jackpotgo",
-   "text": "Daily login is live: 0.3-2 SC streak.",
-   "auto": true
-  },
-  {
-   "date": "2026-12-22",
-   "time": "23:05",
-   "type": "daily",
-   "casino": "lonestar",
-   "text": "Daily login is live: 0.3 SC + 5K GC.",
-   "auto": true
-  },
-  {
-   "date": "2026-12-22",
-   "time": "17:37",
-   "type": "daily",
-   "casino": "rebet",
-   "text": "Daily login is live: 1 SC (low balance).",
-   "auto": true
-  },
-  {
-   "date": "2026-12-22",
-   "time": "17:37",
-   "type": "daily",
-   "casino": "crowncoins",
-   "text": "Daily login is live: Streak, 2.8 SC/week.",
-   "auto": true
-  },
-  {
-   "date": "2026-12-22",
-   "time": "17:37",
-   "type": "daily",
-   "casino": "rainbetus",
-   "text": "Daily login is live: 1 RC + 10K GC.",
-   "auto": true
-  },
-  {
-   "date": "2026-12-22",
-   "time": "14:38",
-   "type": "daily",
-   "casino": "legendz",
-   "text": "Daily login is live: 10 spins, up to 1.5 SC.",
-   "auto": true
-  },
-  {
-   "date": "2026-12-22",
-   "time": "14:38",
-   "type": "daily",
-   "casino": "zula",
-   "text": "Daily login is live: 1 SC + 10K GC.",
-   "auto": true
-  },
-  {
-   "date": "2026-12-22",
-   "time": "14:38",
-   "type": "daily",
-   "casino": "shuffle",
-   "text": "Daily login is live: 0.3 SC, 7-day streak.",
-   "auto": true
-  },
-  {
-   "date": "2026-12-22",
-   "time": "08:43",
-   "type": "spins",
-   "casino": "fortunewins",
-   "text": "630,000 GC + 1,000 FC (Day 1); 3M GC + 3K FC (Week 1) + 20 Free Spins, no purchase needed.",
-   "auto": true
-  },
-  {
-   "date": "2026-12-22",
-   "time": "08:43",
-   "type": "daily",
-   "casino": "realprize",
-   "text": "Daily login is live: 0.3 SC + 5K GC.",
-   "auto": true
-  },
-  {
-   "date": "2026-12-22",
-   "time": "08:43",
    "type": "daily",
    "casino": "spinquest",
    "text": "Daily login is live: 1 SC + 10K GC.",
