@@ -42,6 +42,7 @@ SITEMAP_PAGES = [
     f'{SITE}/school.html',
     f'{SITE}/partner.html',
     f'{SITE}/privacy.html',
+    f'{SITE}/guides/missing-daily-free-coins.html',
 ]
 ROBOTS = 'User-agent: *\nAllow: /\n\nSitemap: https://chumpchange.win/sitemap.xml\n'
 WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
