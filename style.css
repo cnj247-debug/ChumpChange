@@ -400,7 +400,7 @@ footer .foot-badges span a{color:#1d0b33}
 
 /* ---------- homepage hero redesign (Dec 30) ---------- */
 .rain-hero{display:grid;gap:6px;justify-items:center;margin-top:6px;text-align:center}
-.rain-stage{position:relative;width:min(78vw,310px);aspect-ratio:560/541;isolation:isolate}
+.rain-stage{position:relative;width:100%;aspect-ratio:auto;isolation:isolate}
 .rain-glow{position:absolute;inset:6% 2% 0;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,199,44,.28),rgba(255,63,180,.16) 55%,transparent 75%)}
 .rain-chimp{position:relative;z-index:2;width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,#000 86%,transparent 100%)}
 .coin-rain{position:absolute;inset:-4% -14% -6%;z-index:3;overflow:hidden;pointer-events:none;
@@ -414,7 +414,7 @@ footer .foot-badges span a{color:#1d0b33}
 @keyframes coinFall{0%{transform:translate3d(0,-40px,0) rotate(0);opacity:0}8%{opacity:1}85%{opacity:1}100%{transform:translate3d(var(--drift,0),440px,0) rotate(var(--spin,180deg));opacity:0}}
 @keyframes coinFlip{from{transform:scaleX(1)}to{transform:scaleX(.45)}}
 .rain-copy{display:grid;gap:14px;justify-items:center;width:100%;max-width:520px}
-.motto{font-family:'Fredoka','Outfit',system-ui,sans-serif;font-weight:600;font-size:clamp(24px,6.4vw,30px);line-height:1.2;letter-spacing:.1px;color:#fff8ea;margin:-6px 0 0;text-wrap:balance}
+.motto{font-family:'Fredoka','Outfit',system-ui,sans-serif;font-weight:600;font-size:clamp(24px,6.4vw,30px);line-height:1.2;letter-spacing:.1px;color:#fff8ea;margin:8px 0 0;text-wrap:balance}
 .motto-hi{color:var(--gold)}
 .hero-offers{width:100%;display:grid;gap:8px}
 .offer-kicker{font-family:'Fredoka','Outfit',sans-serif;font-weight:500;font-size:15px;color:var(--muted);letter-spacing:.3px}
@@ -448,7 +448,7 @@ footer .foot-badges span a{color:#1d0b33}
 #profile{scroll-margin-top:76px}
 @media(min-width:860px){
   .rain-hero{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:center;margin-top:18px;text-align:left}
-  .rain-stage{width:min(100%,440px);justify-self:center}
+  .rain-stage{width:100%;justify-self:center}
   .rain-copy{justify-items:start;max-width:540px}
   .motto{font-size:clamp(32px,3.4vw,42px);margin:0}
   .offer-pop{gap:10px}
