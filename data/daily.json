@@ -6,7 +6,7 @@
    "id": "crowncoins",
    "daily": "High",
    "w": "2 SC",
-   "sc": 2.0,
+   "sc": 2,
    "dailyAmt": "Streak, 2.8 SC/week",
    "dailyManual": true,
    "dailySource": "https://rg.org/casinos/review/crown-coins/daily-login-bonus"
@@ -15,10 +15,10 @@
    "id": "zula",
    "daily": "High",
    "w": "120,000 GC + 10 SC",
-   "sc": 10.0,
+   "sc": 10,
    "dailyAmt": "1 SC + 10K GC",
    "dailyManual": true,
-   "dailySc": 1.0,
+   "dailySc": 1,
    "dailyGc": 10000,
    "dailySource": "https://next.io/sweepstakes-casinos-us/zula/daily-login-bonus/"
   },
@@ -29,7 +29,7 @@
    "sc": 0,
    "dailyAmt": "1 SC daily",
    "dailyManual": true,
-   "dailySc": 1.0,
+   "dailySc": 1,
    "dailyGc": 1000,
    "dailySource": "https://deadspin.com/sweepstakes-casinos/reviews/acebet/daily-login-bonus/"
   },
@@ -37,10 +37,10 @@
    "id": "sportzino",
    "daily": "High",
    "w": "170,000 GC + 7 SC",
-   "sc": 7.0,
+   "sc": 7,
    "dailyAmt": "1 SC + 20K GC, streak",
    "dailyManual": true,
-   "dailySc": 1.0,
+   "dailySc": 1,
    "dailyGc": 20000,
    "dailySource": "https://www.thespike.gg/reviews/sportzino/daily-login-bonus"
   },
@@ -48,7 +48,7 @@
    "id": "luckylandcasino",
    "daily": "Med",
    "w": "5 SC",
-   "sc": 5.0,
+   "sc": 5,
    "dailyAmt": "0.3 SC, up to 1 SC",
    "dailyManual": true,
    "dailySc": 0.3,
@@ -59,7 +59,7 @@
    "id": "legendz",
    "daily": "High",
    "w": "3 SC",
-   "sc": 3.0,
+   "sc": 3,
    "dailyAmt": "10 spins, up to 1.5 SC",
    "dailyManual": true,
    "dailySource": "https://sweepspulse.com/sweepstakes-casinos/legendz/"
@@ -119,7 +119,7 @@
    "id": "pulsz",
    "daily": "Med",
    "w": "2 SC",
-   "sc": 2.0,
+   "sc": 2,
    "dailyAmt": "0.3 SC, up to 2.4",
    "dailyManual": true,
    "dailySc": 0.3,
@@ -130,7 +130,7 @@
    "id": "coinsbackcasino",
    "daily": "Med",
    "w": "2 SC",
-   "sc": 2.0,
+   "sc": 2,
    "dailyAmt": "Up to 0.25 SC",
    "dailyManual": true,
    "dailySc": 0.25,
@@ -140,7 +140,7 @@
    "id": "realprize",
    "daily": "High",
    "w": "2 SC",
-   "sc": 2.0,
+   "sc": 2,
    "dailyAmt": "0.3 SC + 5K GC",
    "dailyManual": true,
    "dailySc": 0.3,
@@ -151,7 +151,7 @@
    "id": "pulszbingo",
    "daily": "Med",
    "w": "2 SC",
-   "sc": 2.0,
+   "sc": 2,
    "dailyAmt": "Daily wheel",
    "dailyManual": true,
    "dailyGc": 4000,
@@ -161,10 +161,10 @@
    "id": "spinquest",
    "daily": "High",
    "w": "2 SC",
-   "sc": 2.0,
+   "sc": 2,
    "dailyAmt": "1 SC + 10K GC",
    "dailyManual": true,
-   "dailySc": 1.0,
+   "dailySc": 1,
    "dailyGc": 10000,
    "dailySource": "https://www.thelines.com/casino/sweepstakes/spinquest/daily-bonus/"
   },
@@ -172,17 +172,17 @@
    "id": "chumba",
    "daily": "Med",
    "w": "2 SC",
-   "sc": 2.0,
+   "sc": 2,
    "dailyAmt": "1 SC daily",
    "dailyManual": true,
-   "dailySc": 1.0,
+   "dailySc": 1,
    "dailySource": "https://sweepspulse.com/sweepstakes-casinos/bonuses/daily/"
   },
   {
    "id": "shuffle",
    "daily": "High",
    "w": "1 SC",
-   "sc": 1.0,
+   "sc": 1,
    "dailyAmt": "0.3 SC, 7-day streak",
    "dailyManual": true,
    "dailySc": 0.3,
@@ -193,10 +193,10 @@
    "id": "myprize",
    "daily": "Med",
    "w": "1 SC",
-   "sc": 1.0,
+   "sc": 1,
    "dailyAmt": "1 SC + 1K GC",
    "dailyManual": true,
-   "dailySc": 1.0,
+   "dailySc": 1,
    "dailyGc": 1000,
    "dailySource": "https://www.bleachernation.com/sweepstakes-casinos/myprize-us/daily-login-bonus/"
   },
@@ -204,7 +204,7 @@
    "id": "modo",
    "daily": "Low",
    "w": "1 SC",
-   "sc": 1.0,
+   "sc": 1,
    "dailyAmt": "0.1 SC + 10K GC",
    "dailyManual": true,
    "dailySc": 0.1,
@@ -215,10 +215,10 @@
    "id": "rebet",
    "daily": "High",
    "w": "1 SC",
-   "sc": 1.0,
+   "sc": 1,
    "dailyAmt": "1 SC (low balance)",
    "dailyManual": true,
-   "dailySc": 1.0,
+   "dailySc": 1,
    "dailySource": "https://www.sweepev.com/sites/rebet"
   },
   {
@@ -228,7 +228,7 @@
    "sc": 0,
    "dailyAmt": "1 RC + 10K GC",
    "dailyManual": true,
-   "dailySc": 1.0,
+   "dailySc": 1,
    "dailyGc": 10000,
    "dailySource": "https://www.bonus.com/news/rainbet-us-pays-out-a-full-coin-a-day-heres-how-long-it-took-me-to-turn-that-into-a-cash-out/"
   },
@@ -236,7 +236,7 @@
    "id": "rolla",
    "daily": "Low",
    "w": "10 SC",
-   "sc": 10.0,
+   "sc": 10,
    "dailyAmt": "0.2 SC → 1 SC streak",
    "dailyManual": true,
    "dailySc": 0.2,
@@ -246,7 +246,7 @@
    "id": "wowvegas",
    "daily": "Med",
    "w": "5 SC",
-   "sc": 5.0,
+   "sc": 5,
    "dailyAmt": "Up to 1-10 SC by VIP",
    "dailyManual": true,
    "dailySource": "https://rg.org/casinos/review/wow-vegas/daily-login-bonus"
@@ -255,13 +255,13 @@
    "id": "novig",
    "daily": "Low",
    "w": "50 for $10",
-   "sc": 5.0
+   "sc": 5
   },
   {
    "id": "casinio",
    "daily": "Med",
    "w": "4 SC",
-   "sc": 4.0,
+   "sc": 4,
    "dailyAmt": "Streak, from 5K GC",
    "dailyManual": true,
    "dailyGc": 5000,
@@ -282,7 +282,7 @@
    "id": "jollysweeps",
    "daily": "Low",
    "w": "3 SC",
-   "sc": 3.0,
+   "sc": 3,
    "dailyAmt": "Random, ~0.2 SC",
    "dailyManual": true,
    "dailySource": "https://deadspin.com/sweepstakes-casinos/reviews/jolly-sweeps/daily-login-bonus/"
@@ -291,7 +291,7 @@
    "id": "runeriches",
    "daily": "Low",
    "w": "3 SC",
-   "sc": 3.0
+   "sc": 3
   },
   {
    "id": "spree",
@@ -330,7 +330,7 @@
    "id": "pickem",
    "daily": "Med",
    "w": "2 SC",
-   "sc": 2.0,
+   "sc": 2,
    "dailyAmt": "Streak, up to ~0.3 SC",
    "dailyManual": true,
    "dailySource": "https://deadspin.com/sweepstakes-casinos/reviews/pickem/daily-login-bonus/"
@@ -339,7 +339,7 @@
    "id": "upup",
    "daily": "Med",
    "w": "2 SC",
-   "sc": 2.0,
+   "sc": 2,
    "dailyAmt": "Streak up to 1 SC",
    "dailyManual": true,
    "dailyGc": 10000,
@@ -349,7 +349,7 @@
    "id": "baba",
    "daily": "Low",
    "w": "2 SC",
-   "sc": 2.0,
+   "sc": 2,
    "dailyAmt": "0.5 SC, up to 1.5",
    "dailyManual": true,
    "dailySc": 0.5,
@@ -360,7 +360,7 @@
    "id": "jackpotdaily",
    "daily": "Med",
    "w": "2 SC",
-   "sc": 2.0,
+   "sc": 2,
    "dailyAmt": "Mystery daily",
    "dailyManual": true,
    "dailySource": "https://sweepskings.com/reviews/jackpot-daily/"
@@ -369,7 +369,7 @@
    "id": "stackr",
    "daily": "Low",
    "w": "2 SC",
-   "sc": 2.0,
+   "sc": 2,
    "dailyAmt": "0.2 SC x2 + wheel",
    "dailyManual": true,
    "dailySc": 0.4,
@@ -380,7 +380,7 @@
    "id": "dara",
    "daily": "Low",
    "w": "2 SC",
-   "sc": 2.0,
+   "sc": 2,
    "dailyAmt": "0.5 SC + 1.5K GC",
    "dailyManual": true,
    "dailySc": 0.5,
@@ -402,7 +402,7 @@
    "id": "vegasbuilder",
    "daily": "Low",
    "w": "1 SC",
-   "sc": 1.0,
+   "sc": 1,
    "dailyAmt": "Wheel, up to 2 SC",
    "dailyManual": true,
    "dailySource": "https://www.sweepsy.com/bonus/"
@@ -411,7 +411,7 @@
    "id": "slothub",
    "daily": "Low",
    "w": "1 SC",
-   "sc": 1.0,
+   "sc": 1,
    "dailyAmt": "Scratch card, to 2 SC",
    "dailyManual": true,
    "dailySource": "https://sweepskings.com/reviews/slothub-us/"
@@ -420,7 +420,7 @@
    "id": "crazycoins",
    "daily": "Low",
    "w": "1 SC",
-   "sc": 1.0,
+   "sc": 1,
    "dailyAmt": "0.5 SC → 2 SC streak",
    "dailyManual": true,
    "dailySc": 0.5,
@@ -431,7 +431,7 @@
    "id": "joya",
    "daily": "Low",
    "w": "1 SC",
-   "sc": 1.0,
+   "sc": 1,
    "dailyAmt": "Scratch card, to 2 SC",
    "dailyManual": true,
    "dailySource": "https://sweepskings.com/reviews/joya-us/"
@@ -440,7 +440,7 @@
    "id": "coinz",
    "daily": "Low",
    "w": "1 SC",
-   "sc": 1.0,
+   "sc": 1,
    "dailyAmt": "Scratch card, to 2 SC",
    "dailyManual": true,
    "dailySource": "https://www.dimers.com/sweepstakes-casinos/loot/coinz-launches-christmas-daily-scratchcards-with-free-rewards"
@@ -449,14 +449,14 @@
    "id": "sweepstakescasino",
    "daily": "Low",
    "w": "1 SC",
-   "sc": 1.0,
+   "sc": 1,
    "dailySource": "https://sweepstakereport.com/casinos/"
   },
   {
    "id": "thrillcoins",
    "daily": "Low",
    "w": "1 SC",
-   "sc": 1.0,
+   "sc": 1,
    "dailyAmt": "0.05 SC streak + wheel",
    "dailyManual": true,
    "dailySc": 0.05,
@@ -467,7 +467,7 @@
    "id": "bangcoins",
    "daily": "None",
    "w": "1 SC",
-   "sc": 1.0,
+   "sc": 1,
    "dailyAmt": "Wheel, up to 20 SC",
    "dailyManual": true,
    "dailySource": "https://insider-gaming.com/sweepstakes-casinos/bang-coins/"
@@ -476,7 +476,7 @@
    "id": "dimesweeps",
    "daily": "None",
    "w": "1 SC",
-   "sc": 1.0,
+   "sc": 1,
    "dailyAmt": "Wheel, up to 100 SC",
    "dailyManual": true,
    "dailySc": 0.05,
@@ -487,7 +487,7 @@
    "id": "sweepsroyal",
    "daily": "None",
    "w": "1 SC",
-   "sc": 1.0,
+   "sc": 1,
    "dailyAmt": "Wheel, up to 20 SC",
    "dailyManual": true,
    "dailySource": "https://www.sportsgrid.com/social-casinos/sweeps-royal-daily-login-bonus"
@@ -496,7 +496,7 @@
    "id": "richsweeps",
    "daily": "None",
    "w": "1 SC",
-   "sc": 1.0,
+   "sc": 1,
    "dailyAmt": "Wheel, 0.1-20 SC",
    "dailyManual": true,
    "dailySource": "https://igamingfuture.com/sweepstakes-casinos/news/you-can-get-up-to-60-bonus-sweeps-coins-at-richsweeps-heres-how/"
@@ -505,7 +505,7 @@
    "id": "speedsweeps",
    "daily": "None",
    "w": "1 SC",
-   "sc": 1.0,
+   "sc": 1,
    "dailyAmt": "0.2 SC + 5K GC",
    "dailyManual": true,
    "dailySc": 0.2,
@@ -615,10 +615,10 @@
    "id": "yaycasino",
    "daily": "Med",
    "w": "80,000 GC + 8 SC + 20 Free Spins",
-   "sc": 8.0,
+   "sc": 8,
    "dailyAmt": "1 SC + 10K GC",
    "dailyManual": true,
-   "dailySc": 1.0,
+   "dailySc": 1,
    "dailyGc": 10000,
    "dailySource": "https://www.yaycasino.com/blog/why-1-sc-a-day-can-change-everything-at-yay-casino-yes-really/"
   },
@@ -637,7 +637,7 @@
    "id": "farmspins",
    "daily": "Low",
    "w": "1 SC",
-   "sc": 1.0,
+   "sc": 1,
    "dailyAmt": "Scratch card, to 2 SC",
    "dailyManual": true,
    "dailySource": "https://sweepskings.com/reviews/farmspins/"
@@ -663,7 +663,7 @@
    "id": "peakplay",
    "daily": "None",
    "w": "2 SC",
-   "sc": 2.0
+   "sc": 2
   },
   {
    "id": "reelzappy",
@@ -673,7 +673,7 @@
    "id": "sweetsweeps",
    "daily": "None",
    "w": "1 SC",
-   "sc": 1.0
+   "sc": 1
   },
   {
    "id": "ace",
@@ -685,19 +685,19 @@
    "id": "fliff",
    "daily": "High",
    "w": "1 SC",
-   "sc": 1.0
+   "sc": 1
   },
   {
    "id": "thrillz",
    "daily": "None",
    "w": "2 SC",
-   "sc": 2.0
+   "sc": 2
   },
   {
    "id": "globalpoker",
    "daily": "Low",
    "w": "5 SC",
-   "sc": 5.0
+   "sc": 5
   },
   {
    "id": "polycasino",
@@ -707,13 +707,13 @@
    "id": "americanluck",
    "daily": "High",
    "w": "70,000 GC + 6 SC",
-   "sc": 6.0
+   "sc": 6
   },
   {
    "id": "winbonanza",
    "daily": "High",
    "w": "2 SC",
-   "sc": 2.0
+   "sc": 2
   },
   {
    "id": "taosweeps",
@@ -725,19 +725,19 @@
    "id": "high5",
    "daily": "Low",
    "w": "5 SC",
-   "sc": 5.0
+   "sc": 5
   },
   {
    "id": "luckybitsvegas",
    "daily": "Low",
    "w": "2 SC",
-   "sc": 2.0
+   "sc": 2
   },
   {
    "id": "luckparty",
    "daily": "High",
    "w": "200,000 GC + 20 SC",
-   "sc": 20.0
+   "sc": 20
   },
   {
    "id": "acornfun",
@@ -749,25 +749,25 @@
    "id": "moozi",
    "daily": "High",
    "w": "1 SC",
-   "sc": 1.0
+   "sc": 1
   },
   {
    "id": "coinsroyale",
    "daily": "Low",
    "w": "1 SC",
-   "sc": 1.0
+   "sc": 1
   },
   {
    "id": "lunaland",
    "daily": "Low",
    "w": "3 SC",
-   "sc": 3.0
+   "sc": 3
   },
   {
    "id": "blitzmania",
    "daily": "High",
    "w": "2 SC",
-   "sc": 2.0
+   "sc": 2
   },
   {
    "id": "rubysweeps",
@@ -777,13 +777,13 @@
   {
    "id": "betr",
    "daily": "None",
-   "w": "$10 Bonus"
+   "w": "$10 Welcome Offer"
   },
   {
    "id": "spinpals",
    "daily": "Med",
    "w": "3 SC",
-   "sc": 3.0
+   "sc": 3
   },
   {
    "id": "sorceryreels",
@@ -803,7 +803,7 @@
    "id": "sidepot",
    "daily": "Med",
    "w": "1 SC",
-   "sc": 1.0
+   "sc": 1
   },
   {
    "id": "scrooge",
@@ -815,37 +815,37 @@
    "id": "chanced",
    "daily": "Med",
    "w": "2 SC",
-   "sc": 2.0
+   "sc": 2
   },
   {
    "id": "punt",
    "daily": "Med",
    "w": "2 SC",
-   "sc": 2.0
+   "sc": 2
   },
   {
    "id": "spindoo",
    "daily": "Low",
    "w": "2 SC",
-   "sc": 2.0
+   "sc": 2
   },
   {
    "id": "victoryrush",
    "daily": "None",
    "w": "3 SC",
-   "sc": 3.0
+   "sc": 3
   },
   {
    "id": "yayz",
    "daily": "High",
    "w": "5 SC",
-   "sc": 5.0
+   "sc": 5
   },
   {
    "id": "bigpirate",
    "daily": "None",
    "w": "2 SC",
-   "sc": 2.0
+   "sc": 2
   },
   {
    "id": "yotta",
@@ -857,7 +857,7 @@
    "id": "goldmachine",
    "daily": "Med",
    "w": "1 SC",
-   "sc": 1.0
+   "sc": 1
   },
   {
    "id": "spinsaga",

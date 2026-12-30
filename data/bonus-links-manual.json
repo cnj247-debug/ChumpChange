@@ -1,4 +1,4 @@
 {
- "_comment": "Add a bonus link you found yourself, one block per link. casino is the short id from the casino list (zula, yaycasino, ...). text is the bonus exactly as the casino wrote it. link is the casino's own page for that bonus. expires is optional, only if the casino states it: YYYY-MM-DD or YYYY-MM-DDTHH:MM with expiresTz EST, EDT, CST, CDT, CT, ET, PT or UTC. Leave expires out if no end is stated. code is optional. source is optional (for example 'email'). Remove a block to take it off the page.",
+ "_comment": "Add an offer link you found yourself, one block per link. casino is the short id from the site list (zula, yaycasino, ...). text is the offer exactly as the site wrote it. link is the site's own page for that offer. expires is optional, only if the site states it: YYYY-MM-DD or YYYY-MM-DDTHH:MM with expiresTz EST, EDT, CST, CDT, CT, ET, PT or UTC. Leave expires out if no end is stated. code is optional. source is optional (for example 'email'). Remove a block to take it off the page.",
  "items": []
 }
