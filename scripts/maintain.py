@@ -455,19 +455,19 @@ def feed_html(today, daily, deals, meta, casinos, now):
     changes = [c for c in (daily.get('changes') or []) if isinstance(c, dict) and c.get('day') == today.isoformat()]
     ratings = daily_map(daily)
     high = sum(1 for row in ratings.values() if isinstance(row, dict) and row.get('daily') == 'High')
-    parts.append('<h2>Daily bonuses</h2>')
+    parts.append('<h2>Daily offers</h2>')
     if changes:
         items = []
         for c in changes:
             items.append(
-                f'<li>{esc(c.get("n") or c.get("id") or "Casino")} {esc(c.get("field") or "bonus")}: '
+                f'<li>{esc(c.get("n") or c.get("id") or "Site")} {esc(c.get("field") or "offer")}: '
                 f'{esc(c.get("from") or "-")} → {esc(c.get("to") or "-")}</li>'
             )
         parts.append('<ul>' + ''.join(items) + '</ul>')
     else:
-        parts.append('<p>No signup or daily-bonus changes recorded today.</p>')
+        parts.append('<p>No sign-up or daily offer changes recorded today.</p>')
     if ratings:
-        parts.append(f'<p>{high} casinos are rated High for a daily freebie.</p>')
+        parts.append(f'<p>{high} sites are rated High for a daily freebie.</p>')
     parts.append(f'<p><a href="{SITE}/drops.html">Today\'s drops and daily checklist</a>.</p>')
 
     parts.append('<h2>Deals</h2>')
@@ -477,13 +477,13 @@ def feed_html(today, daily, deals, meta, casinos, now):
         for d in current:
             end = d.get('expires') or ''
             end_bit = f' Ends {esc(end)}.' if end else ''
-            items.append(f'<li>{esc(d.get("title"))} — {esc(d.get("casino") or "Casino")}.{end_bit}</li>')
+            items.append(f'<li>{esc(d.get("title"))} — {esc(d.get("casino") or "Site")}.{end_bit}</li>')
         parts.append('<ul>' + ''.join(items) + '</ul>')
     else:
         parts.append('<p>No dated deals are live. Expired rows are removed automatically, and nothing is invented.</p>')
     parts.append(f'<p><a href="{SITE}/#deals">Deals on the site</a>.</p>')
 
-    parts.append('<h2>New casinos</h2>')
+    parts.append('<h2>New sites</h2>')
     fresh = new_casinos(casinos, meta, today)
     added_today = [c for c in fresh if c['age'] == 0]
     if added_today:
@@ -494,12 +494,12 @@ def feed_html(today, daily, deals, meta, casinos, now):
         ]
         parts.append('<ul>' + ''.join(items) + '</ul>')
     else:
-        parts.append('<p>No casino was added today.</p>')
+        parts.append('<p>No new site was added today.</p>')
     rest = [c for c in fresh if c['age'] != 0]
     if rest:
         names = ', '.join(esc(c['name']) for c in rest)
         parts.append(f'<p>Still new this week: {names}.</p>')
-    parts.append(f'<p><a href="{SITE}/casinos.html">Full casino list</a>.</p>')
+    parts.append(f'<p><a href="{SITE}/casinos.html">Full site list</a>.</p>')
     return ''.join(parts)
 
 
@@ -536,7 +536,7 @@ def render_feed(items):
         '    <title>Chump Change daily drop</title>\n'
         f'    <link>{SITE}/</link>\n'
         f'    <atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/>\n'
-        '    <description>Daily free Sweeps Coin bonuses, deals, and new casinos from Chump Change. No purchase necessary.</description>\n'
+        '    <description>Daily free Sweeps Coin offers, deals, and new social games sites from Chump Change. No purchase necessary.</description>\n'
         '    <language>en-us</language>\n'
         f'    <lastBuildDate>{build}</lastBuildDate>\n'
         f'{body}\n'

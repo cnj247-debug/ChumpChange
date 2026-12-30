@@ -65,13 +65,13 @@ def main():
             c = casinos.get(cid)
             if c:
                 w = c.get('w') or daily.get(cid, {}).get('w')
-                post(cid, 'new', f"Fresh on the list. Signup bonus: {w}." if w and w not in ('See site', '-') else 'Fresh on the list. Tap to see what they give new players.')
+                post(cid, 'new', f"Fresh on the list. Sign-up offer: {w}." if w and w not in ('See site', '-') else 'Fresh on the list. Tap to see what they give new players.')
 
     # 2. Bonus changes found by the nightly check
     for ch in changes:
         if ch.get('day') == today and ch.get('to'):
             typ = 'nodeposit' if ch.get('field') == 'signup' else 'daily'
-            label = 'New signup bonus' if typ == 'nodeposit' else 'Daily bonus update'
+            label = 'New sign-up offer' if typ == 'nodeposit' else 'Daily offer update'
             post(ch['id'], typ, f"{label}: {ch['to']}.")
 
     # 3. Spotlight, once a day

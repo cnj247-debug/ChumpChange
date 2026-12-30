@@ -45,7 +45,7 @@ class BonusPageTests(unittest.TestCase):
     def test_page_content(self):
         self.build()
         alpha = self.page('alpha.html')
-        self.assertIn('Alpha &amp; &lt;Co&gt; bonus</h1>', alpha)
+        self.assertIn('Alpha &amp; &lt;Co&gt; welcome offer</h1>', alpha)
         self.assertIn('href="https://chumpchange.win/bonus/alpha.html"', alpha)
         self.assertIn('rel="sponsored noopener"', alpha)
         self.assertIn('December 12, 2026', alpha)

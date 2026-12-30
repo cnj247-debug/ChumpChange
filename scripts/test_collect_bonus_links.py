@@ -197,7 +197,7 @@ class CollectTests(unittest.TestCase):
         self.assertIn('ZXGAKXR6', page)
         self.assertIn('href="https://track.fortunecoins.fun/click?o=1&amp;a=102659&amp;c=16" target="_blank" rel="sponsored noopener"', page)
         self.assertIn('href="https://fortunewins.com/promotions/promo/lucky-number-challenge" target="_blank" rel="noopener"', page)
-        self.assertIn('1-800-GAMBLER', page)
+        self.assertIn('1-800-522-4700', page)
         self.assertIn('No purchase necessary', page)
         self.assertIn('21+ where required', page)
         self.assertIn('Affiliate disclosure', page)
@@ -208,7 +208,7 @@ class CollectTests(unittest.TestCase):
         self.pages['https://fortunewins.com/promotions'] = '<p>Promotions</p>'
         self.pages['https://t.me/s/shuffleus'] = telegram([('shuffleus/8', 'New slot is out today!', '2026-12-29T03:00:00+00:00')])
         self.run_collect()
-        self.assertIn('No live bonus links right now.', (self.root / 'bonus-links.html').read_text())
+        self.assertIn('No live offer links right now.', (self.root / 'bonus-links.html').read_text())
 
     def test_text_is_escaped(self):
         self.put('bonus-links-manual.json', {'items': [
@@ -221,11 +221,11 @@ class CollectTests(unittest.TestCase):
 
 class SiteIntegrationTests(unittest.TestCase):
     def test_bonus_page_template_and_sitemap_link_to_bonus_links(self):
-        self.assertIn('href="/bonus-links.html">Bonus Links</a>', bonus_pages.shell('t', 'd', '', '1', ''))
+        self.assertIn('href="/bonus-links.html">Offer Links</a>', bonus_pages.shell('t', 'd', '', '1', ''))
         self.assertIn(f'{maintain.SITE}/bonus-links.html', maintain.SITEMAP_PAGES)
 
     def test_nav_script_links_to_bonus_links(self):
-        self.assertIn("['bonus-links.html', 'bonuslinks', 'Bonus Links']", (REPO / 'app.js').read_text())
+        self.assertIn("['bonus-links.html', 'bonuslinks', 'Offer Links']", (REPO / 'app.js').read_text())
 
     def test_workflow_uses_shared_concurrency_and_rebases(self):
         wf = (REPO / '.github/workflows/bonus-links.yml').read_text()

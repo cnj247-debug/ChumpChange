@@ -640,8 +640,8 @@ def esc(value):
     return html.escape(str(value if value is not None else ''), quote=True)
 
 
-NAV = ('<a href="/">Home</a><a href="/school.html">School</a><a href="/casinos.html">Casinos</a><a href="/drops.html">Drops</a>'
-       '<a href="/bonus/">Bonuses A to Z</a><a href="/bonus-links.html">Bonus Links</a>'
+NAV = ('<a href="/">Home</a><a href="/school.html">School</a><a href="/casinos.html">Social Games</a><a href="/drops.html">Drops</a>'
+       '<a href="/bonus/">Offers A to Z</a><a href="/bonus-links.html">Offer Links</a>'
        '<a href="/partner.html">Sponsors &amp; Partners</a><a href="/privacy.html">Privacy Policy</a>')
 
 
@@ -666,7 +666,7 @@ def fmt_expiry(item):
 def render_item(item, casinos):
     c = casinos.get(item['casino'], {})
     name = c.get('n') or item['casino']
-    kind = 'Bonus code' if item.get('kind') == 'code' else 'Limited-time promo'
+    kind = 'Promo code' if item.get('kind') == 'code' else 'Limited-time promo'
     parts = [f'<article class="card bl-item" data-casino="{esc(item["casino"])}">',
              f'<div class="bl-head"><h2>{esc(name)}</h2><span class="tag {"new" if item.get("kind") == "code" else "sp"}">{kind}</span></div>',
              f'<p class="bl-text">{esc(item["text"])}</p>']
@@ -691,7 +691,7 @@ def render_item(item, casinos):
     buttons = [f'<a class="pill blue sm" href="{esc(item["link"])}" target="_blank" rel="noopener" data-claim="{esc(item["casino"])}">{label}</a>']
     affiliate = str(c.get('affiliate') or '').strip()
     if affiliate:
-        buttons.append(f'<a class="pill orange sm" href="{esc(affiliate)}" target="_blank" rel="sponsored noopener" data-claim="{esc(item["casino"])}">Sign up at {esc(name)}</a>')
+        buttons.append(f'<a class="pill blue sm" href="{esc(affiliate)}" target="_blank" rel="sponsored noopener" data-claim="{esc(item["casino"])}">Sign up at {esc(name)}</a>')
     parts.append(f'<div class="bl-actions" data-claim-box>{"".join(buttons)}</div>')
     if affiliate:
         parts.append('<p class="sub bl-sp"><span class="tag sp">Sponsored</span> The sign-up link is sponsored. We may earn a commission at no cost to you.</p>')
@@ -701,16 +701,16 @@ def render_item(item, casinos):
 
 def render_page(items, casinos, states, now, version):
     url = f'{SITE}/bonus-links.html'
-    title = 'Daily Casino Bonus Links & Promos | Chump Change'
-    desc = 'Limited-time sweepstakes casino bonus links and promos, checked through the day and listed newest first. 18+.'
+    title = 'Daily Offer Links & Promos | Chump Change'
+    desc = 'Limited-time social games offer links and promos, checked through the day and listed newest first. 18+.'
     restricted = states.get('restricted') or []
     if items:
         body_items = '\n'.join(render_item(i, casinos) for i in items)
     else:
-        body_items = ('<div class="card empty bl-empty"><p><b>No live bonus links right now.</b></p>'
-                      '<p>We check the casinos\' own promotions pages and official channels through the day. '
-                      'New limited-time bonuses and codes show up here as soon as they are posted.</p>'
-                      '<p><a class="pill blue sm" href="drops.html">See today\'s drops</a> <a class="pill blue sm" href="bonus/">Bonuses A to Z</a></p></div>')
+        body_items = ('<div class="card empty bl-empty"><p><b>No live offer links right now.</b></p>'
+                      '<p>We check the sites\' own promotions pages and official channels through the day. '
+                      'New limited-time offers and promo codes show up here as soon as they are posted.</p>'
+                      '<p><a class="pill blue sm" href="drops.html">See today\'s drops</a> <a class="pill blue sm" href="bonus/">Offers A to Z</a></p></div>')
     checked = fmt_when(now.isoformat())
     schema = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'CollectionPage', 'name': title, 'description': desc, 'url': url,
@@ -719,8 +719,8 @@ def render_page(items, casinos, states, now, version):
              for n, i in enumerate(items, 1)]}},
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': f'{SITE}/'},
-            {'@type': 'ListItem', 'position': 2, 'name': 'Bonus Links', 'item': url}]}]}
-    limited = f'<p>Sweepstakes casinos are generally not available in {esc(", ".join(restricted))}. Each casino sets its own list, so read its rules.</p>' if restricted else ''
+            {'@type': 'ListItem', 'position': 2, 'name': 'Offer Links', 'item': url}]}]}
+    limited = f'<p>Social sweepstakes sites are generally not available in {esc(", ".join(restricted))}. Each site sets its own list, so read its rules.</p>' if restricted else ''
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="/"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{url}"><meta name="theme-color" content="#14062e">
 <link rel="icon" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -731,15 +731,16 @@ def render_page(items, casinos, states, now, version):
 <script type="application/ld+json">{json.dumps(schema).replace('<', '\\u003c')}</script>
 </head><body data-page="bonuslinks">
 <header class="topbar" id="top"><div class="wrap"><a class="brand" href="/">Chump Change</a><nav class="topnav" aria-label="Main">{NAV}</nav></div></header><div class="ticker" id="ticker"></div><main class="wrap bonus-page bonus-links-page">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Bonus Links</nav>
-<section class="card glow"><h1 class="display grad-gold">Bonus links &amp; casino promos</h1>
-<p class="bonus-lead">Limited-time bonuses and promos the casinos post themselves, newest first.</p>
-<p class="sub">Checked through the day. Last check {esc(checked)}. Bonus text is copied as the casino published it. Many are contests or need play to qualify, so read the rules on each promo.</p></section>
-<section class="bl-list" aria-label="Bonus links">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Offer Links</nav>
+<section class="card glow"><h1 class="display grad-gold">Offer links &amp; promos</h1>
+<p class="bonus-lead">Limited-time offers and promos the sites post themselves, newest first.</p>
+<p class="sub">Checked through the day. Last check {esc(checked)}. Offer text is copied as the site published it. Many are contests or need play to qualify, so read the rules on each promo.</p></section>
+<p class="aff-disclosure">This page has affiliate links. We may earn a commission at no cost to you.</p>
+<section class="bl-list" aria-label="Offer links">
 {body_items}
 </section>
-<section class="card"><h2>Before you claim</h2><p>No purchase necessary. You must be 18+ (21+ where required). Void where prohibited.</p>{limited}<p><b>Affiliate disclosure:</b> some sign-up links are affiliate links marked Sponsored. We may earn a commission at no cost to you. <a href="partner.html#disclosure">Read the full disclosure</a>.</p><p>Play for fun, not for rent money. Need help? Call or text <b>1-800-GAMBLER</b>.</p></section>
-</main><footer id="foot"><div class="wrap"><nav aria-label="Site links">{NAV}</nav></div></footer><nav class="botnav" id="bot" aria-label="App"><a href="/"><span>Home</span></a><a href="/school.html"><span>School</span></a><a class="mid" href="/drops.html"><span>Drops</span></a><a href="/casinos.html"><span>Casinos</span></a><a href="/#profile"><span>Me</span></a></nav><script src="app.js?v={version}"></script><script src="fun.js?v={version}"></script></body></html>
+<section class="card"><h2>Before you claim</h2><p>No purchase necessary. You must be 18+ (21+ where required). Void where prohibited.</p>{limited}<p><b>Affiliate disclosure:</b> some sign-up links are affiliate links marked Sponsored. We may earn a commission at no cost to you. <a href="partner.html#disclosure">Read the full disclosure</a>.</p><p>Play for fun, not for rent money. Need help? Call or text <b>1-800-522-4700</b>.</p></section>
+</main><footer id="foot"><div class="wrap"><nav aria-label="Site links">{NAV}</nav></div></footer><nav class="botnav" id="bot" aria-label="App"><a href="/"><span>Home</span></a><a href="/school.html"><span>School</span></a><a class="mid" href="/drops.html"><span>Drops</span></a><a href="/casinos.html"><span>Games</span></a><a href="/#profile"><span>Me</span></a></nav><script src="app.js?v={version}"></script><script src="fun.js?v={version}"></script></body></html>
 '''
 
 
