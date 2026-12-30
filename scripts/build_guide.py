@@ -13,7 +13,7 @@ import bonus_pages  # noqa: E402
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PATH = 'guides/missing-daily-free-coins.html'
 TITLE = 'Missing Daily Free Coins? Zula, Sportzino, Fortune Wins'
-DESCRIPTION = ('Daily free coins missing or smaller than yesterday on Zula Casino, Sportzino or Fortune Wins? '
+DESCRIPTION = ('Daily free coins missing on Zula Casino, Sportzino or Fortune Wins? '
                'Where to claim, what to check first, and what to send support. 18+.')
 
 BODY = '''<nav class="crumbs" aria-label="Breadcrumb"><a href="school.html">Rookie School</a> / Guides / Missing daily free coins</nav>

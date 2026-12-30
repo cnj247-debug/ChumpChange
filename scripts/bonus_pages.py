@@ -170,8 +170,8 @@ def guide_sections(item, everyone, states, checked):
     out = []
 
     # 1. Current offers
-    h = pick(cid, 'offer-h', [f'What {name} offers right now', f'{name} sign-up and daily offers',
-                              f'Current {name} offers', f'The {name} offer, explained'])
+    h = pick(cid, 'offer-h', [f'{name} sign-up offer and daily free coins', f'Sign-up offer and daily free coins on {name}',
+                              f'Current {name} sign-up and daily offers', f'{name} welcome offer and daily free coins'])
     paras = []
     if signup and paid:
         paras.append(pick(cid, 'paid', [
@@ -212,8 +212,8 @@ def guide_sections(item, everyone, states, checked):
     out.append(f'<section class="card guide-sec"><h2>{esc(h)}</h2>' + ''.join(f'<p>{p}</p>' for p in paras) + '</section>')
 
     # 2. How to claim
-    h = pick(cid, 'claim-h', [f'How to claim the {name} offer', f'Steps to get started at {name}',
-                              f'How to sign up at {name}', f'Claiming {pos} offer, step by step'])
+    h = pick(cid, 'claim-h', [f'How to claim the {name} sign-up offer', f'How to sign up at {name} and claim free coins',
+                              f'How to sign up at {name}, step by step', f'Claiming the {name} sign-up offer, step by step'])
     steps = []
     steps.append(pick(cid, 's1', [
         f"Check that you meet the age and state rules below before you start.",
@@ -255,7 +255,7 @@ def guide_sections(item, everyone, states, checked):
     out.append(f'<section class="card guide-sec"><h2>{esc(h)}</h2><ol class="guide-steps">' + ''.join(f'<li>{s}</li>' for s in steps) + f'</ol>{link_html}</section>')
 
     # 3. Who can play
-    h = pick(cid, 'who-h', [f'Who can play at {name}?', f'{name} age and state rules', f'Can you play at {name}?'])
+    h = pick(cid, 'who-h', [f'Who can play {name}?', f'{name} age and state rules', f'Who can play at {name}?'])
     age_text = str(row.get('age') or '').strip()
     if cid in AGE_21_IDS:
         age_p = f"{name} is <b>21+</b> only."
@@ -266,20 +266,20 @@ def guide_sections(item, everyone, states, checked):
     brand_restricted = row.get('restricted') if isinstance(row.get('restricted'), list) else []
     if brand_restricted:
         state_p = pick(cid, 'st1', [
-            f"The states where {name} is not available are listed under “Before you sign up” above.",
-            f"{name} does not accept players from every state. Its excluded states are listed under “Before you sign up” above.",
-            f"Check the excluded-states list under “Before you sign up” above to see whether {name} accepts players where you live.",
+            f"The states where {name} is not available are listed under “Before you sign up at {esc(name)}” above.",
+            f"{name} does not accept players from every state. Its excluded states are listed under “Before you sign up at {esc(name)}” above.",
+            f"Check the excluded-states list under “Before you sign up at {esc(name)}” above to see whether {name} accepts players where you live.",
         ])
     elif states:
         state_p = (f"We don't have {pos} own state list on file. The states where social sweepstakes sites are generally not available "
-                   f"are listed under “Before you sign up” above, but each site sets its own list.")
+                   f"are listed under “Before you sign up at {esc(name)}” above, but each site sets its own list.")
     else:
         state_p = f"Check the official site for the states where {name} is available."
     out.append(f'<section class="card guide-sec"><h2>{esc(h)}</h2><p>{age_p}</p><p>{state_p} State rules change, so read the terms on the official site before you sign up.</p>'
                f'</section>')
 
     # 4. Redeeming prizes
-    h = pick(cid, 'red-h', [f'Redeeming prizes at {name}', f'How prize redemption works at {name}', f'{name} prize redemption'])
+    h = pick(cid, 'red-h', [f'How redeeming prizes works at {name}', f'How prize redemption works at {name}', f'Redeeming prizes at {name}'])
     prize_min = clean_redeem(redeem_value(row, 'cash'))
     gift_min = clean_redeem(redeem_value(row, 'gift'))
     redeem = row.get('redeem') if isinstance(row.get('redeem'), dict) else {}
@@ -322,7 +322,7 @@ def guide_sections(item, everyone, states, checked):
                      f"We don't have a daily amount on file for {name}. Check the official site for its current daily reward."))
     if brand_restricted:
         faqs.append((f"Which states is {name} not available in?",
-                     "See the excluded-states list under “Before you sign up” on this page. Check the official site too, because state lists change."))
+                     "See the excluded-states list under “Before you sign up at {esc(name)}” on this page. Check the official site too, because state lists change."))
     else:
         faqs.append((f"Is {name} available in my state?",
                      "Check the official site's terms. Each site keeps its own list of states where it is not available."))
@@ -339,6 +339,32 @@ def guide_sections(item, everyone, states, checked):
 
     out[-1] = out[-1].replace('</section>', '<p class="sub">New to these games? <a href="school.html">Rookie School</a> explains the basics in 8 short lessons. See also <a href="drops.html">today\'s drops</a>.</p></section>')
     return '\n'.join(out)
+
+
+def meta_description(name, lead_summary, age_meta, limit=160):
+    """Meta description of at most `limit` characters, keeping the offer details first."""
+    lead = lead_summary
+    if lead.lower().startswith(name.lower() + ' '):
+        lead = lead[len(name):].strip()
+    tails = ['See redeem minimums, excluded states, and what to check first.',
+             'See redeem minimums, excluded states, and what to check.',
+             'See redeem minimums and excluded states.',
+             'See redeem minimums and state rules.']
+    candidates = [lead]
+    # If still too long, drop the daily part, then keep only the first part of the offer.
+    if ', daily offer:' in lead:
+        candidates.append(lead.split(', daily offer:')[0])
+    for sep in ('; ', ' + ', ', '):
+        if sep in candidates[-1]:
+            candidates.append(candidates[-1].split(sep)[0])
+    for cand in candidates:
+        for tail in tails:
+            text = f"{name} {cand.rstrip(' .,;:')}. {tail} {age_meta}"
+            if len(text) <= limit:
+                return text
+    room = limit - len(f"{name} ... {tails[-1]} {age_meta}")
+    short = candidates[-1][:max(room, 0)].rsplit(' ', 1)[0].rstrip(',;:.')
+    return f"{name} {short}... {tails[-1]} {age_meta}"
 
 
 def is_purchase(text):
@@ -428,7 +454,7 @@ def casino_page(item, everyone, health, states, checked, version):
 <div data-claim-box>{claim}</div>
 {date}</section>
 <section class="card"><h2>{esc(name)} at a glance</h2><dl class="bonus-facts">{''.join(facts)}</dl><p class="sub">SC means Sweeps Coins. GC means Gold Coins, which are for play only.</p></section>
-<section class="card"><h2>Before you sign up</h2><p>No purchase necessary. {age_line} Void where prohibited.</p>{limited}<p>Play for fun, not for rent money. Need help? Call or text <b>1-800-522-4700</b>.</p></section>
+<section class="card"><h2>Before you sign up at {esc(name)}</h2><p>No purchase necessary. {age_line} Void where prohibited.</p>{limited}<p>Play for fun, not for rent money. Need help? Call or text <b>1-800-522-4700</b>.</p></section>
 {guide}
 {more}'''
     schema = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
@@ -437,7 +463,7 @@ def casino_page(item, everyone, health, states, checked, version):
         {'@type': 'ListItem', 'position': 3, 'name': name, 'item': f"{SITE}/{FOLDER}/{cid}.html"}]}
     title = f"{name} Offer: {'Sign-Up & Daily' if item['signup'] and item['per_day'] else 'Sign-Up' if item['signup'] else 'Daily' if item['per_day'] else 'Welcome'} Info | Chump Change"
     age_meta = '21+.' if cid in AGE_21_IDS else '18+.'
-    text = f"{name} {lead_summary}. See redeem minimums, excluded states, and what to check first. {age_meta}"
+    text = meta_description(name, lead_summary, age_meta)
     return shell(title, text, f"{cid}.html", version, body, schema)
 
 
@@ -451,7 +477,7 @@ def index_page(items, checked, version):
     body = f'''<nav class="crumbs" aria-label="Breadcrumb"><a href="casinos.html">Social Games</a> / Offers</nav>
 <section class="card glow"><h1 class="display grad-gold">Social games offers A to Z</h1><p class="sub">Sign-up and daily offers for {len(items)} free-to-play social games sites.{date}</p></section>
 <p class="aff-disclosure">This page has affiliate links. We may earn a commission at no cost to you.</p>
-<section class="card"><ul class="bonus-index">{rows}</ul></section>'''
+<section class="card"><h2>Sign-up and daily offers for every social games site</h2><ul class="bonus-index">{rows}</ul></section>'''
     title = 'Social Games Offers A to Z | Chump Change'
     text = f'Sign-up and daily offers for {len(items)} free-to-play social games sites, one page each. 18+.'
     schema = {'@context': 'https://schema.org', '@graph': [
