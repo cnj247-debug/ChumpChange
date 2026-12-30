@@ -136,9 +136,6 @@ def casino_page(item, everyone, health, states, checked, version):
     if item['signup']:
         fact('Purchase offer' if is_purchase(item['signup']) else 'Sign-up offer', item['signup'])
     fact('Daily offer', item['per_day'])
-    source = re.match(r'https?://(?:www\.)?([^/]+)', str(extra.get('dailySource') or ''))
-    if item['per_day'] and source:
-        fact('Daily offer source', source.group(1))
     age_text = str(row.get('age') or '').strip()
     if cid in AGE_21_IDS and '21+' not in age_text:
         age_text = '21+ only'
