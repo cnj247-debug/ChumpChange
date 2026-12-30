@@ -3,6 +3,30 @@
  "items": [
   {
    "date": "2026-12-29",
+   "time": "23:21",
+   "type": "daily",
+   "casino": "myprize",
+   "text": "Daily login is live: 1 SC + 1K GC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-29",
+   "time": "23:21",
+   "type": "daily",
+   "casino": "pulszbingo",
+   "text": "Daily login is live: Daily wheel.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-29",
+   "time": "23:21",
+   "type": "daily",
+   "casino": "jackpota",
+   "text": "Daily login is live: 0.2 SC + 1.5K GC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-29",
    "time": "18:00",
    "type": "daily",
    "casino": "crowncoins",
