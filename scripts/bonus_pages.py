@@ -322,7 +322,7 @@ def guide_sections(item, everyone, states, checked):
                      f"We don't have a daily amount on file for {name}. Check the official site for its current daily reward."))
     if brand_restricted:
         faqs.append((f"Which states is {name} not available in?",
-                     "See the excluded-states list under “Before you sign up at {esc(name)}” on this page. Check the official site too, because state lists change."))
+                     f"See the excluded-states list under “Before you sign up at {esc(name)}” on this page. Check the official site too, because state lists change."))
     else:
         faqs.append((f"Is {name} available in my state?",
                      "Check the official site's terms. Each site keeps its own list of states where it is not available."))
