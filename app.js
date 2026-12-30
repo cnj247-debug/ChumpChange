@@ -47,7 +47,7 @@
   /* ---------- data ---------- */
   const getJSON = u => {
     let url = u;
-    try { const x = new URL(u, BASE); x.searchParams.set('v', '20261225'); url = x.href; } catch {}
+    try { const x = new URL(u, BASE); x.searchParams.set('v', '20261230'); url = x.href; } catch {}
     return fetch(url, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
   };
   let DATA;
@@ -75,6 +75,8 @@
       const d = dmap[c.id] || {};
       const rating = d.daily || c.daily || null;
       const aff = String(c.affiliate || '').trim();
+      const hasExtraAff = Array.isArray(c.extraInvites) && c.extraInvites.some(x => x && x.url);
+      const hasAffiliate = !!(aff || hasExtraAff);
       const official = String(c.url || '').trim();
       const affDead = urlDead(health, aff);
       const officialDead = urlDead(health, official);
@@ -87,15 +89,15 @@
       return {
         ...c,
         name: c.n || c.id,
-        signup: (d.w && d.w !== '-') ? d.w : (c.w && c.w !== '-' ? c.w : (c.sc || d.sc ? `${d.sc ?? c.sc} SC` : 'See site')),
+        signup: (d.w && d.w !== '-') ? d.w : (c.w && c.w !== '-' ? c.w : (c.sc || d.sc ? `${d.sc ?? c.sc} SC` : 'Check site')),
         sc: Number(d.sc ?? c.sc ?? 0) || 0,
         dailyRating: rating && rating !== 'None' ? rating : null,
         dailyAmt: d.dailyAmt || (rating && rating !== 'None' ? `${rating === "Med" ? "Medium" : rating} daily freebie` : null),
         dailySc: Number(d.dailySc || 0),
-        link, sponsored, linkDown, excluded, inactive,
+        link, sponsored, hasAffiliate, linkDown, excluded, inactive,
         added: added[c.id] || null,
         // Same rule as eligible() in scripts/bonus_pages.py.
-        bonusPage: !inactive && /^[a-z0-9]+$/.test(c.id) && !!(d.dailyAmt || (d.w && d.w !== '-' ? d.w !== 'See site' : (c.w && c.w !== '-' ? !/see site/i.test(c.w) : (d.sc || c.sc)))),
+        bonusPage: !inactive && /^[a-z0-9]+$/.test(c.id) && !!(hasAffiliate || d.dailyAmt || (d.w && d.w !== '-' ? d.w !== 'See site' : (c.w && c.w !== '-' ? !/see site/i.test(c.w) : (d.sc || c.sc)))),
       };
     });
     const list = directory.filter(c => !c.inactive);
@@ -142,7 +144,7 @@
     return (s.last === t || s.last === prevDay(t)) ? (Number(s.n) || 0) : 0;
   };
   const rankFor = n => n >= 30 ? 'High Roller Chump' : n >= 14 ? 'Coin Collector' : n >= 7 ? 'Street Smart' : n >= 3 ? 'Hustler' : 'Rookie';
-  const restricted = () => { const p = profile(); return p && DATA && DATA.states.restricted?.includes(p.state); };
+  const restricted = c => { const p = profile(); if (!p || !DATA) return false; if (DATA.states.restricted?.includes(p.state)) return true; return !!(c && Array.isArray(c.restricted) && c.restricted.includes(p.state)); };
 
   /* ---------- visuals ---------- */
   const COLORS = ['#ff3fb4', '#2d8cff', '#8b3dff', '#ff7a00', '#14b86a', '#e0306b', '#0fb5c9', '#c9a100', '#6b46ff', '#ff4d4d'];
@@ -163,7 +165,7 @@
   const isNew = c => c.isNew || (c.added && (Date.now() - new Date(c.added + 'T12:00:00Z')) < 14 * 864e5);
   /* A pin of 1 sits first. Blank pins keep the affiliate-first order. */
   const pinRank = c => { const n = Number(c && c.pin); return Number.isFinite(n) && n > 0 ? n : 1000; };
-  const featuredFirst = extra => (a, b) => pinRank(a) - pinRank(b) || (b.sponsored - a.sponsored) || extra(a, b);
+  const featuredFirst = extra => (a, b) => (b.hasAffiliate - a.hasAffiliate) || (pinRank(a) - pinRank(b)) || extra(a, b);
   function toast(msg) { let t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.append(t); }
     t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 1800); }
 
@@ -178,7 +180,7 @@
   function shell() {
     const page = document.body.dataset.page;
     const p = profile(); const s = streak();
-    const nav = [['/', 'home', 'Home'], ['school.html', 'school', 'School'], ['casinos.html', 'casinos', 'Casinos'], ['drops.html', 'drops', 'Drops'], ['bonus-links.html', 'bonuslinks', 'Bonus Links'], ['partner.html#sponsors', 'partner', 'Sponsors & Partners']];
+    const nav = [['/', 'home', 'Home'], ['school.html', 'school', 'School'], ['casinos.html', 'casinos', 'Social Games'], ['drops.html', 'drops', 'Drops'], ['bonus-links.html', 'bonuslinks', 'Offer Links'], ['partner.html#sponsors', 'partner', 'Sponsors & Partners']];
     const cur = k => page === k ? ' aria-current="page"' : '';
     $('#top').innerHTML = `<div class="wrap">
       <a class="brand" href="/" aria-label="Chump Change home"><img src="${MASCOT}" alt="" width="40" height="40"><b><span class="c1">CHUMP</span><span class="c2">CHANGE</span></b></a>
@@ -188,14 +190,14 @@
       <a href="/"${cur('home')}>${ICONS.home}<span>Home</span></a>
       <a href="school.html"${cur('school')}>${ICONS.school}<span>School</span></a>
       <a class="mid" href="drops.html" aria-label="Today's drops"><img src="${MASCOT}" alt=""><span>Drops</span></a>
-      <a href="casinos.html"${cur('casinos')}>${ICONS.casinos}<span>Casinos</span></a>
+      <a href="casinos.html"${cur('casinos')}>${ICONS.casinos}<span>Games</span></a>
       <a href="/#profile"${page === 'profile' ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span>Me</span></a>`;
     $('#foot').innerHTML = `<div class="wrap">
-      <div><b>Chump Change</b> is an independent directory of free sweepstakes casino offers. We're not a casino and never handle your money or coins. Many links are affiliate or invite links marked <b>Sponsored</b>; we may earn a commission at no cost to you. It never changes the bonus you get.</div>
+      <div><b>Chump Change</b> is an independent directory of free-to-play social games offers. We're not a gaming operator and never handle your money or coins. Many links are affiliate or invite links marked <b>Sponsored</b>; we may earn a commission at no cost to you. It never changes the offer you get.</div>
       <div class="row"><a class="tg" href="${TG}" target="_blank" rel="noopener">Join the Telegram for drops</a></div>
       <section class="foot-sponsor card glow" aria-labelledby="footSponsorH">
         <div><div class="kicker">Partner with us</div><h2 id="footSponsorH" class="foot-h">Buy a sponsor spot or become an affiliate</h2>
-        <p>Casinos, brands, streamers, and gamers: sponsor a spot on Chump Change or partner with us as an affiliate.</p></div>
+        <p>Social games brands, streamers, and creators: sponsor a spot on Chump Change or partner with us as an affiliate.</p></div>
         <a class="pill orange sm" href="partner.html#sponsors">Sponsors &amp; Partners</a>
       </section>
       <nav class="foot-legal" aria-labelledby="footLegalH">
@@ -209,31 +211,31 @@
       </nav>
       <section class="foot-notice" aria-label="Sweepstakes legal notice">
         <div class="foot-badges"><span>18+ (21+ where required)</span><span>No Purchase Necessary</span><span>Void Where Prohibited</span><span>Sweepstakes Entertainment Only</span><span><a href="partner.html#disclosure">Affiliate Disclosure</a></span><span>Responsible Play</span></div>
-        <p><b>No purchase necessary.</b> A purchase will not increase your chances of winning. You must be 18+ (21+ where required). Void where prohibited. Sweepstakes casinos are not available in ${esc((DATA?.states.restricted || []).join(', '))}, and rules change often. Always read each casino's sweepstakes rules.</p>
-        <p><b>Sweepstakes entertainment only.</b> Play for fun, not for rent money. Need help? Call or text <b>1-800-GAMBLER</b>.</p>
+        <p><b>No purchase necessary.</b> A purchase will not increase your chances of winning. You must be 18+ (21+ where required). Void where prohibited. Social sweepstakes sites are not available in ${esc((DATA?.states.restricted || []).join(', '))}, and rules change often. Always read each site's sweepstakes rules.</p>
+        <p><b>Sweepstakes entertainment only.</b> Play for fun, not for rent money. Need help? Call or text <b>1-800-522-4700</b>.</p>
         <p><b>Affiliate disclosure:</b> some links are affiliate or referral links marked Sponsored. We may earn a commission at no cost to you. <a href="partner.html#disclosure">Read the full disclosure</a>.</p>
       </section>
       <div class="row"><a href="mailto:cassie@chumpchange.win">Contact: Cassie &middot; cassie@chumpchange.win</a></div>
-      <div>Bonuses checked nightly at 1 AM Central${DATA?.updated ? ` &middot; last check ${esc(DATA.updated)}` : ''}. &copy; ${new Date().getFullYear()} Chump Change &middot; ${new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: TZ })}</div></div>`;
+      <div>Offers checked nightly at 1 AM Central${DATA?.updated ? ` &middot; last check ${esc(DATA.updated)}` : ''}. &copy; ${new Date().getFullYear()} Chump Change &middot; ${new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: TZ })}</div></div>`;
     mountBackToTop();
     const tk = $('#ticker');
     if (tk && DATA) {
-      const items = DATA.list.filter(c => c.sc > 0).sort((a, b) => b.sc - a.sc).slice(0, 12)
-        .map(c => `<span><b>${esc(c.signup)}</b>${esc(c.name)} free no-deposit</span>`).join('');
-      tk.innerHTML = `<div class="ticker-track" aria-hidden="true">${items}${items}</div><span class="sr-only">Top free no-deposit offers scroll here.</span>`;
+      const items = DATA.list.filter(c => c.sc > 0).sort(featuredFirst((a, b) => b.sc - a.sc)).slice(0, 12)
+        .map(c => `<span><b>${esc(c.signup)}</b>${esc(c.name)} free sign-up offer</span>`).join('');
+      tk.innerHTML = `<div class="ticker-track" aria-hidden="true">${items}${items}</div><span class="sr-only">Top free sign-up offers scroll here.</span>`;
     }
   }
 
   /* ---------- casino card ---------- */
   function casinoCard(c, opts = {}) {
-    const blocked = restricted();
-    return `<article class="cc${c.sponsored ? ' feat' : ''}">
+    const blocked = restricted(c);
+    return `<article class="cc${c.hasAffiliate ? ' feat' : ' no-aff'}">
       ${mono(c)}
       <div><h3>${esc(c.name)} ${isNew(c) ? '<span class="tag new">New</span>' : ''}</h3>
-        <div class="meta">${c.sponsored ? '<span class="tag sp">Sponsored</span>' : ''}${ratingTag(c.dailyRating)}${c.speed ? `<span class="tag lo">${esc(c.speed)} payout</span>` : ''}</div></div>
-      <div class="bon"><div><small>Start-up bonus</small><b>${esc(c.signup)}</b></div><div><small>Daily bonus</small><b>${esc(c.dailyAmt || 'Check site')}</b></div></div>
-      <div class="act"><span class="info">${c.cash && c.cash !== '-' ? `Cash out from ${esc(c.cash)}` : 'Free to join'}</span>
-        ${blocked ? '<span class="tag lo">Not in your state</span>' : c.linkDown ? '<span class="tag lo">Link down</span>' : `<a class="pill sm ${c.sponsored ? 'orange' : 'blue'}" href="${esc(c.link)}" target="_blank" rel="${c.sponsored ? 'sponsored ' : ''}noopener" data-claim="${esc(c.id)}">Claim</a>`}</div>
+        <div class="meta">${c.sponsored ? '<span class="tag sp">Sponsored</span>' : ''}${ratingTag(c.dailyRating)}${c.speed ? `<span class="tag lo">${esc(c.speed)} redeem</span>` : ''}${c.age && /21\+/.test(c.age) ? '<span class="tag lo">21+</span>' : ''}</div></div>
+      <div class="bon"><div><small>Sign-up offer</small><b>${esc(c.signup)}</b></div><div><small>Daily offer</small><b>${esc(c.dailyAmt || 'Check site')}</b></div></div>
+      <div class="act"><span class="info">${c.cash && c.cash !== '-' ? `Redeem from ${esc(c.cash)}` : 'Free to join'}</span>
+        ${blocked ? '<span class="tag lo">Not in your state</span>' : c.linkDown ? '<span class="tag lo">Link down</span>' : `<a class="pill sm ${c.hasAffiliate ? 'blue' : 'grey'}" href="${esc(c.link)}" target="_blank" rel="${c.sponsored ? 'sponsored ' : ''}noopener" data-claim="${esc(c.id)}">Claim</a>`}</div>
       ${opts.more ? `<details class="more"><summary>More about ${esc(c.name)}</summary><dl>
         ${c.note ? `<dt>Note</dt><dd>${esc(c.note)}</dd>` : ''}${c.parent ? `<dt>Owner</dt><dd>${esc(c.parent)}</dd>` : ''}
         ${c.gift && c.gift !== '-' ? `<dt>Gift cards</dt><dd>from ${esc(c.gift)}</dd>` : ''}${c.crypto && c.crypto !== '-' ? `<dt>Crypto</dt><dd>from ${esc(c.crypto)}</dd>` : ''}
@@ -247,7 +249,7 @@
   });
 
   /* ---------- feed (timeline) ---------- */
-  const TYPE = { spins: ['Free spins', 't-spins'], daily: ['Daily bonus', 't-daily'], nodeposit: ['No deposit', 't-nodeposit'], promo: ['Promo', 't-promo'], new: ['New casino', 't-new'] };
+  const TYPE = { spins: ['Free spins', 't-spins'], daily: ['Daily offer', 't-daily'], nodeposit: ['Free sign-up', 't-nodeposit'], promo: ['Promo', 't-promo'], new: ['New site', 't-new'] };
   function feedHTML(limit) {
     const items = [...DATA.drops].sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time)).slice(0, limit || 999);
     if (!items.length) return '<div class="empty">No drops posted yet today. The 1 AM check posts the first batch.</div>';
@@ -258,7 +260,7 @@
       out += `<div class="post ${cls}"><img src="${MASCOT}" alt="" width="44" height="44">
         <div><div class="who"><b>Chump Bot</b><span class="tag ${d.type === 'spins' ? 'new' : 'sp'}">${label}</span><time>${prettyTime(d.time)} CT</time></div>
         <div class="msg"><h3>${esc(c ? c.name : d.title || 'Drop')}</h3><p>${esc(d.text)}</p>
-        ${c && !restricted() && !c.linkDown ? `<a class="pill sm ${c.sponsored ? 'orange' : 'blue'}" href="${esc(c.link)}" target="_blank" rel="${c.sponsored ? 'sponsored ' : ''}noopener" data-claim="${esc(c.id)}">Grab it</a>` : ''}</div></div></div>`;
+        ${c && !restricted(c) && !c.linkDown ? `<a class="pill sm ${c.hasAffiliate ? 'blue' : 'grey'}" href="${esc(c.link)}" target="_blank" rel="${c.sponsored ? 'sponsored ' : ''}noopener" data-claim="${esc(c.id)}">Grab it</a>` : ''}</div></div></div>`;
     }
     return out;
   }
@@ -269,7 +271,7 @@
   pages.home = () => {
     const L = DATA.list; const nd = L.filter(c => c.sc > 0); const daily = L.filter(c => c.dailyRating);
     const totalSc = nd.reduce((a, c) => a + c.sc, 0);
-    $('#stats').innerHTML = `<div class="stat"><b>${L.length}</b><span>casinos</span></div><div class="stat"><b>${Math.round(totalSc)}</b><span>free SC at signup</span></div><div class="stat"><b>${daily.length}</b><span>daily bonuses</span></div>`;
+    $('#stats').innerHTML = `<div class="stat"><b>${L.length}</b><span>social game sites</span></div><div class="stat"><b>${Math.round(totalSc)}</b><span>free SC at sign-up</span></div><div class="stat"><b>${daily.length}</b><span>daily offers</span></div>`;
     $('#feedPreview').innerHTML = feedHTML(3);
     const top = [...L].sort(featuredFirst((a, b) => b.sc - a.sc)).slice(0, 4);
     $('#topList').innerHTML = top.map(c => casinoCard(c)).join('');
@@ -281,7 +283,7 @@
     if (!p) {
       const opts = ['AL','AK','AZ','AR','CA','CO','CT','DE','DC','FL','GA','HI','ID','IL','IN','IA','KS','KY','LA','ME','MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY'];
       box.innerHTML = `<div class="kicker">Step 1</div><h2 class="sec">Create your Chump profile</h2>
-        <p class="sub">Free. Track your daily streak, tick off bonuses, and get drop alerts by email.</p>
+        <p class="sub">Free. Track your daily streak, tick off offers, and get drop alerts by email.</p>
         <form id="profForm" novalidate>
           <div class="field"><label for="pfName">Nickname</label><input id="pfName" maxlength="24" placeholder="BigChump" autocomplete="nickname" required></div>
           <div class="field"><label for="pfEmail">Email</label><input id="pfEmail" type="email" placeholder="you@email.com" autocomplete="email" required></div>
@@ -298,7 +300,7 @@
         e.preventDefault();
         if (sending) return;
         const name = $('#pfName', form).value.trim(), email = $('#pfEmail', form).value.trim(), state = $('#pfState', form).value, age = $('#pfAge', form).checked;
-        const err = !name ? 'Pick a nickname.' : !/^\S+@\S+\.\S+$/.test(email) ? 'That email looks off.' : !state ? 'Choose your state so we only show casinos that work for you.' : !age ? 'You need to be 18+ (21+ where required).' : '';
+        const err = !name ? 'Pick a nickname.' : !/^\S+@\S+\.\S+$/.test(email) ? 'That email looks off.' : !state ? 'Choose your state so we only show sites that work for you.' : !age ? 'You need to be 18+ (21+ where required).' : '';
         $('#pfErr', form).textContent = err; if (err) return;
         const button = $('button[type="submit"]', form);
         sending = true;
@@ -348,8 +350,8 @@
         <div><h3>${esc(p.name)}</h3><span class="rank">${rankFor(s)}</span><div class="sub" style="font-size:13px;margin-top:4px">${esc(p.state)} · member since ${esc(p.created)}</div></div></div>
       <div class="stats"><div class="stat"><b>${FLAME}${s}</b><span>day streak</span></div><div class="stat"><b>${today}</b><span>claimed today</span></div><div class="stat"><b>${lessons}/8</b><span>lessons</span></div></div>
       <div style="margin-top:14px;font-size:14px;font-weight:700">Next rank at a ${next}-day streak</div><div class="bar"><i style="width:${Math.min(100, s / next * 100)}%"></i></div>
-      ${blocked ? `<div class="warn">Heads up: sweepstakes casinos are banned in ${esc(p.state)}, so claim buttons are turned off for you. You can still learn in Rookie School.</div>` : ''}
-      <div class="row" style="margin-top:16px"><a class="pill orange sm" href="drops.html">Claim today's ${dailyN} daily bonuses</a><button class="ghost" id="pfEdit" type="button">Edit</button></div>`;
+      ${blocked ? `<div class="warn">Heads up: social sweepstakes sites are restricted in ${esc(p.state)}, so claim buttons are turned off for you. You can still learn in Rookie School.</div>` : ''}
+      <div class="row" style="margin-top:16px"><a class="pill orange sm" href="drops.html">Claim today's ${dailyN} daily offers</a><button class="ghost" id="pfEdit" type="button">Edit</button></div>`;
     $("#pfEdit").onclick = () => { store.set("cc_profile", null); shell(); renderProfile(); };
   }
 
@@ -371,40 +373,42 @@
   };
   const claimBtn = c => {
     if (c.inactive) return `<span class="claim-off">${c.excluded ? 'Excluded' : 'Closed'}</span>`;
-    if (restricted()) return '<span class="claim-off">No state</span>';
+    if (restricted(c)) return '<span class="claim-off">No state</span>';
     if (c.linkDown || !c.link) return '<span class="claim-off">Link down</span>';
-    return `<a class="claim-pill" href="${esc(c.link)}" target="_blank" rel="${c.sponsored ? 'sponsored ' : ''}noopener" data-claim="${esc(c.id)}">Claim</a>`;
+    return `<a class="claim-pill${c.hasAffiliate ? '' : ' no-aff'}" href="${esc(c.link)}" target="_blank" rel="${c.sponsored ? 'sponsored ' : ''}noopener" data-claim="${esc(c.id)}">Claim</a>`;
   };
   function detailBlock(c) {
     const extras = Array.isArray(c.extraInvites) ? c.extraInvites.filter(x => x && x.url) : [];
     const redeem = c.redeem && typeof c.redeem === 'object' ? c.redeem : null;
-    return `<div class="dir-details">${c.bonusPage ? `<p><a href="bonus/${esc(c.id)}.html">${esc(c.name)} bonus page</a></p>` : ''}<dl>
-      <dt>Signup bonus</dt><dd>${esc(c.signup)}</dd>
-      ${c.dailyAmt ? `<dt>Daily bonus</dt><dd>${esc(c.dailyAmt)}</dd>` : ''}
+    return `<div class="dir-details">${c.bonusPage ? `<p><a href="bonus/${esc(c.id)}.html">${esc(c.name)} offer page</a></p>` : ''}<dl>
+      <dt>Sign-up offer</dt><dd>${esc(c.signup)}</dd>
+      ${c.dailyAmt ? `<dt>Daily offer</dt><dd>${esc(c.dailyAmt)}</dd>` : ''}
+      ${c.age ? `<dt>Age</dt><dd>${esc(c.age)}</dd>` : ''}
+      ${Array.isArray(c.restricted) && c.restricted.length ? `<dt>Not available in</dt><dd>${esc(c.restricted.join(', '))}</dd>` : ''}
       ${c.note ? `<dt>Note</dt><dd>${esc(c.note)}</dd>` : ''}
       ${c.parent ? `<dt>Parent</dt><dd>${esc(c.parent)}</dd>` : ''}
       ${c.loc ? `<dt>Located</dt><dd>${esc(c.loc)}</dd>` : ''}
-      ${c.cash && c.cash !== '-' ? `<dt>Cash redeem</dt><dd>from ${esc(c.cash)}</dd>` : ''}
+      ${c.cash && c.cash !== '-' ? `<dt>Prize redeem</dt><dd>from ${esc(c.cash)}</dd>` : ''}
       ${c.gift && c.gift !== '-' ? `<dt>Gift cards</dt><dd>from ${esc(c.gift)}</dd>` : ''}
       ${c.crypto && c.crypto !== '-' ? `<dt>Crypto</dt><dd>from ${esc(c.crypto)}</dd>` : ''}
       ${c.vip ? `<dt>VIP</dt><dd>${esc(c.vip)}${c.vipGC ? ' · Gold Coins can level VIP' : ''}</dd>` : ''}
       ${c.promo ? `<dt>Promo value</dt><dd>${esc(c.promo)}</dd>` : ''}
-      ${c.speed ? `<dt>Redeem speed</dt><dd>${esc(c.speed)}${c.slow != null && c.slow !== '' ? ` · ${esc(c.slow)}% say cashout is slow` : ''}</dd>` : ''}
-      ${redeem?.cash ? `<dt>Verified cash</dt><dd>${esc(redeem.cash)}</dd>` : ''}
+      ${c.speed ? `<dt>Redeem speed</dt><dd>${esc(c.speed)}${c.slow != null && c.slow !== '' ? ` · ${esc(c.slow)}% say redemptions are slow` : ''}</dd>` : ''}
+      ${redeem?.cash ? `<dt>Verified prize</dt><dd>${esc(redeem.cash)}</dd>` : ''}
       ${redeem?.gift ? `<dt>Verified gift</dt><dd>${esc(redeem.gift)}</dd>` : ''}
       ${redeem?.speed ? `<dt>Verified speed</dt><dd>${esc(redeem.speed)}</dd>` : ''}
-      ${c.sponsored ? '<dt>Link</dt><dd>Sponsored invite link</dd>' : ''}
-      ${c.inactive ? `<dt>Status</dt><dd>${c.excluded ? 'Removed from the public list' : 'Closed to new signups'}</dd>` : ''}
-      ${c.url ? `<dt>Casino site</dt><dd><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.url)}</a></dd>` : ''}
+      ${c.sponsored ? '<dt>Link</dt><dd>Sponsored affiliate link</dd>' : ''}
+      ${c.inactive ? `<dt>Status</dt><dd>${c.excluded ? 'Removed from the public list' : 'Closed to new sign-ups'}</dd>` : ''}
+      ${c.url ? `<dt>Official site</dt><dd><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.url)}</a></dd>` : ''}
       ${extras.map(x => `<dt>${esc(x.label || 'Extra invite')}</dt><dd><a href="${esc(x.url)}" target="_blank" rel="sponsored noopener">${esc(x.url)}</a></dd>`).join('')}
     </dl></div>`;
   }
   function casinoLine(c, simple) {
     const tier = c.t ? `<span class="rank ${esc(c.t)}">${esc(c.t)}</span>` : '<span class="rank na">—</span>';
-    const welcome = c.w && c.w !== '-' ? c.w : (c.sc ? `${c.sc} SC` : 'See site');
+    const welcome = c.w && c.w !== '-' ? c.w : (c.sc ? `${c.sc} SC` : '—');
     const daily = c.dailyAmt || c.dailyRating || '';
     const speed = c.speed ? speedLabel(c.speed) : '';
-    return `<article class="cc-row${simple ? ' simple' : ''}${c.inactive ? ' inactive' : ''}${c.sponsored ? ' feat' : ''}" data-id="${esc(c.id)}">
+    return `<article class="cc-row${simple ? ' simple' : ''}${c.inactive ? ' inactive' : ''}${c.hasAffiliate ? ' feat' : ' no-aff'}" data-id="${esc(c.id)}">
       <div class="cc-line" data-expand="${esc(c.id)}" role="button" tabindex="0" aria-expanded="false">
         ${logoMark(c)}
         <span class="nm">${esc(c.name)}${isNew(c) ? ' <span class="newtag">NEW</span>' : ''}</span>
@@ -436,10 +440,10 @@
         : state.sort === 'tier' ? (a, b) => tv(b.t) - tv(a.t) || a.name.localeCompare(b.name)
         : state.sort === 'speed' ? (a, b) => sv(b.speed) - sv(a.speed) || a.name.localeCompare(b.name)
         : featuredFirst((a, b) => rv(b.dailyRating) - rv(a.dailyRating) || b.sc - a.sc);
-      L.sort((a, b) => (a.inactive - b.inactive) || bySort(a, b));
+      L.sort((a, b) => (a.inactive - b.inactive) || (b.hasAffiliate - a.hasAffiliate) || bySort(a, b));
       const total = source().length;
-      $('#count').textContent = `Showing ${L.length} of ${total} sweepstakes casinos`;
-      if (!L.length) { $('#clist').innerHTML = '<div class="empty">No casinos match that. Try another filter.</div>'; return; }
+      $('#count').textContent = `Showing ${L.length} of ${total} social games sites`;
+      if (!L.length) { $('#clist').innerHTML = '<div class="empty">No sites match that. Try another filter.</div>'; return; }
       $('#clist').innerHTML = L.map(c => casinoLine(c, state.view === 'simple')).join('');
     };
     syncView();
@@ -458,8 +462,8 @@
   };
 
   /* ---------- drops page ---------- */
-  const dropLink = (c, label) => c && !restricted() && !c.linkDown && !c.inactive
-    ? `<a class="pill sm ${c.sponsored ? 'orange' : 'lime'}" href="${esc(c.link)}" target="_blank" rel="${c.sponsored ? 'sponsored ' : ''}noopener" data-claim="${esc(c.id)}">${label}</a>` : '';
+  const dropLink = (c, label) => c && !restricted(c) && !c.linkDown && !c.inactive
+    ? `<a class="pill sm ${c.hasAffiliate ? 'blue' : 'grey'}" href="${esc(c.link)}" target="_blank" rel="${c.sponsored ? 'sponsored ' : ''}noopener" data-claim="${esc(c.id)}">${label}</a>` : '';
   const sponsorTag = c => c && c.sponsored ? '<span class="tag sp">Sponsored</span>' : '';
   const dropName = (d, c) => esc(c ? c.name : d.title || 'Drop');
   const dropText = d => String(d.text || '').replace(/^Daily login is live:\s*/i, '').replace(/\.$/, '');
@@ -534,10 +538,10 @@
       if (full && wasDone === false) toast('Clean sweep. Every daily claimed.');
       wasDone = full; $('#checklist').classList.toggle('full', full); facts();
       const blocked = restricted();
-      $('#clList').innerHTML = L.map(c => { const d = done.includes(c.id); return `<div class="cl${d ? ' done' : ''}">
+      $('#clList').innerHTML = L.map(c => { const d = done.includes(c.id); const b = blocked || restricted(c); return `<div class="cl${d ? ' done' : ''}${c.hasAffiliate ? ' feat' : ' no-aff'}">
         <input type="checkbox" ${d ? 'checked' : ''} data-tick="${esc(c.id)}" aria-label="Claimed ${esc(c.name)} today">${mono(c)}
         <div><div class="cl-name">${esc(c.name)}</div><div class="cl-amt">${esc(c.dailyAmt)}</div></div>
-        ${blocked || c.linkDown ? '' : `<a class="pill sm ${d ? 'purple' : 'lime'}" href="${esc(c.link)}" target="_blank" rel="${c.sponsored ? 'sponsored ' : ''}noopener" data-claim="${esc(c.id)}">${d ? 'Again' : 'Claim'}</a>`}</div>`; }).join('') || '<div class="empty">All done. Come back tomorrow, chump.</div>';
+        ${b || c.linkDown ? '' : `<a class="pill sm ${c.hasAffiliate ? (d ? 'purple' : 'blue') : 'grey'}" href="${esc(c.link)}" target="_blank" rel="${c.sponsored ? 'sponsored ' : ''}noopener" data-claim="${esc(c.id)}">${d ? 'Again' : 'Claim'}</a>`}</div>`; }).join('') || '<div class="empty">All done. Come back tomorrow, chump.</div>';
     };
     window.__rerender = render;
     $('#clList').addEventListener('change', e => { const t = e.target.closest('[data-tick]'); if (!t) return; t.checked ? markClaim(t.dataset.tick) : unmarkClaim(t.dataset.tick); render(); shell(); });
@@ -598,11 +602,11 @@
     try { pages[document.body.dataset.page]?.(); } catch (err) {
       try { console.error(err); } catch {}
       const box = document.getElementById('clist');
-      if (box && !box.querySelector('.cc-row')) box.innerHTML = '<div class="empty">The casino list could not load. Pull down to refresh.</div>';
+      if (box && !box.querySelector('.cc-row')) box.innerHTML = '<div class="empty">The site list could not load. Pull down to refresh.</div>';
     }
   }).catch(err => {
     try { console.error(err); } catch {}
     const box = document.getElementById('clist');
-    if (box) box.innerHTML = '<div class="empty">The casino list could not load. Pull down to refresh.</div>';
+    if (box) box.innerHTML = '<div class="empty">The site list could not load. Pull down to refresh.</div>';
   });
 })();
