@@ -3,6 +3,30 @@
  "items": [
   {
    "date": "2026-12-30",
+   "time": "14:59",
+   "type": "new",
+   "casino": "betzy",
+   "text": "Fresh on the list. Sign-up offer: 10,000 GC + 2 SC on sign-up.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-30",
+   "time": "14:59",
+   "type": "promo",
+   "casino": "fortunewins",
+   "text": "Up to 700,000 GC + 5,700 FC (Day 1); up to 3M GC + 7,700 FC (1st week), no purchase needed.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-30",
+   "time": "14:59",
+   "type": "daily",
+   "casino": "realprize",
+   "text": "Daily login is live: 0.3 SC + 5K GC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-30",
    "time": "08:49",
    "type": "new",
    "casino": "amazonjackpots",
