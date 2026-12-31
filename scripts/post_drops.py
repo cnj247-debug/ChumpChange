@@ -50,9 +50,18 @@ def main():
     posted_today = {i.get('casino') for i in items if i['date'] == today}
     new = []
 
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import wording
+    names = wording.brand_names(casinos.values())
+
+    def clean_drop(cid, typ, text):
+        context = 'signup' if typ == 'nodeposit' else 'daily' if typ == 'daily' else 'general'
+        return wording.clean(text, names, str(cid), context)
+
     def post(cid, typ, text):
         if cid not in casinos or (today, cid, typ) in posted:
             return
+        text = clean_drop(cid, typ, text)
         new.append({'date': today, 'time': hm, 'type': typ, 'casino': cid, 'text': text, 'auto': True})
         posted.add((today, cid, typ)); posted_today.add(cid)
 
@@ -93,6 +102,7 @@ def main():
         if (casinos[cid].get('sc') or 0) >= 2 and cid not in posted_today:
             post(cid, 'nodeposit', f"{casinos[cid]['w']} free just for signing up. No purchase needed.")
 
+    items = [{**i, 'text': clean_drop(i.get('casino'), i.get('type'), i.get('text'))} if isinstance(i.get('text'), str) else i for i in items]
     feed['items'] = new + items
     feed.setdefault('note', 'Auto-posted by scripts/post_drops.py. You can add your own items too.')
     (DATA / 'drops.json').write_text(json.dumps(feed, indent=1, ensure_ascii=False) + '\n')

@@ -19,6 +19,7 @@ import sys
 
 import maintain
 import update_daily
+import wording
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MARKER = '<!-- chumpchange-bonus-proposal'
@@ -96,6 +97,8 @@ def build_proposal(records, daily, source_rows, today):
         lines = []
         rating = found.get('daily') if found.get('daily') in RATINGS else None
         welcome = verified_welcome(found.get('w'))
+        if welcome:
+            welcome = wording.clean(welcome, wording.brand_names(records), str(row['id']), 'signup')
         previous = old_daily.get(row['id']) or {}
         shown_rating = previous.get('daily') or row.get('daily')
         if rating and rating != shown_rating:
@@ -105,6 +108,8 @@ def build_proposal(records, daily, source_rows, today):
             row['daily'] = rating
             changes.append({'id': row['id'], 'n': row.get('n'), 'field': 'daily', 'from': shown_rating, 'to': rating, 'day': day})
         amt = norm_space(found.get('dailyAmt'))
+        if amt:
+            amt = wording.clean(amt, wording.brand_names(records), str(row['id']), 'daily')
         if update_daily.rating_only(amt):
             amt = ''
         old_amt = norm_space(previous.get('dailyAmt'))

@@ -568,6 +568,10 @@ def step_feed(today, now):
         old_items = previous.get('items') if isinstance(previous.get('items'), list) else []
         old_items = [i for i in old_items if isinstance(i, dict) and i.get('date')]
         items = upsert_feed_item(old_items, item)
+        rows = read_json(ROOT / 'data' / 'casinos.json', []) or []
+        items = [{**i, **{k: (bonus_pages.wording.clean_html(i[k], rows) if k == 'html'
+                              else bonus_pages.wording.clean(i[k], bonus_pages.wording.brand_names(rows)))
+                          for k in ('html', 'title') if isinstance(i.get(k), str)}} for i in items]
         feed = render_feed(items)
         atomic_write(path, feed)
         write_json(archive_path, {'items': items})

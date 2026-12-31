@@ -190,16 +190,27 @@ def main():
             if cid in old_map:
                 out[cid] = {k: v for k, v in old_map[cid].items() if k != 'id'}
             continue
-        welcome = (d.get('w') or '').strip()
+        import wording
+        names = [n for _cid, n in our_casinos()]
+        welcome = wording.clean((d.get('w') or '').strip(), names, cid, 'signup')
+        d = dict(d)
+        if d.get('dailyAmt'):
+            d['dailyAmt'] = wording.clean(d['dailyAmt'], names, cid, 'daily')
         rating = d.get('daily') if d.get('daily') in ('High', 'Med', 'Low', 'None') else None
         prev = old_map.get(cid) or {}
         row = {'daily': rating or prev.get('daily') or '-', 'w': welcome or 'See site', 'sc': sc_amount(welcome) or 0}
         keep_hand_daily(prev, row, d.get('dailyAmt'))
+        if row.get('dailyAmt'):
+            row['dailyAmt'] = wording.clean(row['dailyAmt'], names, cid, 'daily')
         if prev:
             for key, label in (('daily', 'daily'), ('w', 'signup'), ('dailyAmt', 'daily free play')):
                 if prev.get(key) != row.get(key) and (prev.get(key) or row.get(key)):
                     changes.append({'id': cid, 'n': name, 'field': label, 'from': prev.get(key), 'to': row.get(key)})
         out[cid] = row
+    import wording
+    names = [n for _cid, n in our_casinos()]
+    out = {cid: {k: v for k, v in wording.clean_row({**row, 'id': cid}, names).items()
+                 if k != 'id' or 'id' in row} for cid, row in out.items()}
     keep = changes or [c for c in old.get('changes', []) if isinstance(c, dict) and c.get('day') and c['day'] >= (central_today() - datetime.timedelta(days=3)).isoformat()]
     for c in changes:
         c['day'] = today

@@ -31,6 +31,9 @@ import urllib.request
 import urllib.robotparser
 from zoneinfo import ZoneInfo
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import wording  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / 'data'
 SITE = 'https://chumpchange.win'
@@ -603,7 +606,7 @@ def run(root=ROOT, fetcher=None, now=None, write=True):
         if key in seen:
             continue
         seen.add(key)
-        kept.append(item)
+        kept.append(clean_item(item, casinos))
     kept.sort(key=sort_key, reverse=True)
 
     result = {'updated': now.isoformat(timespec='minutes'), 'sources': status, 'items': kept}
@@ -620,6 +623,27 @@ def run(root=ROOT, fetcher=None, now=None, write=True):
         print(f'{sid}: {st}')
     print(f'Bonus links kept: {len(kept)}')
     return result, page
+
+
+def clean_item(item, casinos):
+    """Apply wording rules to new, manual and previously saved offer links."""
+    out = dict(item)
+    cid = str(item.get('casino') or '')
+    names = wording.brand_names(casinos.values())
+    code = str(item.get('code') or '')
+    if code:
+        names.append(code)
+    for key in ('text', 'prize', 'expiresText'):
+        value = out.get(key)
+        if isinstance(value, str):
+            # Promo codes must stay exactly as published so visitors can use them.
+            if code and code in value and wording.has_banned(code):
+                marker = 'UNCHANGEDPROMOCODE'
+                value = wording.clean(value.replace(code, marker), names, cid).replace(marker, code)
+                out[key] = value
+            else:
+                out[key] = wording.clean(value, names, cid)
+    return out
 
 
 def strip_updated(text):
@@ -664,6 +688,7 @@ def fmt_expiry(item):
 
 
 def render_item(item, casinos):
+    item = clean_item(item, casinos)
     c = casinos.get(item['casino'], {})
     name = c.get('n') or item['casino']
     kind = 'Promo code' if item.get('kind') == 'code' else 'Limited-time promo'

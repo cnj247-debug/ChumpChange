@@ -746,7 +746,7 @@
   "id": "novig",
   "n": "Novig",
   "sc": 0,
-  "w": "50 for $10",
+  "w": "Discounted first coin pack, see the official site",
   "t": "B",
   "daily": "Low",
   "speed": "Normal",
@@ -1370,7 +1370,7 @@
   "crypto": "-",
   "vip": "No",
   "vipGC": false,
-  "parent": "Jackpot Go Casino Entertainment Ltd.",
+  "parent": "",
   "loc": "UK",
   "isNew": false,
   "url": "https://jackpotgo.com"
@@ -1689,7 +1689,7 @@
   "n": "OnyxOdds",
   "url": "https://onyxodds.com",
   "daily": "None",
-  "w": "50 for $10",
+  "w": "Discounted first coin pack, see the official site",
   "sc": 0
  },
  {
@@ -1861,7 +1861,7 @@
   "n": "Betr",
   "url": "https://www.betr.app",
   "daily": "None",
-  "w": "$10 Welcome Offer",
+  "w": "Welcome offer, see the official site",
   "sc": 0
  },
  {
@@ -2159,7 +2159,7 @@
   "id": "bracco",
   "n": "Bracco",
   "sc": 0,
-  "w": "Free $5",
+  "w": "Free Sweeps Coins on sign-up",
   "t": "",
   "daily": "None",
   "speed": "",

@@ -7,7 +7,12 @@ offer on file get a page. Pages for sites that no longer qualify are deleted.
 import datetime
 import html
 import json
+import pathlib
 import re
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import wording  # noqa: E402
 
 FOLDER = 'bonus'
 SITE = 'https://chumpchange.win'
@@ -369,7 +374,7 @@ def meta_description(name, lead_summary, age_meta, limit=160):
 
 def is_purchase(text):
     """'50 for $10' or '$20 purchase:' costs money, so it is not a free sign-up offer."""
-    return bool(re.search(r'\bfor \$\d|\$\d+\s+purchase\b', text, flags=re.I))
+    return bool(re.search(r'\bfor \$\d|\$\d+\s+purchase\b|^Discounted first coin pack\b|^Paid offer\b|^Optional paid offer\b', text, flags=re.I))
 
 
 def summary(item):
@@ -427,7 +432,7 @@ def casino_page(item, everyone, health, states, checked, version):
     fact('Gift cards', redemption('gift'))
     fact('Crypto', redemption('crypto'))
     fact('Redeem speed', redeem.get('speed') or row.get('speed'))
-    fact('Run by', row.get('parent'))
+    fact('Run by', wording.clean_parent(row, [name]))
     fact('Located', row.get('loc'))
 
     same_owner = [o for o in everyone if o is not item and row.get('parent') and o['row'].get('parent') == row['parent']]
@@ -499,6 +504,10 @@ def build(root, daily, excluded, write):
 
     raw = load('daily.json', {})
     casinos = load('casinos.json', [])
+    names = wording.brand_names(casinos)
+    casinos = [wording.clean_row(row, names) if isinstance(row, dict) else row for row in casinos]
+    daily = {cid: wording.clean_row({**row, 'id': cid}, names) if isinstance(row, dict) else row
+             for cid, row in daily.items()}
     health, states = load('link-health.json', {}), load('states.json', {}).get('restricted') or []
     items = eligible(casinos, daily, excluded)
     if not items:

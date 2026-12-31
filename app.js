@@ -226,6 +226,12 @@
     }
   }
 
+  // Betzy's wording exception applies only on Betzy's own page.
+  const noteText = c => {
+    const note = String(c.note || '');
+    const own = c.id === 'betzy' && document.body.dataset.page === 'bonus' && location.pathname.endsWith('/bonus/betzy.html');
+    return own ? note : note.replace(/social sweepstakes casino/ig, 'social sweepstakes site');
+  };
   /* ---------- casino card ---------- */
   function redemption(c, key) {
     const r = c.redeem && typeof c.redeem === 'object' ? c.redeem : {};
@@ -253,7 +259,7 @@
       <div class="act"><span class="info">${esc(redemptionCard(c))}</span>
         ${blocked ? '<span class="tag lo">Not in your state</span>' : c.linkDown ? '<span class="tag lo">Link down</span>' : `<a class="pill sm ${c.hasAffiliate ? 'blue' : 'grey'}" href="${esc(c.link)}" target="_blank" rel="${c.sponsored ? 'sponsored ' : ''}noopener" data-claim="${esc(c.id)}">Claim</a>`}</div>
       ${opts.more ? `<details class="more"><summary>More about ${esc(c.name)}</summary><dl>
-        ${c.note ? `<dt>Note</dt><dd>${esc(c.note)}</dd>` : ''}${c.parent ? `<dt>Owner</dt><dd>${esc(c.parent)}</dd>` : ''}
+        ${c.note ? `<dt>Note</dt><dd>${esc(noteText(c))}</dd>` : ''}${c.parent ? `<dt>Owner</dt><dd>${esc(c.parent)}</dd>` : ''}
         ${redemption(c, 'gift') ? `<dt>Gift cards</dt><dd>${esc(redemption(c, 'gift'))}</dd>` : ''}${redemption(c, 'crypto') ? `<dt>Crypto</dt><dd>${esc(redemption(c, 'crypto'))}</dd>` : ''}
         ${c.vip ? `<dt>VIP</dt><dd>${esc(c.vip)}</dd>` : ''}</dl></details>` : ''}
     </article>`;
@@ -401,7 +407,7 @@
       ${c.dailyAmt ? `<dt>Daily offer</dt><dd>${esc(c.dailyAmt)}</dd>` : ''}
       ${c.age ? `<dt>Age</dt><dd>${esc(c.age)}</dd>` : ''}
       ${Array.isArray(c.restricted) && c.restricted.length ? `<dt>Not available in</dt><dd>${esc(c.restricted.join(', '))}</dd>` : ''}
-      ${c.note ? `<dt>Note</dt><dd>${esc(c.note)}</dd>` : ''}
+      ${c.note ? `<dt>Note</dt><dd>${esc(noteText(c))}</dd>` : ''}
       ${c.parent ? `<dt>Parent</dt><dd>${esc(c.parent)}</dd>` : ''}
       ${c.loc ? `<dt>Located</dt><dd>${esc(c.loc)}</dd>` : ''}
       ${redemption(c, 'cash') ? `<dt>Prize redeem</dt><dd>${esc(redemption(c, 'cash'))}</dd>` : ''}
