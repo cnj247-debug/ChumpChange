@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-30T13:49-06:00",
+ "updated": "2026-12-31T05:22-06:00",
  "sources": {
   "fortunewins-promotions": "ok: 0 item(s)",
-  "zula-promotions": "ok: 4 item(s)",
+  "zula-promotions": "ok: 3 item(s)",
   "sportzino-promotions": "ok: 0 item(s)",
   "yaycasino-promotions": "ok: 3 item(s)",
   "reelzappy-promotions": "ok: 1 item(s)",
@@ -11,20 +11,6 @@
   "manual": "0 item(s)"
  },
  "items": [
-  {
-   "casino": "zula",
-   "kind": "promo",
-   "text": "Countdown Coin Rush Tournament",
-   "link": "https://www.zulacasino.com/promotions/promo/countdown-coin-rush-tournament",
-   "source": "https://www.zulacasino.com/promotions",
-   "sourceId": "zula-promotions",
-   "found": "2026-12-30T13:49-06:00",
-   "expires": {
-    "at": "2026-12-31T02:00:00-05:00"
-   },
-   "expiresText": "runs from December 30, 2026, at 9:00 PM EST to December 31, 2026, at 2:00 AM EST",
-   "prize": "Total prize pool 75,000,000 GC + 500 SC"
-  },
   {
    "casino": "zula",
    "kind": "promo",
