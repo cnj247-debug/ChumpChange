@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T05:22-06:00",
+ "updated": "2026-12-31T14:05-06:00",
  "sources": {
   "fortunewins-promotions": "ok: 0 item(s)",
   "zula-promotions": "ok: 3 item(s)",
@@ -14,42 +14,55 @@
   {
    "casino": "zula",
    "kind": "promo",
-   "text": "Countdown Drops",
-   "link": "https://www.zulacasino.com/promotions/promo/countdown-drops",
+   "text": "Champagne Countdown Tournament",
+   "link": "https://www.zulacasino.com/promotions/promo/champagne-countdown-tournament",
    "source": "https://www.zulacasino.com/promotions",
    "sourceId": "zula-promotions",
-   "found": "2026-12-30T13:49-06:00",
+   "found": "2026-12-31T14:05-06:00",
    "expires": {
-    "at": "2026-12-31T12:00:00-05:00"
+    "at": "2027-01-01T11:59:00-05:00"
    },
-   "expiresText": "runs from December 30, 2026, at 12:00 PM EST to December 31, 2026, at 12:00 PM EST",
-   "prize": "Total prize pool 1,000 SC"
+   "expiresText": "runs from December 31, 2026, at 12:00 PM EST to January 1, 2027, at 11:59 AM EST",
+   "prize": "Total prize pool 75,000,000 GC + 500 SC"
   },
   {
    "casino": "yaycasino",
    "kind": "promo",
-   "text": "Daily Challenge: Father Time’s Last Gift",
-   "link": "https://www.yaycasino.com/promotions/promo/wednesday-daily-challenge",
+   "text": "Daily Challenge: The Midnight Wish",
+   "link": "https://www.yaycasino.com/promotions/promo/daily-challenge-thursday",
    "source": "https://www.yaycasino.com/promotions",
    "sourceId": "yaycasino-promotions",
-   "found": "2026-12-30T13:49-06:00",
+   "found": "2026-12-31T14:05-06:00",
    "expires": {
-    "at": "2026-12-31T12:59:00-05:00"
+    "at": "2027-01-01T12:59:00-05:00"
    },
-   "expiresText": "ends December 31st at 12:59 PM EST"
+   "expiresText": "ends January 1st at 12:59 PM EST"
   },
   {
    "casino": "reelzappy",
    "kind": "promo",
-   "text": "Biggest Win Challenge",
-   "link": "https://reelzappy.com/promotions/biggest-win-daily-event",
+   "text": "Highest Multiplier Challenge",
+   "link": "https://reelzappy.com/promotions/highest-multiplier-daily-event",
    "source": "https://reelzappy.com/promotions",
    "sourceId": "reelzappy-promotions",
-   "found": "2026-12-30T13:49-06:00",
+   "found": "2026-12-31T14:05-06:00",
    "expires": {
-    "at": "2026-12-31T11:59:00-05:00"
+    "at": "2027-01-01T11:59:00-05:00"
    },
-   "expiresText": "deadline is December 31 at 11:59 AM EST"
+   "expiresText": "deadline is January 1 at 11:59 AM EST"
+  },
+  {
+   "casino": "luckparty",
+   "kind": "promo",
+   "text": "Hit The Multiplier: Hit It Category",
+   "link": "https://luckparty.com/promotions/promo/hit-the-multiplier-hit-it-category",
+   "source": "https://luckparty.com/promotions",
+   "sourceId": "luckparty-promotions",
+   "found": "2026-12-31T14:05-06:00",
+   "expires": {
+    "at": "2027-01-01T12:59:00-05:00"
+   },
+   "expiresText": "Ends Jan 1 2027 at 12:59 PM EST"
   },
   {
    "casino": "zula",
@@ -76,19 +89,6 @@
     "at": "2027-01-04T12:59:00-05:00"
    },
    "expiresText": "ends January 4th at 12:59 PM EST"
-  },
-  {
-   "casino": "luckparty",
-   "kind": "promo",
-   "text": "Max Spins: Featured Category",
-   "link": "https://luckparty.com/promotions/promo/max-spins-featured",
-   "source": "https://luckparty.com/promotions",
-   "sourceId": "luckparty-promotions",
-   "found": "2026-12-29T14:18-06:00",
-   "expires": {
-    "at": "2026-12-31T12:59:00-05:00"
-   },
-   "expiresText": "Ends on Dec 31 at 12:59 PM EST"
   },
   {
    "casino": "yaycasino",
