@@ -3,6 +3,30 @@
  "items": [
   {
    "date": "2026-12-30",
+   "time": "23:23",
+   "type": "new",
+   "casino": "bracco",
+   "text": "Fresh on the list. Sign-up offer: Free Sweeps Coins on sign-up.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-30",
+   "time": "23:23",
+   "type": "daily",
+   "casino": "shuffle",
+   "text": "Daily login is live: 0.3 SC, 7-day streak.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-30",
+   "time": "23:23",
+   "type": "daily",
+   "casino": "spinquest",
+   "text": "Daily login is live: 1 SC + 10K GC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-30",
    "time": "18:13",
    "type": "new",
    "casino": "bigshotgames",
