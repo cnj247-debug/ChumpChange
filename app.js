@@ -230,7 +230,7 @@
   const noteText = c => {
     const note = String(c.note || '');
     const own = c.id === 'betzy' && document.body.dataset.page === 'bonus' && location.pathname.endsWith('/bonus/betzy.html');
-    return own ? note : note.replace(/social sweepstakes casino/ig, 'social sweepstakes site');
+    return own ? note : note.replace(/social sweepstakes casino/ig, m => (m[0] === 'S' ? 'S' : 's') + 'ocial sweepstakes site');
   };
   /* ---------- casino card ---------- */
   function redemption(c, key) {
