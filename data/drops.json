@@ -3,6 +3,30 @@
  "items": [
   {
    "date": "2026-12-31",
+   "time": "17:57",
+   "type": "new",
+   "casino": "luckybuddha",
+   "text": "Fresh on the list. Sign-up offer: 100,000 GC + 2 SC after email verification.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-31",
+   "time": "17:57",
+   "type": "daily",
+   "casino": "spinquest",
+   "text": "Daily login is live: 1 SC + 10K GC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-31",
+   "time": "17:57",
+   "type": "daily",
+   "casino": "lonestar",
+   "text": "Daily login is live: 0.3 SC + 5K GC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-31",
    "time": "15:08",
    "type": "new",
    "casino": "dealornodeal",
