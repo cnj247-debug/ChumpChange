@@ -3,6 +3,30 @@
  "items": [
   {
    "date": "2026-12-31",
+   "time": "15:08",
+   "type": "new",
+   "casino": "dealornodeal",
+   "text": "Fresh on the list. Tap to see what they give new players.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-31",
+   "time": "15:08",
+   "type": "daily",
+   "casino": "jackpotgo",
+   "text": "Daily login is live: 0.3-2 SC streak.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-31",
+   "time": "15:08",
+   "type": "daily",
+   "casino": "rebet",
+   "text": "Daily login is live: 1 SC (low balance).",
+   "auto": true
+  },
+  {
+   "date": "2026-12-31",
    "time": "08:59",
    "type": "new",
    "casino": "cashoomo",
