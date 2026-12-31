@@ -141,8 +141,8 @@
    "status": "ok"
   },
   "https://go.sweepsaffiliate.com/c/a9ghnhc2": {
-   "detail": "HTTP 403",
-   "status": "blocked"
+   "detail": "HTTP 200",
+   "status": "ok"
   },
   "https://go.sweepsaffiliate.com/c/at4yq7eu": {
    "detail": "HTTP 200",
@@ -625,5 +625,5 @@
    "status": "ok"
   }
  },
- "updated": "2026-12-30"
+ "updated": "2026-12-31"
 }
