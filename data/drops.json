@@ -3,6 +3,30 @@
  "items": [
   {
    "date": "2027-01-01",
+   "time": "15:31",
+   "type": "daily",
+   "casino": "realprize",
+   "text": "Daily login is live: 0.3 SC + 5K GC.",
+   "auto": true
+  },
+  {
+   "date": "2027-01-01",
+   "time": "15:31",
+   "type": "daily",
+   "casino": "spinquest",
+   "text": "Daily login is live: 1 SC + 10K GC.",
+   "auto": true
+  },
+  {
+   "date": "2027-01-01",
+   "time": "15:31",
+   "type": "daily",
+   "casino": "lonestar",
+   "text": "Daily login is live: 0.3 SC + 5K GC.",
+   "auto": true
+  },
+  {
+   "date": "2027-01-01",
    "time": "09:29",
    "type": "promo",
    "casino": "fortunewins",
