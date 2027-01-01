@@ -3,6 +3,30 @@
  "items": [
   {
    "date": "2026-12-31",
+   "time": "23:44",
+   "type": "new",
+   "casino": "luckybunny",
+   "text": "Fresh on the list. Sign-up offer: 550,000 FC + 5 SC in stages.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-31",
+   "time": "23:44",
+   "type": "daily",
+   "casino": "shuffle",
+   "text": "Daily login is live: 0.3 SC, 7-day streak.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-31",
+   "time": "23:44",
+   "type": "daily",
+   "casino": "rainbetus",
+   "text": "Daily login is live: 1 RC + 10K GC.",
+   "auto": true
+  },
+  {
+   "date": "2026-12-31",
    "time": "17:57",
    "type": "new",
    "casino": "luckybuddha",
