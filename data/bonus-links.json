@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T05:35-06:00",
+ "updated": "2027-01-01T14:17-06:00",
  "sources": {
   "fortunewins-promotions": "ok: 0 item(s)",
   "zula-promotions": "ok: 2 item(s)",
@@ -14,55 +14,55 @@
   {
    "casino": "zula",
    "kind": "promo",
-   "text": "Champagne Countdown Tournament",
-   "link": "https://www.zulacasino.com/promotions/promo/champagne-countdown-tournament",
+   "text": "Pyramid Party 2027 Tournament",
+   "link": "https://www.zulacasino.com/promotions/promo/pyramid-party-2027-tournament",
    "source": "https://www.zulacasino.com/promotions",
    "sourceId": "zula-promotions",
-   "found": "2026-12-31T14:05-06:00",
+   "found": "2027-01-01T14:17-06:00",
    "expires": {
-    "at": "2027-01-01T11:59:00-05:00"
+    "at": "2027-01-02T02:00:00-05:00"
    },
-   "expiresText": "runs from December 31, 2026, at 12:00 PM EST to January 1, 2027, at 11:59 AM EST",
+   "expiresText": "runs from January 1, 2027, at 5:00 PM EST to January 2, 2027, at 2:00 AM EST",
    "prize": "Total prize pool 75,000,000 GC + 500 SC"
   },
   {
    "casino": "yaycasino",
    "kind": "promo",
-   "text": "Daily Challenge: The Midnight Wish",
-   "link": "https://www.yaycasino.com/promotions/promo/daily-challenge-thursday",
+   "text": "Weekend Challenge: The Winterfall Coronation",
+   "link": "https://www.yaycasino.com/promotions/promo/weekend-challenge",
    "source": "https://www.yaycasino.com/promotions",
    "sourceId": "yaycasino-promotions",
-   "found": "2026-12-31T14:05-06:00",
+   "found": "2027-01-01T14:17-06:00",
    "expires": {
-    "at": "2027-01-01T12:59:00-05:00"
+    "at": "2027-01-04T12:59:00-05:00"
    },
-   "expiresText": "ends January 1st at 12:59 PM EST"
+   "expiresText": "ends January 4th at 12:59 PM EST"
   },
   {
    "casino": "reelzappy",
    "kind": "promo",
-   "text": "Highest Multiplier Challenge",
-   "link": "https://reelzappy.com/promotions/highest-multiplier-daily-event",
+   "text": "Spin Storm Challenge",
+   "link": "https://reelzappy.com/promotions/spin-storm-daily-event",
    "source": "https://reelzappy.com/promotions",
    "sourceId": "reelzappy-promotions",
-   "found": "2026-12-31T14:05-06:00",
+   "found": "2027-01-01T14:17-06:00",
    "expires": {
-    "at": "2027-01-01T11:59:00-05:00"
+    "at": "2027-01-04T11:59:00-05:00"
    },
-   "expiresText": "deadline is January 1 at 11:59 AM EST"
+   "expiresText": "deadline is January 4 at 11:59 AM EST"
   },
   {
    "casino": "luckparty",
    "kind": "promo",
-   "text": "Hit The Multiplier: Hit It Category",
-   "link": "https://luckparty.com/promotions/promo/hit-the-multiplier-hit-it-category",
+   "text": "Max Total Play: Party Time Category",
+   "link": "https://luckparty.com/promotions/promo/max-total-play-tournament1",
    "source": "https://luckparty.com/promotions",
    "sourceId": "luckparty-promotions",
-   "found": "2026-12-31T14:05-06:00",
+   "found": "2027-01-01T14:17-06:00",
    "expires": {
-    "at": "2027-01-01T12:59:00-05:00"
+    "at": "2027-01-04T12:59:00-05:00"
    },
-   "expiresText": "Ends Jan 1 2027 at 12:59 PM EST"
+   "expiresText": "Ends January 4 at 12:59 PM EST"
   },
   {
    "casino": "zula",
