@@ -3,6 +3,30 @@
  "items": [
   {
    "date": "2027-01-01",
+   "time": "18:23",
+   "type": "daily",
+   "casino": "rebet",
+   "text": "Daily login is live: 1 SC (low balance).",
+   "auto": true
+  },
+  {
+   "date": "2027-01-01",
+   "time": "18:23",
+   "type": "daily",
+   "casino": "shuffle",
+   "text": "Daily login is live: 0.3 SC, 7-day streak.",
+   "auto": true
+  },
+  {
+   "date": "2027-01-01",
+   "time": "18:23",
+   "type": "daily",
+   "casino": "zula",
+   "text": "Daily login is live: 1 SC + 10K GC.",
+   "auto": true
+  },
+  {
+   "date": "2027-01-01",
    "time": "15:31",
    "type": "daily",
    "casino": "realprize",
