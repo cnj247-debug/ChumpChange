@@ -3,6 +3,30 @@
  "items": [
   {
    "date": "2027-01-01",
+   "time": "23:10",
+   "type": "daily",
+   "casino": "rainbetus",
+   "text": "Daily login is live: 1 RC + 10K GC.",
+   "auto": true
+  },
+  {
+   "date": "2027-01-01",
+   "time": "23:10",
+   "type": "daily",
+   "casino": "jackpotgo",
+   "text": "Daily login is live: 0.3-2 SC streak.",
+   "auto": true
+  },
+  {
+   "date": "2027-01-01",
+   "time": "23:10",
+   "type": "daily",
+   "casino": "legendz",
+   "text": "Daily login is live: 10 spins, up to 1.5 SC.",
+   "auto": true
+  },
+  {
+   "date": "2027-01-01",
    "time": "18:23",
    "type": "daily",
    "casino": "rebet",
