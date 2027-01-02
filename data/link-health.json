@@ -53,8 +53,8 @@
    "status": "blocked"
   },
   "https://coinz.us": {
-   "detail": "HTTP 403",
-   "status": "blocked"
+   "detail": "HTTP 200",
+   "status": "ok"
   },
   "https://crazycoinscasino.com": {
    "detail": "HTTP 200",
@@ -73,12 +73,12 @@
    "status": "ok"
   },
   "https://farmspins.com": {
-   "detail": "HTTP 403",
-   "status": "blocked"
+   "detail": "HTTP 200",
+   "status": "ok"
   },
   "https://farmspins.com/?referral_code=e1b45772a6257783": {
-   "detail": "HTTP 403",
-   "status": "blocked"
+   "detail": "HTTP 200",
+   "status": "ok"
   },
   "https://fliff.com": {
    "detail": "HTTP 200",
@@ -97,8 +97,8 @@
    "status": "ok"
   },
   "https://globalpoker.com": {
-   "detail": "HTTP 200",
-   "status": "ok"
+   "detail": "HTTP 403",
+   "status": "blocked"
   },
   "https://go.sweepsaffiliate.com/c/3fj5sj2k": {
    "detail": "HTTP 200",
@@ -141,8 +141,8 @@
    "status": "ok"
   },
   "https://go.sweepsaffiliate.com/c/a9ghnhc2": {
-   "detail": "HTTP 403",
-   "status": "blocked"
+   "detail": "HTTP 200",
+   "status": "ok"
   },
   "https://go.sweepsaffiliate.com/c/at4yq7eu": {
    "detail": "HTTP 200",
@@ -169,8 +169,8 @@
    "status": "ok"
   },
   "https://go.sweepsaffiliate.com/c/jyg8pgwz": {
-   "detail": "HTTP 403",
-   "status": "blocked"
+   "detail": "HTTP 200",
+   "status": "ok"
   },
   "https://go.sweepsaffiliate.com/c/kvcx73zd": {
    "detail": "HTTP 200",
@@ -185,8 +185,8 @@
    "status": "ok"
   },
   "https://go.sweepsaffiliate.com/c/mm8ebthk": {
-   "detail": "HTTP 403",
-   "status": "blocked"
+   "detail": "HTTP 200",
+   "status": "ok"
   },
   "https://go.sweepsaffiliate.com/c/mtz2ehd6": {
    "detail": "HTTP 200",
@@ -357,8 +357,8 @@
    "status": "blocked"
   },
   "https://slothub.us": {
-   "detail": "HTTP 403",
-   "status": "blocked"
+   "detail": "HTTP 200",
+   "status": "ok"
   },
   "https://sorceryreels.com": {
    "detail": "HTTP 200",
@@ -449,8 +449,8 @@
    "status": "ok"
   },
   "https://vegasbuilder.com": {
-   "detail": "HTTP 403",
-   "status": "blocked"
+   "detail": "HTTP 200",
+   "status": "ok"
   },
   "https://victoryrush.fun": {
    "detail": "HTTP 200",
@@ -485,8 +485,8 @@
    "status": "ok"
   },
   "https://www.chumbacasino.com": {
-   "detail": "HTTP 200",
-   "status": "ok"
+   "detail": "HTTP 403",
+   "status": "blocked"
   },
   "https://www.clash5.com": {
    "detail": "HTTP 200",
@@ -541,8 +541,8 @@
    "status": "ok"
   },
   "https://www.luckylandcasino.com": {
-   "detail": "HTTP 200",
-   "status": "ok"
+   "detail": "HTTP 403",
+   "status": "blocked"
   },
   "https://www.mcluck.com": {
    "detail": "HTTP 200",
@@ -621,9 +621,9 @@
    "status": "ok"
   },
   "https://zumbacards.com": {
-   "detail": "HTTP 200",
+   "detail": "HTTP 307",
    "status": "ok"
   }
  },
- "updated": "2027-01-01"
+ "updated": "2027-01-02"
 }
